@@ -41,7 +41,7 @@ MAX_TOTAL = 60          # at most this many images in the whole test per partici
 # seconds to answer and move on, plus this many seconds per block for its training screen.
 SECONDS_PER_ANSWER = 2.5
 SECONDS_PER_TRAINING = 15
-ANSWER_MODE = "random"  # "random" = per block, half text / half image (random per participant); or force "text" / "image"
+ANSWER_MODE = "text"    # "text" = all blocks answer with item names; "image" = training images; "random" = per block, half text / half image (random per participant)
 IMAGE_COLORS = "gray"   # "gray" = all images shown in grayscale, "color" = original colours
 ITEMS_FILE = "dataset_items.md"  # answer item list, relative to the repository root (also: assets/items.md, alternate_items.md)
 
@@ -80,6 +80,17 @@ CATEGORIES = load_categories(ROOT / ITEMS_FILE)
 # Czech item name -> its training image, for items that have one.
 TRAINING_IMAGES = {name: f"images/training/{obj}.webp"
                    for obj, name in OBJECT_NAMES.items() if (TRAINING_DIR / f"{obj}.webp").exists()}
+# Training screen: up to TRAINING_EXAMPLES_MAX example images per item, shown as a 2 x 2 box. They are renders of
+# OTHER models of the same item (static/images/training/examples/<object>/*.webp), so participants learn the
+# item, not the exact model they are tested on. Items without examples yet fall back to their single image.
+TRAINING_EXAMPLES_MAX = 4
+TRAINING_EXAMPLES = {}
+for _obj, _name in OBJECT_NAMES.items():
+    _files = sorted((TRAINING_DIR / "examples" / _obj).glob("*.webp"))[:TRAINING_EXAMPLES_MAX]
+    if _files:
+        TRAINING_EXAMPLES[_name] = [f"images/training/examples/{_obj}/{f.name}" for f in _files]
+    elif _name in TRAINING_IMAGES:
+        TRAINING_EXAMPLES[_name] = [TRAINING_IMAGES[_name]]
 
 
 def current_trials() -> list[dict]:
@@ -189,7 +200,8 @@ def training():
         session["trained_block"] = t["block"]
         return redirect(url_for("trial"))
     return render_template("training.html", items=t["options"], block=t["block"], blocks=trials[-1]["block"],
-                           mode=trial_answer_mode(t), training_images=TRAINING_IMAGES)
+                           mode=trial_answer_mode(t), training_images=TRAINING_IMAGES,
+                           training_examples=TRAINING_EXAMPLES)
 
 
 @app.route("/trial", methods=["GET", "POST"])
