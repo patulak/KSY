@@ -6,7 +6,8 @@ Usage (run from the repository root or from webpage/):
 
 Reads every image listed in renders/occlusion_database.json and writes
 webpage/static/images/<id>.webp; training renders (renders/training/<object>.png,
-from render_training.py) go to webpage/static/images/training/<object>.webp
+from render_training.py) go to webpage/static/images/training/<object>.webp, training examples
+(renders/training/examples/<object>/*.png) to webpage/static/images/training/examples/<object>/*.webp
 """
 
 import argparse
@@ -52,6 +53,18 @@ def main() -> None:
     TRAINING_OUTPUT.mkdir(exist_ok=True)
     for source in sorted(TRAINING_SOURCE.glob("*.png")):
         convert(source, TRAINING_OUTPUT / f"{source.stem}.webp", args.max_width, args.quality)
+
+    # Training examples (other models of each item): renders/training/examples/<object>/*.png
+    for source in sorted((TRAINING_SOURCE / "examples").glob("*/*.png")):
+        target = TRAINING_OUTPUT / "examples" / source.parent.name / f"{source.stem}.webp"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        convert(source, target, args.max_width, args.quality)
+    # drop examples whose render no longer exists (a replaced model would otherwise stay in the 2 x 2 box)
+    for old in (TRAINING_OUTPUT / "examples").glob("*/*.webp"):
+        if not (TRAINING_SOURCE / "examples" / old.parent.name / f"{old.stem}.png").exists():
+            old.unlink()
+            print(f"Removed  {old.name}")
+
 
 if __name__ == "__main__":
     main()

@@ -67,6 +67,7 @@ def build_data(count: int) -> dict:
         "ui": UI,
         "item_names": ITEM_NAMES,
         "training_images": flask_app.TRAINING_IMAGES,
+        "training_examples": flask_app.TRAINING_EXAMPLES,
         "images": [{
             "id": entry["id"],
             "correct": OBJECT_NAMES[entry["object"]],

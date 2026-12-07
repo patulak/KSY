@@ -9,8 +9,14 @@
 <div class="answers answers-{{ mode }}">
   {% for option in items %}
   <figure class="training-card">
-    {% if option in training_images %}
-    <img src="{{ url_for('static', filename=training_images[option]) }}" alt="{{ item(option) }}">
+    {% set examples = training_examples.get(option, []) %}
+    {% if examples %}
+    {# Several examples (other models of the item) as a 2 x 2 box; a single image fills the card. #}
+    <div class="training-examples{% if examples|length > 1 %} multi{% endif %}">
+      {% for src in examples %}
+      <img src="{{ url_for('static', filename=src) }}" alt="{{ item(option) }}">
+      {% endfor %}
+    </div>
     {% endif %}
     <figcaption>{{ item(option) }}</figcaption>
   </figure>

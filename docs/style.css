@@ -129,6 +129,9 @@ button.primary, a.button {
   border-radius: 6px;
 }
 .training-card figcaption { padding: 6px 4px 0; font-size: 1.1rem; font-weight: 600; text-align: center; }
+/* Example images of one item: a 2 x 2 box of other models of the item (one image fills the card) */
+.training-examples.multi { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
+.training-examples.multi img { max-height: 14vh; border-radius: 3px; }
 
 /* Language choice on the intro screen */
 .language-choice { margin-bottom: 16px; color: var(--muted); }

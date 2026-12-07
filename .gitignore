@@ -8,3 +8,8 @@ __pycache__/
 # IDE / local tool settings
 .idea/
 .claude/
+
+# API keys: ignore everything in the folder except the readme
+ai_detection/api_keys/*
+!ai_detection/api_keys/readme.md
+

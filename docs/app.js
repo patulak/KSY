@@ -295,6 +295,16 @@ function radioGroup(name, legend, codes, labels) {
   </fieldset>`;
 }
 
+/** Example images of one item for the training screen: several (other models of the item) as a 2 x 2 box,
+ *  a single image fills the card. Falls back to the item's training image (older data.json). */
+function trainingExamples(name) {
+  const srcs = (DATA.training_examples && DATA.training_examples[name])
+    || (DATA.training_images[name] ? [DATA.training_images[name]] : []);
+  if (!srcs.length) return "";
+  return `<div class="training-examples${srcs.length > 1 ? " multi" : ""}">${srcs.map((src) =>
+    `<img src="${esc(src)}" alt="${esc(item(name))}">`).join("")}</div>`;
+}
+
 /** Before each block: its 4 objects, unoccluded, in the same layout as the answer buttons. */
 function renderTraining(trial, blocks) {
   const tx = t(), mode = trialAnswerMode(trial);
@@ -305,7 +315,7 @@ function renderTraining(trial, blocks) {
     <div class="answers answers-${esc(mode)}">
       ${trial.options.map((name) => `
         <figure class="training-card">
-          ${DATA.training_images[name] ? `<img src="${esc(DATA.training_images[name])}" alt="${esc(item(name))}">` : ""}
+          ${trainingExamples(name)}
           <figcaption>${esc(item(name))}</figcaption>
         </figure>`).join("")}
     </div>
@@ -473,7 +483,13 @@ async function loadComparison() {
     if (document.getElementById("compare") === box) renderCompare(box, compareWith(own, result.participants));
   } catch (error) {
     console.warn("Comparison not available:", error);
-    box.hidden = true;   // e.g. an older Apps Script without ?stats – just leave it out
+    // Participants: just leave it out. Test mode: say why (usually an Apps Script without ?stats support).
+    if (state.test) {
+      box.innerHTML = `<h2>${esc(t().compare_title)}</h2><p class="error">TEST: comparison not available – ${esc(error.message)}.
+        Is the current google_apps_script.gs deployed as a new version? &lt;URL&gt;?stats=1 must return "participants".</p>`;
+    } else {
+      box.hidden = true;
+    }
   }
 }
 
