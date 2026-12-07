@@ -17,7 +17,7 @@ def main():
             print(f"Skipping (already exists): {source.name}")
             continue
 
-        shutil.move(str(source), str(target))
+        shutil.copy(str(source), str(target))
         print(f"Moved: {source.relative_to(RENDERS_DIR)}")
         moved += 1
 
