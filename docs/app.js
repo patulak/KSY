@@ -275,6 +275,7 @@ function renderIntro() {
       <li>${tx.instr_groups}</li>
       <li>${tx.instr_speed}</li>
       <li>${fmt(tx.instr_anon, durationMinutes(list))}</li>
+      <li>${tx.instr_data}</li>
     </ul>
     <form class="about" id="about">
       <h2>${esc(tx.about_title)}</h2>
@@ -346,6 +347,12 @@ function renderTraining(trial, blocks) {
   });
 }
 
+/** Size of the picture as drawn (CSS px, before the zoom): the <img> box letterboxes it (object-fit: contain). */
+function drawnSize(img) {
+  const scale = Math.min(img.clientWidth / img.naturalWidth, img.clientHeight / img.naturalHeight);
+  return `${Math.round(img.naturalWidth * scale)}x${Math.round(img.naturalHeight * scale)}`;
+}
+
 function renderTrial() {
   const list = trials();
   if (state.index >= list.length) { go("end"); return; }
@@ -378,7 +385,7 @@ function renderTrial() {
   const image = document.getElementById("stimulus");
   const answers = document.getElementById("answer-form");
   const countdown = document.getElementById("countdown");
-  let answersShownAt = 0, answered = false;
+  let answersShownAt = 0, answered = false, shownSize = {};
 
   function showAnswers() {
     document.getElementById("image-frame").hidden = true;
@@ -403,6 +410,12 @@ function renderTrial() {
     : new Promise((resolve) => image.addEventListener("load", resolve, { once: true }));
   loaded.then(() => image.decode?.()).catch(() => {}).then(() => requestAnimationFrame(() => {
     image.style.visibility = "";
+    // How big the image really was (CSS px, before the zoom), the browser window and the display scaling.
+    shownSize = {
+      image_px: drawnSize(image),
+      viewport: `${innerWidth}x${innerHeight}`,
+      dpr: Math.round(devicePixelRatio * 100) / 100,
+    };
     startExposure();
   }));
 
@@ -438,6 +451,7 @@ function renderTrial() {
       answer_mode: answerMode,
       colors: setting("colors"),
       timestamp: localTimestamp(),
+      ...shownSize,
     });
     // Advance right away, so a reload never repeats an answered trial.
     state.index += 1;

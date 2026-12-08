@@ -12,6 +12,9 @@
   <input type="hidden" name="trial" value="{{ index }}">
   <input type="hidden" name="answer" id="answer">
   <input type="hidden" name="rt" id="rt">
+  <input type="hidden" name="image_px" id="image_px">
+  <input type="hidden" name="viewport" id="viewport">
+  <input type="hidden" name="dpr" id="dpr">
   <p class="question">{{ t.question }}</p>
   <div id="answers" class="answers answers-{{ mode }}">
     {% for option in trial.options %}

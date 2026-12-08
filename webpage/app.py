@@ -52,7 +52,7 @@ CSV_COLUMNS = [
     "participant", "seed", "language", "age_group", "device", "screen",
     "trial_order", "block", "image_id", "occlusion_percentage", "key_parts_shown",
     "options", "correct_answer", "chosen_answer", "is_correct", "reaction_time_ms", "exposure_ms", "zoom",
-    "answer_mode", "colors", "timestamp",
+    "answer_mode", "colors", "timestamp", "image_px", "viewport", "dpr",
 ]
 
 # End screen: comparison with other participants (only those with at least COMPARE_MIN_ANSWERS answers;
@@ -245,6 +245,9 @@ def trial():
             "answer_mode": trial_answer_mode(t),
             "colors": setting("colors", IMAGE_COLORS),
             "timestamp": datetime.now().isoformat(timespec="seconds"),
+            "image_px": request.form.get("image_px", "")[:20],
+            "viewport": request.form.get("viewport", "")[:20],
+            "dpr": request.form.get("dpr", "")[:10],
         })
         session["index"] += 1
         session["correct"] += is_correct

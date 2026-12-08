@@ -7,6 +7,6 @@ window.CONFIG = {
   SHEETS_URL: "https://script.google.com/macros/s/AKfycbyIXgE_bUoHmYd0NFksx2S6DJlQxmtUnDuXMNSqeMxhWNJaV44U5H40dwsWI3oWMuyOmQ/exec",
 
   // Test panel (red bar). Open the page with ?test=1 to turn it on, ?test=0 to turn it off.
-  // Test answers go to the "test" sheet instead of "results". Set to false to disable completely.
+  // Test answers go to the test sheet (TEST_SHEET in the Apps Script) instead of the results sheet. Set to false to disable completely.
   ALLOW_TEST_MODE: true,
 };

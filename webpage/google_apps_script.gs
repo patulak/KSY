@@ -10,16 +10,21 @@
  *   3. After editing this script: Deploy -> Manage deployments -> edit -> Version: New version
  *      (keeps the same URL).
  *
- * Sheets "results" (real participants) and "test" (test mode) are created automatically with the
+ * Sheets RESULTS_SHEET (real participants) and TEST_SHEET (test mode) are created automatically with the
  * same columns as the Flask CSV files plus "received_at" (server time when the row arrived).
  * File -> Download -> CSV gives the same format as webpage/results/ with that one extra column.
  */
 
 const ID_PATTERN = /^[0-9a-f]{8}$/;
+// Sheet names. v2 (from 2026-12-08) adds image_px, viewport and dpr; the old "results"/"test" sheets
+// are left as they were. A new name = a fresh sheet with the current columns, created on the first answer.
+const RESULTS_SHEET = "results_v2";
+const TEST_SHEET = "test_v2";
 // Stored as plain text, so Sheets doesn't turn e.g. participant "1234e567" into a number or reformat dates.
 // ("20-29" would become a date, "390x844" stays text anyway but is listed for clarity.)
 const TEXT_COLUMNS = ["participant", "language", "age_group", "device", "screen", "image_id", "options",
-                      "correct_answer", "chosen_answer", "answer_mode", "colors", "timestamp", "received_at"];
+                      "correct_answer", "chosen_answer", "answer_mode", "colors", "timestamp", "received_at",
+                      "image_px", "viewport"];
 // "timestamp" = participant's computer clock at the click (can be wrong or in another time zone);
 // "received_at" = Google's clock when the row arrived (reliable; later than the click if it was resent).
 const TIME_ZONE = "Europe/Prague";
@@ -38,7 +43,7 @@ function doPost(e) {
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
 
     // The page resends answers it isn't sure arrived – skip ones already saved (remembered for 6 h).
-    const rowId = (row) => `${row.test ? "test" : "results"}-${row.participant}-${row.trial_order}`;
+    const rowId = (row) => `${row.test ? TEST_SHEET : RESULTS_SHEET}-${row.participant}-${row.trial_order}`;
     const valid = rows.filter((row) => row && ID_PATTERN.test(String(row.participant)));
     const seen = cache.getAll(valid.map(rowId));
     const bySheet = {};
@@ -46,7 +51,7 @@ function doPost(e) {
       const id = rowId(row);
       if (seen[id]) continue;
       seen[id] = "1";   // also skips a duplicate inside this batch
-      (bySheet[row.test ? "test" : "results"] = bySheet[row.test ? "test" : "results"] || []).push(row);
+      (bySheet[row.test ? TEST_SHEET : RESULTS_SHEET] = bySheet[row.test ? TEST_SHEET : RESULTS_SHEET] || []).push(row);
     }
 
     // One write per sheet (writing row by row took ~0.8 s per answer, so the last block was often
@@ -87,7 +92,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (!p.stats) return reply({ ok: true, message: "KSY results endpoint is running." });
   try {
-    const sheetName = p.sheet === "test" ? "test" : "results";
+    const sheetName = p.sheet === "test" ? TEST_SHEET : RESULTS_SHEET;
     const minAnswers = Math.max(1, Number(p.min) || 10);
     const summaries = participantSummaries(sheetName);
     const participants = Object.keys(summaries)

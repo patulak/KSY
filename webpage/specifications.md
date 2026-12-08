@@ -19,6 +19,7 @@ Current state: **minimum viable product** for local testing.
 - [x] 4 options (4AFC): the correct object + 3 other items from the **same category** of the item list (`ITEMS_FILE`, default `dataset_items.md`).
 - [x] Answer positions stay fixed during a test: the answer order is shuffled once per participant (seed) and kept for every trial, from the training screen through the whole block.
 - [x] Alternate item list `alternate_items.md` (repo root, same format): replaces items whose names get mixed up (e.g. Zvýrazňovač → Křída, because people call a highlighter "fix"). Switch with `ITEMS_FILE = "alternate_items.md"`.
+- [x] The intro says what is stored (answers, answer times, age group, device type, screen size – no personal data, used only for the experiment) and that continuing means consent (`instr_data`).
 - [x] End screen with a short summary (correct count, total time).
 - [x] No participant ID input – an anonymous random ID is generated.
 
@@ -36,7 +37,9 @@ Current state: **minimum viable product** for local testing.
 - [x] Reaction time is measured in the browser, from the moment the answers appear to the click (ms).
 - [x] Total test time is measured.
 - [x] Each answered trial is appended immediately to `results/<participant>.csv` on the server (partial data kept).
-- CSV columns: `participant, seed, language, trial_order, block, image_id, occlusion_percentage, key_parts_shown, options, correct_answer, chosen_answer, is_correct, reaction_time_ms, exposure_ms, zoom, answer_mode, colors, timestamp`.
+- CSV columns: `participant, seed, language, trial_order, block, image_id, occlusion_percentage, key_parts_shown, options, correct_answer, chosen_answer, is_correct, reaction_time_ms, exposure_ms, zoom, answer_mode, colors, timestamp, image_px, viewport, dpr`.
+- `screen` = whole screen in CSS px (`screen.width x screen.height`, i.e. physical px ÷ display scaling). Per trial also: `image_px` = size of the shown test image in CSS px (before the 2× zoom), `viewport` = browser window in CSS px, `dpr` = `devicePixelRatio` (image in physical px = `image_px × dpr`). No mm: browsers don't know the physical size without a calibration step.
+- Google Sheets (static version): answers go to `results_v2` / `test_v2` (`RESULTS_SHEET` / `TEST_SHEET` in `google_apps_script.gs`); the old `results` / `test` sheets (42-image version, no size columns) are kept untouched.
 - Answers are always stored by their Czech item name (from `assets/items.md`), whatever language was shown.
 - [x] Double-submits / back button cannot record the same trial twice.
 
@@ -75,7 +78,6 @@ Current state: **minimum viable product** for local testing.
 - Occlusion levels in renders (10 %, 25 %) differ from KSY.pdf (0 / 25 / 50 / 75 %); no 0 % baseline yet.
 - "Key part visible" condition exists in renders but is not mentioned in KSY.pdf.
 - Whether `occlusion_percentage` means covered or visible area is still unverified.
-- No consent screen yet.
 - The number in the render filenames (`occlusion_percentage`) looks like the *visible* share of the object, not the covered share – verify.
 - The 15 new renders use a different (closer, angled) camera than the first 6 renders.
 - Online hosting: needs a real `SECRET_KEY` env var and persistent storage for `results/`.
