@@ -112,9 +112,9 @@ button.primary, a.button {
 .answers img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;       /* same as the renders, so nothing is cut off */
   max-height: 28vh;
-  object-fit: cover;          /* crop the empty table around the object */
+  object-fit: contain;        /* never crop the object (also when max-height applies) */
   border-radius: 4px;
 }
 
