@@ -33,8 +33,13 @@ function startExposure() {
     }, 50);
   }
 }
-if (image.complete) startExposure();
-else image.addEventListener("load", startExposure);
+// Wait until it is also decoded, so it is really on screen for the whole exposure; hidden until then.
+image.style.visibility = "hidden";
+(image.complete ? Promise.resolve() : new Promise((resolve) => image.addEventListener("load", resolve, { once: true })))
+  .then(() => image.decode?.()).catch(() => {}).then(() => requestAnimationFrame(() => {
+    image.style.visibility = "";
+    startExposure();
+  }));
 
 form.addEventListener("submit", (event) => {
   document.getElementById("rt").value = Math.round(performance.now() - answersShownAt);

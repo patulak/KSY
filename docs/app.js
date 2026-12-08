@@ -100,6 +100,7 @@ function go(screen) {
 
 let sending = false;
 let retryTimer = null;
+const SEND_TIMEOUT_MS = 30000;
 
 function enqueue(row) {
   queue.push(row);
@@ -119,11 +120,17 @@ async function flushQueue() {
     return;
   }
   sending = true;
+  clearTimeout(retryTimer);
   const batch = queue.slice(0, 50);
+  // A request that hangs would block the whole queue until the browser gives up (minutes) – abort it
+  // after SEND_TIMEOUT_MS and retry; the sheet skips rows that did arrive.
+  const abort = new AbortController();
+  const timeout = setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
   try {
     // text/plain = a "simple" request: no CORS preflight, which Apps Script does not answer.
     const response = await fetch(CONFIG.SHEETS_URL, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload(batch),
+      signal: abort.signal,
     });
     const result = await response.json();
     if (!result.ok) throw new Error(result.error || "not saved");
@@ -134,9 +141,13 @@ async function flushQueue() {
     if (queue.length) flushQueue();
   } catch (error) {
     sending = false;
-    console.warn("Saving failed, retrying in 5 s:", error);
+    // Random 3–8 s, so participants whose requests failed together (busy sheet) don't retry together.
+    const wait = 3000 + Math.random() * 5000;
+    console.warn(`Saving failed, retrying in ${Math.round(wait / 1000)} s:`, error);
     clearTimeout(retryTimer);
-    retryTimer = setTimeout(flushQueue, 5000);
+    retryTimer = setTimeout(flushQueue, wait);
+  } finally {
+    clearTimeout(timeout);
   }
   updateSaveStatus();
 }
@@ -218,8 +229,11 @@ function renderTestPanel() {
 
 const preloaded = [];
 function preload(src) {
+  if (!src || preloaded.some((img) => img.dataset.src === src)) return;
   const img = new Image();
+  img.dataset.src = src;
   img.src = src;
+  img.decode?.().catch(() => {});  // decode ahead too, not just download
   preloaded.push(img);  // keep a reference so the browser keeps it cached
 }
 
@@ -234,9 +248,15 @@ function durationMinutes(list) {
 
 function renderIntro() {
   const tx = t(), list = trials();
-  // Preload every image while the participant reads the instructions.
-  for (const trial of list) preload(trial.image);
-  for (const src of Object.values(DATA.training_images)) preload(src);
+  // Preload every image while the participant reads the instructions, in the order they are needed:
+  // each block's training examples (and training images for image answers), then its test images.
+  for (const trial of list) {
+    for (const name of trial.options) {
+      for (const src of (DATA.training_examples && DATA.training_examples[name]) || []) preload(src);
+      preload(DATA.training_images[name]);
+    }
+    preload(trial.image);
+  }
 
   let exposure = String(setting("exposure_ms") / 1000);
   if (state.lang !== "en") exposure = exposure.replace(".", ",");
@@ -376,8 +396,15 @@ function renderTrial() {
       }, 50);
     }
   }
-  if (image.complete) startExposure();
-  else image.addEventListener("load", startExposure, { once: true });
+  // Start the exposure only once the image is decoded and painted, so it is really on screen for exposureMs
+  // (usually instant – it was preloaded on the intro page). Hidden until then.
+  image.style.visibility = "hidden";
+  const loaded = image.complete ? Promise.resolve()
+    : new Promise((resolve) => image.addEventListener("load", resolve, { once: true }));
+  loaded.then(() => image.decode?.()).catch(() => {}).then(() => requestAnimationFrame(() => {
+    image.style.visibility = "";
+    startExposure();
+  }));
 
   answers.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -637,6 +664,8 @@ async function init() {
   flushQueue();
   window.addEventListener("online", flushQueue);
   window.addEventListener("pagehide", beaconQueue);
+  // Phones often never fire "pagehide" (the browser is just switched away and killed later).
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") beaconQueue(); });
 }
 
 init();

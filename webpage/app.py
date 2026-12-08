@@ -167,8 +167,15 @@ def intro():
     exposure_s = f"{setting('exposure_ms', EXPOSURE_MS) / 1000:g}"
     trials = current_trials()
     low, high = duration_minutes(trials, setting("exposure_ms", EXPOSURE_MS))
-    return render_template("intro.html", trials=trials, exposure_s=exposure_s, minutes_low=low, minutes_high=high,
-                           age_groups=AGE_GROUPS, devices=DEVICES)
+    # Images to preload, in the order they are needed: each block's training examples, then its test images.
+    preload = []
+    for tr in trials:
+        for name in tr["options"]:
+            preload += TRAINING_EXAMPLES.get(name, []) + ([TRAINING_IMAGES[name]] if name in TRAINING_IMAGES else [])
+        preload.append(tr["image"])
+    preload = list(dict.fromkeys(preload))
+    return render_template("intro.html", trials=trials, preload=preload, exposure_s=exposure_s,
+                           minutes_low=low, minutes_high=high, age_groups=AGE_GROUPS, devices=DEVICES)
 
 
 @app.post("/start")

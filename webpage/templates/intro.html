@@ -2,8 +2,8 @@
 
 {# Preload every image while the participant reads the instructions. #}
 {% block head %}
-  {% for tr in trials %}
-  <link rel="preload" as="image" href="{{ url_for('static', filename=tr.image) }}">
+  {% for src in preload %}
+  <link rel="preload" as="image" href="{{ url_for('static', filename=src) }}">
   {% endfor %}
 {% endblock %}
 

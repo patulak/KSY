@@ -26,7 +26,9 @@ const TIME_ZONE = "Europe/Prague";
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(20000);   // one request at a time, so simultaneous participants don't overwrite each other
+  // One request at a time, so simultaneous participants don't overwrite each other. If the sheet stays
+  // busy, answer "not saved" – the page keeps the rows and retries a few seconds later.
+  if (!lock.tryLock(20000)) return reply({ ok: false, error: "busy" });
   try {
     const data = JSON.parse(e.postData.contents);
     const columns = Array.isArray(data.columns) ? data.columns.map(String).concat("received_at") : [];
@@ -34,24 +36,38 @@ function doPost(e) {
     const receivedAt = Utilities.formatDate(new Date(), TIME_ZONE, "yyyy-MM-dd'T'HH:mm:ss");
     const cache = CacheService.getScriptCache();
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    let saved = 0;
 
-    for (const row of rows) {
-      if (!row || !ID_PATTERN.test(String(row.participant))) continue;
-      // The page resends answers it isn't sure arrived – skip ones already saved (remembered for 6 h).
-      const rowId = `${row.test ? "test" : "results"}-${row.participant}-${row.trial_order}`;
-      if (cache.get(rowId)) continue;
-
-      const sheet = getSheet(spreadsheet, row.test ? "test" : "results", columns);
-      const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-      row.received_at = receivedAt;
-      const values = header.map((name) => (name in row && row[name] !== null ? row[name] : ""));
-      const target = sheet.getRange(sheet.getLastRow() + 1, 1, 1, values.length);
-      target.setNumberFormats([header.map((name) => (TEXT_COLUMNS.includes(name) ? "@" : "General"))]);
-      target.setValues([values]);
-      cache.put(rowId, "1", 21600);
-      saved++;
+    // The page resends answers it isn't sure arrived – skip ones already saved (remembered for 6 h).
+    const rowId = (row) => `${row.test ? "test" : "results"}-${row.participant}-${row.trial_order}`;
+    const valid = rows.filter((row) => row && ID_PATTERN.test(String(row.participant)));
+    const seen = cache.getAll(valid.map(rowId));
+    const bySheet = {};
+    for (const row of valid) {
+      const id = rowId(row);
+      if (seen[id]) continue;
+      seen[id] = "1";   // also skips a duplicate inside this batch
+      (bySheet[row.test ? "test" : "results"] = bySheet[row.test ? "test" : "results"] || []).push(row);
     }
+
+    // One write per sheet (writing row by row took ~0.8 s per answer, so the last block was often
+    // still queued when the participant closed the page).
+    let saved = 0;
+    const done = {};
+    for (const name of Object.keys(bySheet)) {
+      const sheet = getSheet(spreadsheet, name, columns);
+      const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+      const values = bySheet[name].map((row) => {
+        row.received_at = receivedAt;
+        return header.map((col) => (col in row && row[col] !== null ? row[col] : ""));
+      });
+      const target = sheet.getRange(sheet.getLastRow() + 1, 1, values.length, header.length);
+      const formats = header.map((col) => (TEXT_COLUMNS.includes(col) ? "@" : "General"));
+      target.setNumberFormats(values.map(() => formats));
+      target.setValues(values);
+      for (const row of bySheet[name]) done[rowId(row)] = "1";
+      saved += values.length;
+    }
+    if (saved) cache.putAll(done, 21600);
     return reply({ ok: true, saved });
   } catch (error) {
     return reply({ ok: false, error: String(error) });
