@@ -1,0 +1,502 @@
+{
+ "pen": [
+  {
+   "object": "pen",
+   "file": "01_stationery_supplies_pen_blue.png",
+   "model": "stationery_supplies_pen_blue",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/stationery_supplies",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pen",
+   "file": "02_stationery_supplies_pen_fancy.png",
+   "model": "stationery_supplies_pen_fancy",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/stationery_supplies",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pen",
+   "file": "03_pen_0.png",
+   "model": "pen_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pen",
+   "file": "04_pen_1.png",
+   "model": "pen_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "bucket": [
+  {
+   "object": "bucket",
+   "file": "01_wooden_bucket_01.png",
+   "model": "wooden_bucket_01",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_bucket_01",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "bucket",
+   "file": "02_bucket_0.png",
+   "model": "bucket_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "bucket",
+   "file": "03_bucket_1.png",
+   "model": "bucket_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "bucket",
+   "file": "04_bucket_2.png",
+   "model": "bucket_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "whisk": [
+  {
+   "object": "whisk",
+   "file": "01_whisk_0.png",
+   "model": "whisk_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "whisk",
+   "file": "02_whisk_1.png",
+   "model": "whisk_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "whisk",
+   "file": "03_whisk_2.png",
+   "model": "whisk_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "whisk",
+   "file": "04_whisk_3.png",
+   "model": "whisk_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "pencil": [
+  {
+   "object": "pencil",
+   "file": "01_stationery_supplies_pencil_new_a.png",
+   "model": "stationery_supplies_pencil_new_a",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/stationery_supplies",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pencil",
+   "file": "02_stationery_supplies_pencil_new_b.png",
+   "model": "stationery_supplies_pencil_new_b",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/stationery_supplies",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pencil",
+   "file": "03_stationery_supplies_pencil_used.png",
+   "model": "stationery_supplies_pencil_used",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/stationery_supplies",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pencil",
+   "file": "04_pencil_carpenter_0.png",
+   "model": "pencil_carpenter_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "screwdriver": [
+  {
+   "object": "screwdriver",
+   "file": "01_screwdriver.png",
+   "model": "screwdriver",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/screwdriver",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "screwdriver",
+   "file": "02_flathead_screwdriver.png",
+   "model": "flathead_screwdriver",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/flathead_screwdriver",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "screwdriver",
+   "file": "03_screwdrivers_02_a.png",
+   "model": "screwdrivers_02_a",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/screwdrivers_02",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "screwdriver",
+   "file": "04_screwdrivers_02_b.png",
+   "model": "screwdrivers_02_b",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/screwdrivers_02",
+   "license": "CC0 1.0"
+  }
+ ],
+ "hammer": [
+  {
+   "object": "hammer",
+   "file": "01_cross_pein_hammer.png",
+   "model": "cross_pein_hammer",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/cross_pein_hammer",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "hammer",
+   "file": "02_wooden_hammer_01.png",
+   "model": "wooden_hammer_01",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_hammer_01",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "hammer",
+   "file": "03_sledgehammer_01.png",
+   "model": "sledgehammer_01",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/sledgehammer_01",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "hammer",
+   "file": "04_hammer_0.png",
+   "model": "hammer_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "pliers": [
+  {
+   "object": "pliers",
+   "file": "01_pliers_a.png",
+   "model": "pliers_a",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/pliers",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pliers",
+   "file": "02_tongue_groove_pliers_l.png",
+   "model": "tongue_groove_pliers_l",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/tongue_groove_pliers",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pliers",
+   "file": "03_pliers_0.png",
+   "model": "pliers_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "pliers",
+   "file": "04_pliers_1.png",
+   "model": "pliers_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "wrench": [
+  {
+   "object": "wrench",
+   "file": "01_combination_wrench.png",
+   "model": "combination_wrench",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/combination_wrench",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "wrench",
+   "file": "02_adjustable_wrench.png",
+   "model": "adjustable_wrench",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/adjustable_wrench",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "wrench",
+   "file": "03_wrench_0.png",
+   "model": "wrench_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "wrench",
+   "file": "04_wrench_1.png",
+   "model": "wrench_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "broom": [
+  {
+   "object": "broom",
+   "file": "01_plastic_broom.png",
+   "model": "plastic_broom",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/plastic_broom",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "broom",
+   "file": "02_wooden_broom.png",
+   "model": "wooden_broom",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/wooden_broom",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "broom",
+   "file": "03_broom_0.png",
+   "model": "broom_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "broom",
+   "file": "04_broom_1.png",
+   "model": "broom_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "shovel": [
+  {
+   "object": "shovel",
+   "file": "01_rusted_spade_01.png",
+   "model": "rusted_spade_01",
+   "source": "Poly Haven",
+   "url": "https://polyhaven.com/a/rusted_spade_01",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "shovel",
+   "file": "02_shovel_0.png",
+   "model": "shovel_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "shovel",
+   "file": "03_shovel_1.png",
+   "model": "shovel_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "shovel",
+   "file": "04_shovel_3.png",
+   "model": "shovel_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "spoon": [
+  {
+   "object": "spoon",
+   "file": "01_spoon_0.png",
+   "model": "spoon_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "spoon",
+   "file": "02_spoon_1.png",
+   "model": "spoon_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "spoon",
+   "file": "03_spoon_2.png",
+   "model": "spoon_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "spoon",
+   "file": "04_spoon_3.png",
+   "model": "spoon_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "marker": [
+  {
+   "object": "marker",
+   "file": "01_marker_0.png",
+   "model": "marker_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "marker",
+   "file": "02_marker_1.png",
+   "model": "marker_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "marker",
+   "file": "03_marker_2.png",
+   "model": "marker_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "marker",
+   "file": "04_marker_3.png",
+   "model": "marker_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "ruler": [
+  {
+   "object": "ruler",
+   "file": "01_ruler_0.png",
+   "model": "ruler_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "ruler",
+   "file": "02_ruler_1.png",
+   "model": "ruler_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "ruler",
+   "file": "03_ruler_2.png",
+   "model": "ruler_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "ruler",
+   "file": "04_ruler_3.png",
+   "model": "ruler_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "spatula": [
+  {
+   "object": "spatula",
+   "file": "01_spatula_0.png",
+   "model": "spatula_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "spatula",
+   "file": "02_spatula_1.png",
+   "model": "spatula_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "spatula",
+   "file": "03_spatula_2.png",
+   "model": "spatula_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "spatula",
+   "file": "04_spatula_3.png",
+   "model": "spatula_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "tongs": [
+  {
+   "object": "tongs",
+   "file": "01_tongs_0.png",
+   "model": "tongs_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "tongs",
+   "file": "02_tongs_1.png",
+   "model": "tongs_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "tongs",
+   "file": "03_tongs_2.png",
+   "model": "tongs_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "tongs",
+   "file": "04_tongs_3.png",
+   "model": "tongs_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ],
+ "rake": [
+  {
+   "object": "rake",
+   "file": "01_rake_0.png",
+   "model": "rake_0",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "rake",
+   "file": "02_rake_1.png",
+   "model": "rake_1",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "rake",
+   "file": "03_rake_2.png",
+   "model": "rake_2",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  },
+  {
+   "object": "rake",
+   "file": "04_rake_3.png",
+   "model": "rake_3",
+   "source": "own procedural model (webpage/training_models.py)",
+   "license": "CC0 1.0"
+  }
+ ]
+}

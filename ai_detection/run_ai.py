@@ -23,6 +23,7 @@ Usage (from the repo root, with the RPZ venv python):
 import argparse
 import base64
 import csv
+import fnmatch
 import io
 import json
 import os
@@ -32,7 +33,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -89,10 +90,14 @@ def resize(im: Image.Image, width: int) -> Image.Image:
     return im.resize((width, round(im.height * width / im.width)), Image.LANCZOS) if im.width > width else im
 
 
-def build_trials(conditions: dict, repeats: int) -> list[dict]:
+def build_trials(conditions: dict, repeats: int, patterns: list[str] | None = None) -> list[dict]:
+    """patterns: only images whose id or image_path matches one of these globs (all images if None)."""
     categories = load_categories()
     trials = []
-    for entry in load_images():
+    entries = [e for e in load_images()
+               if not patterns or any(fnmatch.fnmatch(e["id"], p) or fnmatch.fnmatch(e["image_path"], p)
+                                      for p in patterns)]
+    for entry in entries:
         correct = OBJECT_NAMES[entry["object"]]
         category = next(c for c in categories if correct in c)  # all 4 items of the category = the 4 options
         for zoom in conditions["zoom"]:
@@ -348,8 +353,13 @@ def main() -> None:
     parser.add_argument("--reference", nargs="+", default=["none", "images"], choices=["none", "images"])
     parser.add_argument("--thinking", nargs="+", default=["off", "on"], choices=["off", "on"])
     parser.add_argument("--rotations", type=int, nargs="+", default=[0, 1, 2, 3])
+    parser.add_argument("--images", nargs="+", metavar="GLOB",
+                        help='Only images whose id or image_path matches, e.g. "book_*_s[0-9][0-9]" (all series '
+                             'renders) or "book_spoon_*".')
     parser.add_argument("--limit", type=int, help="Ask at most this many new trials in this run.")
     parser.add_argument("--sleep", type=float, default=0, help="Seconds to wait between calls.")
+    parser.add_argument("--until", metavar="HH:MM",
+                        help="Stop starting new trials at this local time (the next such time, e.g. 02:00).")
     parser.add_argument("--dry-run", action="store_true", help="Print the plan and the first prompt, ask nothing.")
     args = parser.parse_args()
 
@@ -364,7 +374,7 @@ def main() -> None:
 
     RESULTS.mkdir(exist_ok=True)
     out = RESULTS / f"{args.backend}_{re.sub(r'[^A-Za-z0-9.-]+', '-', model)}.csv"
-    trials = build_trials(conditions, repeats)
+    trials = build_trials(conditions, repeats, args.images)
     done = done_keys(out)
     todo = [t for t in trials if tuple(str(t[k]) for k in KEY_FIELDS) not in done]
     if args.limit is not None:
@@ -379,6 +389,13 @@ def main() -> None:
                 print(f"  [{kind}]", value if kind == "text" else f"image {value.size[0]}x{value.size[1]}")
         return
 
+    deadline = None
+    if args.until:
+        hour, minute = map(int, args.until.split(":"))
+        deadline = datetime.now().replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if deadline <= datetime.now():
+            deadline += timedelta(days=1)
+        print(f"Stops starting new trials at {deadline:%Y-%m-%d %H:%M}.")
     backend = cls(model)
     thinking_log = out.with_name(out.stem + "_thinking.jsonl")
     new_file = not out.exists()
@@ -389,6 +406,10 @@ def main() -> None:
             writer.writeheader()
         correct = 0
         for i, trial in enumerate(todo, 1):
+            if deadline and datetime.now() >= deadline:
+                print(f"\nStopped after {i - 1} trials: reached --until {args.until}.\n"
+                      "Run the same command again to continue.")
+                break
             try:
                 row = run_trial(backend, trial)
             except StopRun as e:

@@ -44,6 +44,7 @@ SECONDS_PER_TRAINING = 15
 ANSWER_MODE = "text"    # "text" = all blocks answer with item names; "image" = training images; "random" = per block, half text / half image (random per participant)
 IMAGE_COLORS = "gray"   # "gray" = all images shown in grayscale, "color" = original colours
 ITEMS_FILE = "dataset_items.md"  # answer item list, relative to the repository root (also: assets/items.md, alternate_items.md)
+IMAGE_SET = "series"    # "series" = only the numbered series renders (renders/<Object>/00NN_compressed.webp); "all" = also the single renders
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 TRAINING_DIR = Path(__file__).resolve().parent / "static" / "images" / "training"
@@ -75,7 +76,7 @@ TEST_PANEL_KEYS = ("theme", "view", "zoom", "answer_mode", "colors", "exposure_m
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
-IMAGES = load_images()
+IMAGES = [e for e in load_images() if IMAGE_SET == "all" or e.get("series")]
 CATEGORIES = load_categories(ROOT / ITEMS_FILE)
 # Czech item name -> its training image, for items that have one.
 TRAINING_IMAGES = {name: f"images/training/{obj}.webp"

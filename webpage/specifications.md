@@ -27,6 +27,9 @@ Current state: **minimum viable product** for local testing.
 - [x] The app calls it directly; the CLI can still export `sequences/seed_<seed>.json` (e.g. to give the AI the same trials).
 - [x] Expanded dataset: 21 images of 16 objects in `renders/occlusion_database.json`. `dataset_items.md` (repo root) groups exactly these 16 objects into 4 categories of 4 (Psací potřeby, Nářadí, Kuchyňské náčiní, Úklid a zahrada), so every answer option is a real dataset object.
 - [x] Series renders: 10 numbered renders each of marker, pen, pencil and ruler (`renders/<Object>-.../<Object>/0001..0010_compressed.png`) added to the database as `book_<object>_s01..s10`. Their `occlusion_percentage` and `key_parts_shown` are still `null` – fill in before analysis.
+- [x] Series renders of 12 objects (writing tools, tools, kitchen; 182 images) in `renders/<Object>/00NN_compressed.webp`, in the database as `book_<object>_sNN`. All database entries point at the git-tracked `*_compressed.webp` renders. The database has 203 images (182 series + 21 single renders).
+- [x] Series occlusion: `occlusion_percentage` = covered share from the frame number (10–90 %; frames 11+ rotated 180°, `rotated_180`), with per-object exceptions checked on the images (hammer, spatula, spoon) – see the database note.
+- [x] `IMAGE_SET` in `app.py`: `"series"` (default) uses only the series renders, `"all"` also the single renders. With `"series"` the cleaning/garden category has no images, so the test has 3 blocks (20 images each with `MAX_TOTAL = 60`).
 - [x] Database objects map to Czech item names in `OBJECT_NAMES` (`generate_sequence.py`).
 
 ### Measurement & storage

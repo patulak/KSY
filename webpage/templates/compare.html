@@ -1,0 +1,34 @@
+{# End-screen comparison with other participants; renderCompare() in docs/app.js builds the same markup. #}
+{% macro ranking(chart, caption) %}
+  <figure class="ranking">
+    <div class="plot">
+      <div class="y">{% for tick in chart.ticks %}<span>{{ tick }}</span>{% endfor %}</div>
+      <div class="bars">
+        {% for bar in chart.bars %}<div class="bar{% if bar.you %} you{% endif %}" style="--h: {{ bar.h }}%" title="{{ bar.title }}"></div>{% endfor %}
+      </div>
+      <span></span>
+      <div class="x"><span>{{ t.compare_place.format(n=chart.total) }}</span><span>{{ t.compare_rank }} →</span><span>{{ t.compare_place.format(n=1) }}</span></div>
+    </div>
+    <figcaption>{{ caption.format(rank=chart.rank, total=chart.total) }}</figcaption>
+  </figure>
+{% endmacro %}
+{% if compare %}
+<section class="compare">
+  <h2>{{ t.compare_title }}</h2>
+  {% if compare.few %}
+  <p class="muted">{{ t.compare_few }}</p>
+  {% else %}
+  <p>{{ t.compare_accuracy.format(acc=compare.acc, pct=compare.pct, avg=compare.avg)|safe }}</p>
+  {{ ranking(compare.acc_chart, t.compare_chart_acc) }}
+  {% if compare.rt %}
+  <p>{{ t.compare_rt.format(rt=compare.rt, pct=compare.rt_pct, avg=compare.rt_avg)|safe }}</p>
+  {{ ranking(compare.rt_chart, t.compare_chart_rt) }}
+  {% endif %}
+  {% if compare.sd %}
+  <p>{% if compare.sd_avg %}{{ t.compare_sd.format(sd=compare.sd, var=compare.var, pct=compare.sd_pct, avg=compare.sd_avg)|safe }}
+     {%- else %}{{ t.compare_sd_own.format(sd=compare.sd, var=compare.var)|safe }}{% endif %}</p>
+  {% endif %}
+  <p class="muted">{{ t.compare_n.format(n=compare.n) }}</p>
+  {% endif %}
+</section>
+{% endif %}
