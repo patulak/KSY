@@ -4,5 +4,6 @@
 <h1>{{ t.done }}</h1>
 <p>{{ t.summary.format(correct=correct, total=total, seconds=seconds) }}</p>
 <p class="muted">{{ t.saved }}</p>
+<p class="results-link"><a href="{{ results_url }}?lang={{ lang }}" target="_blank" rel="noopener">{{ t.results_link }} →</a><br><span class="muted">{{ t.results_note }}</span></p>
 {% include "compare.html" %}
 {% endblock %}

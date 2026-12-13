@@ -77,6 +77,8 @@ button.primary, a.button {
 /* Intro / end */
 .instructions li { margin-bottom: 6px; }
 .muted { color: var(--muted); }
+.results-link { margin-top: 16px; }
+.results-link a { font-weight: 600; }
 
 /* Trial screen */
 .progress { margin: 0; color: var(--muted); }

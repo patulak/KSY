@@ -484,6 +484,7 @@ function renderEnd() {
     <h1>${esc(tx.done)}</h1>
     <p>${esc(fmt(tx.summary, { correct: state.correct, total: state.index, seconds: Math.round((state.finished_at - state.started_at) / 1000) }))}</p>
     <p class="muted" id="save-status"></p>
+    <p class="results-link"><a href="results/?lang=${state.lang}" target="_blank" rel="noopener">${esc(tx.results_link)} →</a><br><span class="muted">${esc(tx.results_note)}</span></p>
     <section class="compare" id="compare" hidden></section>`;
   updateSaveStatus();
   loadComparison();

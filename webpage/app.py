@@ -60,6 +60,7 @@ CSV_COLUMNS = [
 COMPARE_MIN_ANSWERS = 10
 COMPARE_MIN_OTHERS = 3
 RT_LIMIT_MS = 10_000
+RESULTS_URL = "https://patulak.github.io/KSY/results/"   # public analysis (analysis/analyze_v2.py -> docs/results/)
 
 # Asked on the intro screen (labels in translations.py). "screen" = screen size in px, filled in automatically.
 AGE_GROUPS = ["<20", "20-29", "30-49", "50+"]
@@ -267,7 +268,7 @@ def end():
     if "started_at" not in session:
         return redirect(url_for("intro"))
     return render_template("end.html", correct=session["correct"], total=session["index"],
-                           seconds=round(time.time() - session["started_at"]),
+                           seconds=round(time.time() - session["started_at"]), results_url=RESULTS_URL,
                            compare=comparison(session["participant"], session.get("lang", DEFAULT_LANGUAGE)))
 
 

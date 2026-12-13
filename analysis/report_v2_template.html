@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occlusion Series Results</title>
+<script src="plotly-2.35.2.min.js"></script>
+<script>window.Plotly || document.write('<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"><\/script>');</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --text: #0b0b0b; --text-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #3aa07a; --bad: #c8372d; --band: rgba(42,120,214,0.12); --scrim: rgba(0,0,0,0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #45b088; --bad: #e0574c; --band: rgba(57,135,229,0.18); --scrim: rgba(0,0,0,0.7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #45b088; --bad: #e0574c; --band: rgba(57,135,229,0.18); --scrim: rgba(0,0,0,0.7);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1140px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 16px 0 4px; }
+.sub { color: var(--text-2); margin: 0 0 16px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 20px; font-size: 13px; }
+nav.toc a { color: var(--text-2); }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 0 0 20px; scroll-margin-top: 12px; }
+.finding { color: var(--text-2); margin: 0 0 12px; max-width: 84ch; }
+.finding b { color: var(--text); }
+.note { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 100ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .v { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--text-2); font-size: 13px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .panels { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .row, .row3, .panels { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--text-2); font-weight: 500; }
+td.num, th.num { text-align: right; }
+.scroll { overflow-x: auto; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--text-2); }
+.chart { width: 100%; height: 320px; position: relative; }
+.js-plotly-plot .main-svg text { user-select: text; -webkit-user-select: text; pointer-events: auto !important; cursor: text; }
+.chart-wrap { min-width: 0; }
+.ctitle { font-size: 14px; font-weight: 500; color: var(--text); margin: 4px 0 2px; }
+.clegend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; color: var(--text-2); margin: 0 0 2px; }
+.clegend:empty { display: none; }
+.clegend .li { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.clegend .li.off { opacity: .4; }
+.clegend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--c); }
+.clegend i.dash { border-top-style: dashed; }
+.clegend i.sq { width: 11px; height: 11px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 35%, transparent); }
+.langs { float: right; font-size: 13px; }
+.langs a { margin-left: 8px; color: var(--text-2); }
+.langs a.on { color: var(--text); font-weight: 600; text-decoration: none; }
+.howto { color: var(--text-2); font-size: 13px; margin: 0 0 16px; max-width: 110ch; }
+.howto b { color: var(--text); }
+.chart.tall { height: 420px; }
+.chart.short { height: 260px; }
+.chart.panel { height: 230px; }
+.gallery-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--page); color: var(--text); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.gallery button { all: unset; cursor: pointer; display: block; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--page); }
+.gallery button:focus-visible { outline: 2px solid var(--s1); }
+.thumb { aspect-ratio: 16/9; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transform: scale(2.6); transform-origin: 50% 27%; }
+.gallery .cap { padding: 4px 8px; font-size: 12px; color: var(--text-2); display: flex; justify-content: space-between; gap: 6px; }
+.gallery .cap b { color: var(--text); }
+.meter { height: 4px; background: var(--grid); }
+.meter i { display: block; height: 100%; background: var(--s1); }
+dialog { border: none; border-radius: 12px; padding: 0; width: min(1100px, 96vw); background: var(--surface); color: var(--text); }
+dialog::backdrop { background: var(--scrim); }
+.v-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; gap: 12px; flex-wrap: wrap; }
+.v-top .btns { display: flex; gap: 6px; }
+dialog button { font: inherit; border: 1px solid var(--border); background: var(--page); color: var(--text); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.v-imgs { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; padding: 0 14px; }
+.v-imgs img { width: 100%; display: block; filter: grayscale(1); border-radius: 6px; }
+.v-crop { overflow: hidden; border-radius: 6px; aspect-ratio: 16/9; }
+.v-crop img { transform: scale(2.6); transform-origin: 50% 27%; }
+@media (max-width: 760px) { .v-imgs { grid-template-columns: 1fr; } }
+.v-stats { padding: 10px 14px 14px; color: var(--text-2); font-size: 14px; }
+.v-stats b { color: var(--text); }
+.wip { border: 1px solid var(--s2); background: color-mix(in srgb, var(--s2) 10%, transparent); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; color: var(--text-2); font-size: 14px; }
+.wip b { color: var(--text); }
+#no-data { display: none; padding: 40px 16px; max-width: 70ch; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div id="no-data"><h1>Template only</h1><p>This file is the report template and has no data. Run <code>python analysis/analyze_v2.py</code> and open <code>analysis/report_v2.html</code> (keep it next to <code>plotly-2.35.2.min.js</code>).</p></div>
+<main id="main">
+  <div class="wip" id="wip"></div>
+  <h1>Occlusion series: human results (v2)</h1>
+  <p class="sub" id="sub"></p>
+  <p class="howto" id="howto"></p>
+  <nav class="toc">
+    <a href="#s-people">Participants</a><a href="#s-occ">Occlusion</a><a href="#s-objects">Objects</a><a href="#s-series">Series per object</a>
+    <a href="#s-rot">Which end is covered</a><a href="#s-parts">Object parts</a><a href="#s-conf">Confusions</a><a href="#s-zoom">Zoom</a><a href="#s-zoomdev">Zoom × device</a><a href="#s-size">Image size</a>
+    <a href="#s-device">Device</a><a href="#s-age">Age</a><a href="#s-speed">Speed vs accuracy</a><a href="#s-learn">Learning</a><a href="#s-rt">Reaction time</a><a href="#s-power">How many people?</a><a href="#s-gallery">All images</a>
+  </nav>
+  <div class="tiles" id="tiles"></div>
+
+  <section id="s-people">
+    <h2>Participants</h2>
+    <p class="finding" id="f-people"></p>
+    <div class="row3">
+      <div class="chart short" id="c-age"></div>
+      <div class="chart short" id="c-devices"></div>
+      <div class="chart short" id="c-lang"></div>
+    </div>
+    <div class="chart short" id="c-people-acc" style="margin-top:12px"></div>
+    <details><summary>Per-participant table</summary><div class="scroll" id="t-people"></div></details>
+  </section>
+
+  <section id="s-occ">
+    <h2 data-pub="Occlusion">How much occlusion can people take?</h2>
+    <p class="finding" id="f-occ"></p>
+    <div class="row">
+      <div class="chart" id="c-occ-acc"></div>
+      <div class="chart" id="c-occ-rt"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="chart" id="c-occ-cat"></div>
+      <div class="scroll" id="t-models" style="align-self:center"></div>
+    </div>
+    <p class="note">Occlusion % per image from <code>renders/occlusion_database.json</code>, grouped into 10 % bins (the 0–15 % bin also holds spatula's 0 % images, which pulls it down). Bars/lines: 95 % Wilson intervals. Orange line: logistic fit. Dashed: chance (25 %). RT chart: median RT with interquartile range, and the relative RT (trial RT ÷ that person's median) with 95 % bootstrap intervals. “Controlled” models add object and participant as fixed effects, so they compare like with like.</p>
+  </section>
+
+  <section id="s-objects">
+    <h2 data-pub="Objects">Objects differ far more than occlusion levels</h2>
+    <p class="finding" id="f-objects"></p>
+    <div class="row">
+      <div class="chart tall" id="c-obj-acc"></div>
+      <div class="chart tall" id="c-obj-rt"></div>
+    </div>
+    <div class="scroll"><table id="t-objects"></table></div>
+    <p class="note">“Halfway point” = occlusion at which the fitted accuracy reaches 62.5 % (halfway between perfect and guessing), only where the drop is significant. Category accuracy: <span id="n-cat"></span></p>
+  </section>
+
+  <section id="s-series">
+    <h2 data-pub="Series per object">Each series, step by step</h2>
+    <p class="finding">Every dot is one image (size = number of answers): blue = original orientation, orange = object rotated 180° (the book covers the other end). The grey line is the logistic fit over both. Hover for RT and the wrong answers; <b>click a dot to see the image</b>.</p>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <section id="s-rot">
+    <h2 data-pub="Original vs rotated">Which end is covered matters for some objects</h2>
+    <p class="finding" id="f-rot"></p>
+    <div class="row">
+      <div class="chart" id="c-rot"></div>
+      <div class="scroll" id="t-rot" style="align-self:center"></div>
+    </div>
+    <p class="note">Odds ratio of rotated vs original, controlling for occlusion % and participant (logistic). Wilcoxon: per-person accuracy, original vs rotated, people who saw both. Pooled over these objects: <span id="n-rot"></span></p>
+  </section>
+
+  <section id="s-parts">
+    <h2 data-pub="Object parts">Which part of the object carries the recognition?</h2>
+    <p class="finding" id="f-parts"></p>
+    <h3>What was measured</h3>
+    <div class="row">
+      <div class="chart" id="c-heat-acc" style="height:560px"></div>
+      <div class="chart" id="c-heat-rt" style="height:560px"></div>
+    </div>
+    <p class="note">One row per object and covering direction (“head hidden first” = the book starts covering at the head and moves towards the other end). Cells: accuracy / median relative RT of the images in that occlusion bin (hover for n). Grey = no images.</p>
+    <h3 data-pub="Combined view (both covering directions)">Combined view: one row per object, both covering directions together</h3>
+    <div class="chart" id="c-part-comb" style="height:520px"></div>
+    <p class="note">Model estimate per tenth of the length (end A left → end B right, named in the row label). Colour and first number: accuracy points lost when that part is hidden. Second number: % slower correct answers. ✱ = above the noise floor for accuracy, ⁺ = above the noise floor for RT (permutation p &lt; 0.05). Empty: cannot be estimated (that part is hidden in every image or in none; objects shown from one direction only).</p>
+    <h3 data-pub="Accuracy and RT per part">Accuracy and RT separately, with the noise floor</h3>
+    <div class="row">
+      <div class="chart" id="c-part-acc" style="height:460px"></div>
+      <div class="chart" id="c-part-rt" style="height:460px"></div>
+    </div>
+    <p class="note">How the model works: each object is split into 10 equal parts along its length. For every image we know which parts the book hides (occlusion % taken as the hidden share of the length, from end A in the original series and from end B in the rotated one). A penalised logistic model (neighbouring parts smoothed; participant ability as an offset) estimates the accuracy points lost when a part gets hidden, at that object's typical accuracy. The RT model does the same for the relative RT of correct answers. <b>Calibration:</b> hiding a part cannot make an object easier to recognise, so the effects are constrained to be ≥ 0. To see the noise, the model is refitted 200 times with the images shuffled across answers, so occlusion carries no information. The 95th percentile of those fits is the <b>noise floor</b> (in hover), the size a cell reaches by chance alone. Cells marked * beat it (permutation p &lt; 0.05). Hover also shows a 95 % bootstrap interval over participants.</p>
+    <details><summary>Without the ≥ 0 constraint, and a model-free check</summary>
+      <div class="row" style="margin-top:8px">
+        <div class="chart" id="c-part-free" style="height:460px"></div>
+        <div class="chart" id="c-part-raw" style="height:460px"></div>
+      </div>
+      <p class="note" id="n-part-free"></p>
+    </details>
+  </section>
+
+  <section id="s-conf">
+    <h2 data-pub="Confusions">What do people answer instead?</h2>
+    <p class="finding" id="f-conf"></p>
+    <div class="row3" id="conf"></div>
+    <p class="note">Rows = object shown, columns = answer given, % of that row (count in hover). The diagonal is correct.</p>
+  </section>
+
+  <section id="s-zoom"></section>
+  <section id="s-zoomdev">
+    <h2 data-pub="Zoom × device">Does zoom help more on a phone than on a computer?</h2>
+    <p class="finding" id="f-zoomdev"></p>
+    <div class="row">
+      <div class="chart" id="c-zd-acc"></div>
+      <div class="chart" id="c-zd-rt"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="chart" id="c-zd-people"></div>
+      <div class="scroll" id="t-zd" style="align-self:center"></div>
+    </div>
+    <p class="note">Zoom changes within a person, device between people, so the cleanest test compares each person's own zoom gain (2× minus 1×) between phone and computer users (Mann-Whitney). The model is a trial-level logistic on phone + computer answers: occlusion + object + participant + zoom + zoom × phone; the interaction says how much smaller/larger the zoom odds ratio is on a phone. Tablet and “other” are too few people to test.</p>
+  </section>
+  <section id="s-size"></section>
+  <section id="s-device"></section>
+  <section id="s-age"></section>
+  <section id="s-speed">
+    <h2>Speed vs accuracy: groups, people, images</h2>
+    <p class="finding" id="f-speed"></p>
+    <div class="row">
+      <div class="chart" id="c-speed-people"></div>
+      <div class="chart" id="c-speed-groups"></div>
+    </div>
+    <p class="note">People with at least 20 answers. Group points = median person of that group. The v1 export had only 20–29-year-olds (9 people), so it could not show an age effect; its “slower = less accurate” pattern was across images and between correct and wrong answers, which v2 shows as well (see Reaction time in detail).</p>
+  </section>
+
+  <section id="s-learn">
+    <h2 data-pub="Position in the test">Does performance change during the test?</h2>
+    <p class="finding" id="f-learn"></p>
+    <div class="row">
+      <div class="chart" id="c-learn-acc"></div>
+      <div class="chart" id="c-learn-rt"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="chart short" id="c-block-acc"></div>
+      <div class="chart short" id="c-block-rt"></div>
+    </div>
+    <h3 data-pub="Position within a block">Warm-up after each new block</h3>
+    <div class="row">
+      <div class="chart" id="c-pib-acc"></div>
+      <div class="chart" id="c-pib-rt"></div>
+    </div>
+    <div class="scroll" id="t-learn" style="margin-top:8px"></div>
+    <p class="note">Each block brings a new category with new answer buttons. Shaded: the first <span class="warm-n"></span> trials of a block, left out in the “without warm-up” variant (dashed lines above). Trials grouped by position (1–10, 11–20, …); people who stopped early only appear in the first bins (see hover). Learning odds ratio per 10 trials controls for occlusion, object and participant. Blocks are the category groups, in random order per person.</p>
+  </section>
+
+  <section id="s-rt">
+    <h2>Reaction time in detail</h2>
+    <p class="finding" id="f-rt"></p>
+    <div class="chart" id="c-rel" style="height:640px"></div>
+    <p class="note">Relative RT = trial RT ÷ that person's median RT (100 % = their normal speed); this removes the difference between fast and slow people. Lines: 95 % bootstrap intervals of the median.</p>
+    <div class="row" style="margin-top:16px">
+      <div class="chart" id="c-hist"></div>
+      <div class="chart" id="c-people-rt"></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <div class="chart" id="c-sa"></div>
+      <div class="chart" id="c-person-sa"></div>
+    </div>
+    <p class="note" id="n-rt"></p>
+    <h3 data-pub="Slow-answer cut-off">Does the slow-answer cut-off change anything?</h3>
+    <div class="scroll" id="t-rules"></div>
+    <p class="note">Slow answers are left out of RT statistics only; they still count for accuracy. “Wrong vs own median” = median relative RT of wrong answers. Occlusion effect = % slower correct answers per +10 % occlusion (controlled for object and person). Zoom p = Wilcoxon on per-person medians.</p>
+  </section>
+
+  <section id="s-power">
+    <h2>How many more people would we need?</h2>
+    <p class="finding" id="f-power"></p>
+    <div class="chart tall" id="c-power"></div>
+    <div class="scroll" id="t-power"></div>
+    <p class="note">Simulation: participants are drawn with replacement from the current data (keeping the share of each group) to make experiments of N people, the same per-person test is run, and power = share of simulated experiments with p &lt; 0.05 (400 runs per N). N counts the people who enter that test (e.g. only phone + computer users who saw both zoom levels; only people with ≥ 20 answers for person-level comparisons). This takes the observed effect as the true one. Effects estimated from ~30 people are often overestimated, so treat the numbers as a lower bound. “Not reached” = still below 80 % at 500 people: the observed effect is about zero, and more people would most likely confirm “no difference”.</p>
+  </section>
+
+  <section id="s-gallery">
+    <h2>All images</h2>
+    <p class="finding">Every image with its accuracy. Thumbnails are cropped to the book; click for the full image as participants saw it.</p>
+    <div class="gallery-filter">
+      <label>Object <select id="g-obj"><option value="">all</option></select></label>
+      <label>Sort <select id="g-sort"><option value="acc">accuracy (worst first)</option><option value="occ">series order</option><option value="rt">reaction time (slowest first)</option></select></label>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-top"><b id="v-title"></b><div class="btns"><button type="button" id="v-prev">← Prev</button><button type="button" id="v-next">Next →</button><button type="button" id="v-close">Close ✕</button></div></div>
+  <div class="v-imgs"><img id="v-img" alt=""><div class="v-crop"><img id="v-img2" alt=""></div></div>
+  <div class="v-stats" id="v-stats"></div>
+</dialog>
+
+<script>
+const D = /*__DATA__*/null;
+if (!D || typeof Plotly === "undefined") {
+  document.getElementById("main").style.display = "none";
+  const nd = document.getElementById("no-data"); nd.style.display = "block";
+  if (D) nd.innerHTML = "<h1>Plotly not found</h1><p>Keep <code>report_v2.html</code> next to <code>plotly-2.35.2.min.js</code> in the <code>analysis</code> folder (run <code>python analysis/analyze_v2.py</code> once to download it).</p>";
+  throw new Error("no data / plotly");
+}
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = (v, d = 0) => v == null ? "–" : (v * 100).toFixed(d) + " %";
+const ms = v => v == null ? "–" : Math.round(v) + " ms";
+const fp = p => p == null ? "n/a" : p < 0.001 ? "p < 0.001" : "p = " + p.toFixed(3);
+const sigB = (p, t) => p != null && p < 0.05 ? `<b>${t}</b>` : t;
+// ---------------------------------------------------------------- language (English / Czech)
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q === "cs" || q === "en") { try { localStorage.setItem("ksy-report-lang", q); } catch (e) {} return q; }
+  try { const s = localStorage.getItem("ksy-report-lang"); if (s) return s; } catch (e) {}
+  return (navigator.language || "").toLowerCase().startsWith("cs") ? "cs" : "en";
+})();
+document.documentElement.lang = LANG;
+const CS = {
+  // headings, navigation, tiles, controls
+  "Occlusion series: human results (v2)": "Série zakrytí: výsledky lidí (v2)",
+  "Participants": "Účastníci", "Occlusion": "Zakrytí", "Objects": "Předměty", "Series per object": "Série podle předmětu",
+  "Original vs rotated": "Původní vs otočené", "Object parts": "Části předmětů", "What was measured": "Naměřená data",
+  "Combined view (both covering directions)": "Souhrnný pohled (oba směry zakrývání)",
+  "Combined view: one row per object, both covering directions together": "Souhrnný pohled: jeden řádek na předmět, oba směry zakrývání",
+  "Accuracy and RT per part": "Přesnost a RT podle části", "Confusions": "Záměny", "Zoom": "Přiblížení", "Zoom × device": "Přiblížení × zařízení",
+  "Image size": "Velikost obrázku", "Displayed image width": "Zobrazená šířka obrázku", "Device": "Zařízení", "Age": "Věk", "Age group": "Věková skupina",
+  "Language": "Jazyk", "Speed vs accuracy": "Rychlost vs přesnost", "Speed vs accuracy: groups, people, images": "Rychlost vs přesnost: skupiny, lidé, obrázky",
+  "Learning": "Učení", "Position in the test": "Pořadí v testu", "Position within a block": "Pozice v bloku", "Reaction time": "Reakční doba",
+  "Reaction time in detail": "Reakční doba podrobně", "Slow-answer cut-off": "Hranice pomalých odpovědí", "All images": "Všechny obrázky",
+  "Which end is covered": "Původní vs otočené", "Per-participant table": "Tabulka účastníků",
+  "Without the ≥ 0 constraint, and a model-free check": "Bez omezení ≥ 0 a kontrola bez modelu",
+  "answers": "odpovědí", "accuracy (chance 25 %)": "přesnost (náhoda 25 %)", "median reaction time": "medián reakční doby",
+  "Object": "Předmět", "Sort": "Řadit", "all": "vše", "accuracy (worst first)": "přesnost (nejhorší první)", "series order": "pořadí v sérii",
+  "reaction time (slowest first)": "reakční doba (nejpomalejší první)", "← Prev": "← Předchozí", "Next →": "Další →", "Close ✕": "Zavřít ✕",
+  // chart titles
+  "Accuracy": "Přesnost", "Accuracy by occlusion": "Přesnost podle zakrytí", "Reaction time by occlusion": "Reakční doba podle zakrytí",
+  "Accuracy by occlusion, per category": "Přesnost podle zakrytí a kategorie", "Accuracy per object (colour = category)": "Přesnost podle předmětu (barva = kategorie)",
+  "Relative reaction time per object": "Relativní reakční doba podle předmětu", "Accuracy by position in the test": "Přesnost podle pořadí v testu",
+  "Reaction time by position in the test": "Reakční doba podle pořadí v testu", "Accuracy by block": "Přesnost podle bloku", "Relative RT by block": "Relativní RT podle bloku",
+  "Accuracy by position within the block": "Přesnost podle pozice v bloku", "Relative RT by position within the block": "Relativní RT podle pozice v bloku",
+  "Every condition on the same relative-RT scale": "Všechny podmínky na stejné škále relativní RT", "RT distribution, correct vs wrong": "Rozložení RT: správné vs špatné odpovědi",
+  "Each person's median RT (IQR; colour = accuracy)": "Medián RT každého účastníka (IQR; barva = přesnost)",
+  "Per image: accuracy vs median RT (click a dot)": "Po obrázcích: přesnost vs medián RT (klikněte na bod)", "Per person: speed vs accuracy": "Po účastnících: rychlost vs přesnost",
+  "Accuracy by device and zoom": "Přesnost podle zařízení a přiblížení", "Median RT by device and zoom": "Medián RT podle zařízení a přiblížení",
+  "Each person's zoom gain vs their image width": "Přínos přiblížení u každého účastníka vs šířka obrázku", "Each person (colour = age group)": "Účastníci (barva = věková skupina)",
+  "Groups (median person; size = people)": "Skupiny (medián; velikost = počet lidí)", "Accuracy per participant (sorted; red = excluded)": "Přesnost podle účastníka (seřazeno; červeně = vyřazení)",
+  "Power vs number of people in the test": "Síla testu vs počet lidí",
+  "Accuracy by occlusion and covering direction": "Přesnost podle zakrytí a směru zakrývání", "Relative RT by occlusion and covering direction": "Relativní RT podle zakrytí a směru zakrývání",
+  "Cost of hiding each part: accuracy points · % slower": "Cena zakrytí části: body přesnosti · % pomaleji",
+  "Accuracy points lost when this part is hidden": "Ztráta přesnosti (body), když je část zakrytá", "% slower (correct answers) when this part is hidden": "% pomaleji (správné odpovědi), když je část zakrytá",
+  "Unconstrained model: accuracy points lost": "Model bez omezení: ztráta přesnosti (body)", "Model-free: accuracy when visible − when hidden": "Bez modelu: přesnost viditelná − zakrytá",
+  // axes
+  "median RT (ms)": "medián RT (ms)", "occlusion %": "zakrytí %", "trial": "pokus", "trial within block": "pokus v bloku", "shown": "zobrazeno", "answered": "odpověď",
+  "share of answers": "podíl odpovědí", "people": "lidé", "people (log scale)": "lidé (log. škála)", "participant": "účastník", "participant, fastest → slowest": "účastníci od nejrychlejšího",
+  "image width at 1× (CSS px)": "šířka obrázku při 1× (CSS px)", "accuracy": "přesnost", "accuracy 2× − 1×": "přesnost 2× − 1×", "RT ÷ person's median": "RT ÷ medián účastníka",
+  "part of the length, % from end A": "část délky, % od konce A", "power": "síla testu",
+  // legend and category labels
+  "median RT · whiskers: middle 50 % of answers": "medián RT · úsečky: prostředních 50 % odpovědí", "RT ÷ person's median · 95 % CI": "RT ÷ medián účastníka · 95% IS",
+  "RT ÷ person's median, without warm-up": "RT ÷ medián účastníka, bez zahřívání", "all trials": "všechny pokusy", "without warm-up": "bez zahřívacích pokusů",
+  "original": "původní", "rotated": "otočené", "rotated 180°": "otočené o 180°", "1× zoom": "přiblížení 1×", "2× zoom": "přiblížení 2×", "correct": "správně", "wrong": "špatně",
+  "writing tools": "psací potřeby", "tools": "nářadí", "kitchen": "kuchyň", "phone": "mobil", "computer": "počítač", "tablet": "tablet", "other": "jiné",
+  "age": "věk", "device": "zařízení", "1× (whole image)": "1× (celý obrázek)", "2× (zoomed in)": "2× (přiblíženo)", "Czech": "čeština", "English": "angličtina",
+  "Occlusion %": "Zakrytí %", "Orientation": "Orientace", "Category": "Kategorie", "Result": "Výsledek", "Test position": "Pozice v testu",
+  "first third": "první třetina", "middle third": "prostřední třetina", "last third": "poslední třetina", "excluded": "vyřazen",
+  // object ends (part heatmaps)
+  "back end": "zadní konec", "cap": "víčko", "nib": "hrot", "tip": "špička", "end A": "konec A", "end B": "konec B", "head": "hlava", "handle end": "konec rukojeti",
+  "handle": "rukojeť", "handles": "rukojeti", "jaws": "čelisti", "open end": "otevřený konec", "bowl": "miska", "blade": "čepel", "wire loops": "dráty", "hinge end": "kloub", "tips": "špičky",
+  // tables
+  "Effect of +10 % occlusion": "Vliv +10 % zakrytí", "Estimate (95 % CI)": "Odhad (95% IS)", "Odds of correct, plain": "Šance na správnou odpověď, bez kontrol",
+  "Odds of correct, controlled for object + person": "Šance na správnou odpověď, kontrola předmětu a osoby", "RT of correct answers, controlled": "RT správných odpovědí, s kontrolou",
+  "Answers": "Odpovědi", "Accuracy (95 % CI)": "Přesnost (95% IS)", "Median RT": "Medián RT", "Relative RT": "Relativní RT", "Odds per +10 % occl.": "Šance na +10 % zakrytí",
+  "Halfway point": "Bod poloviny", "Original": "Původní", "Rotated": "Otočené", "Odds ratio (95 % CI)": "Poměr šancí (95% IS)", "Image width": "Šířka obrázku",
+  "Phone": "Mobil", "Computer": "Počítač", "People with both zoom levels": "Lidé s oběma úrovněmi přiblížení", "Median accuracy gain from zoom": "Medián přínosu přiblížení",
+  "Median RT at 2× ÷ 1×": "Medián RT při 2× ÷ 1×", "Zoom odds ratio (model)": "Poměr šancí přiblížení (model)", "Trials": "Pokusy",
+  "Accuracy 1st → 2nd half": "Přesnost 1. → 2. polovina", "Odds per 10 trials": "Šance na 10 pokusů", "RT of correct per 10 trials": "RT správných na 10 pokusů",
+  "ρ within person": "ρ v rámci osoby", "Left out": "Vynecháno", "Their accuracy": "Jejich přesnost", "Wrong vs own median": "Špatné vs vlastní medián",
+  "Occlusion effect on RT": "Vliv zakrytí na RT", "> 3× own median": "> 3× vlastní medián", "Zoom RT p": "p přiblížení (RT)", "none": "nic", "Effect": "Efekt", "Observed": "Pozorováno",
+};
+const NAMES_CS = { pen: "Pero", marker: "Fix", pencil: "Tužka", ruler: "Pravítko", hammer: "Kladivo", screwdriver: "Šroubovák", pliers: "Kleště",
+  wrench: "Klíč na matice", spoon: "Lžička", spatula: "Stěrka", whisk: "Metla", tongs: "Kleštičky" };
+const tr = s => (LANG === "cs" && typeof s === "string" && CS[s] !== undefined) ? CS[s] : s;
+const L2 = (en, cs) => LANG === "cs" ? cs : en;                // inline text in both languages
+// word/phrase replacements for hover texts (longest first)
+const HOVER_CS = [
+  ["of own median", "vlastního mediánu"], ["not estimable", "nelze odhadnout"], ["no images", "žádné obrázky"], ["points lost", "bodů ztráta"],
+  ["noise floor", "hladina šumu"], ["permutation", "permutace"], ["zoom gain", "přínos přiblížení"], ["without warm-up", "bez zahřívání"],
+  ["correct", "správně"], ["wrong", "špatně"], ["people", "lidí"], ["median", "medián"], ["answers", "odpovědí"], ["occluded", "zakryto"],
+  ["slower", "pomaleji"], ["trials", "pokusy"], ["position", "pozice"], ["in block", "v bloku"], ["image", "obrázek"], ["shown", "zobrazeno"],
+  ["answered", "odpověď"], ["hidden in", "zakryto v"], ["visible in", "viditelné v"], ["visible", "viditelné"], ["hidden", "zakryté"],
+  ["accuracy", "přesnost"], ["phone", "mobil"], ["computer", "počítač"], ["other", "jiné"], ["block", "blok"], ["points", "bodů"], ["of", "z"],
+];
+const trHover = s => {
+  if (LANG !== "cs" || typeof s !== "string") return s;
+  return HOVER_CS.reduce((t, [en, cs]) => t.replace(new RegExp(`(?<![\\w%{])${en.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w}])`, "g"), cs), s);
+};
+const NAMES = { pen: "Pen", marker: "Marker", pencil: "Pencil", ruler: "Ruler", hammer: "Hammer", screwdriver: "Screwdriver",
+  pliers: "Pliers", wrench: "Wrench", spoon: "Spoon", spatula: "Spatula", whisk: "Whisk", tongs: "Tongs" };
+const nm = o => (LANG === "cs" ? NAMES_CS[o] : NAMES[o]) || o;
+const RT_RANGE = [0, 1800];
+const CFG = { displayModeBar: false, responsive: true, doubleClick: false };
+const O = D.overview, M = D.models;
+
+function L(extra = {}) {
+  const ax = { gridcolor: css("--grid"), linecolor: css("--axis"), zeroline: false, automargin: true, fixedrange: true };
+  const out = {
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", dragmode: false,
+    font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12, color: css("--text-2") },
+    margin: { l: 56, r: 16, t: 12, b: 44 }, showlegend: false,
+    hoverlabel: { bgcolor: css("--surface"), font: { color: css("--text") } },
+  };
+  Object.assign(out, extra);
+  out.margin = { ...out.margin, t: 12 };            // titles and legends are HTML above the chart (selectable text)
+  out.showlegend = false;
+  delete out.title; delete out.legend;
+  const axTitle = a => a && a.title ? { ...a, title: { ...a.title, text: tr(a.title.text) } } : a;
+  out.xaxis = { ...ax, ...(axTitle(extra.xaxis) || {}) };
+  out.yaxis = { ...ax, ...(axTitle(extra.yaxis) || {}) };
+  if (extra.yaxis2) out.yaxis2 = { ...ax, showgrid: false, ...axTitle(extra.yaxis2) };
+  return out;
+}
+const accAx = (lo = 0, extra = {}) => ({ tickformat: ".0%", range: [lo, 1.04], title: { text: "accuracy" }, ...extra });
+const relAx = (extra = {}) => ({ tickformat: ".0%", title: { text: "RT ÷ person's median" }, ...extra });
+const errY = rows => ({ type: "data", symmetric: false, array: rows.map(r => r.hi - r.acc), arrayminus: rows.map(r => r.acc - r.lo), color: css("--muted"), thickness: 1, width: 3 });
+const errX = rows => ({ type: "data", symmetric: false, array: rows.map(r => r.hi - r.acc), arrayminus: rows.map(r => r.acc - r.lo), color: css("--muted"), thickness: 1, width: 3 });
+const relErr = rows => ({ type: "data", symmetric: false, array: rows.map(r => r.rel_hi == null ? 0 : r.rel_hi - r.rel), arrayminus: rows.map(r => r.rel_lo == null ? 0 : r.rel - r.rel_lo), color: css("--muted"), thickness: 1, width: 3 });
+const iqr = rows => ({ type: "data", symmetric: false, array: rows.map(r => r.rt_q3 - r.rt), arrayminus: rows.map(r => r.rt - r.rt_q1), color: css("--muted"), thickness: 1, width: 3 });
+const chanceH = (x0, x1, xref = "x") => ({ type: "line", xref, yref: "y", x0, x1, y0: 0.25, y1: 0.25, line: { color: css("--muted"), dash: "dash", width: 1 } });
+
+/** Translate a trace's visible strings (name, category labels, hover). */
+function trTrace(t) {
+  const out = { ...t, name: tr(t.name) };
+  for (const k of ["x", "y", "text"]) if (Array.isArray(t[k])) out[k] = t[k].map(v => typeof v === "string" ? tr(v) : v);
+  if (t.hovertemplate) out.hovertemplate = Array.isArray(t.hovertemplate) ? t.hovertemplate.map(trHover) : trHover(t.hovertemplate);
+  return out;
+}
+/** Plotly chart with its title and legend as HTML above it, so the text can be selected and copied. */
+function plot(id, traces, layout = {}) {
+  const gd = document.getElementById(id);
+  let wrap = gd.parentElement.classList.contains("chart-wrap") ? gd.parentElement : null;
+  if (!wrap) {
+    wrap = document.createElement("div"); wrap.className = "chart-wrap";
+    gd.parentNode.insertBefore(wrap, gd);
+    wrap.append(Object.assign(document.createElement("div"), { className: "ctitle" }), Object.assign(document.createElement("div"), { className: "clegend" }), gd);
+  }
+  const title = typeof layout.title === "string" ? layout.title : layout.title && layout.title.text;
+  wrap.querySelector(".ctitle").innerHTML = title ? tr(title) : "";
+  const r = Plotly.newPlot(gd, traces.map(trTrace), L(layout), CFG);
+  if (layout.showlegend) {
+    const draw = () => drawLegend(gd, wrap.querySelector(".clegend"));
+    draw(); gd.on("plotly_afterplot", draw);
+  }
+  return r;
+}
+function traceColor(t) {
+  const c = (t.line && t.line.color) || (t.marker && t.marker.color);
+  return Array.isArray(c) ? c[0] : c || css("--text-2");
+}
+function drawLegend(gd, box) {
+  box.innerHTML = gd.data.map((t, i) => (t.showlegend === false || !t.name) ? "" :
+    `<span class="li${t.visible === "legendonly" ? " off" : ""}" data-i="${i}" title="${L2("click to hide / show", "kliknutím skrýt / zobrazit")}">` +
+    `<i class="${t.type === "bar" || t.type === "histogram" ? "sq" : "ln"}${t.line && t.line.dash && t.line.dash !== "solid" ? " dash" : ""}" style="--c:${traceColor(t)}"></i>${t.name}</span>`).join("");
+  box.querySelectorAll(".li").forEach(b => b.onclick = () => {
+    if (!window.getSelection().isCollapsed) return;           // selecting text, not toggling
+    const i = +b.dataset.i; Plotly.restyle(gd, { visible: gd.data[i].visible === "legendonly" ? true : "legendonly" }, [i]);
+  });
+}
+
+// ---------------------------------------------------------------- header
+const N_ALL = O.participants + D.excluded.length;
+document.getElementById("howto").innerHTML = L2(
+  `<b>How to read the charts.</b> Accuracy: bars/points with 95 % confidence intervals. Median RT: bars, whiskers = middle 50 % of the answers (25th–75th percentile). ` +
+  `<b>RT ÷ person's median</b> (relative RT): every answer time divided by the median time of the person who gave it, so 100 % = that person's usual speed. ` +
+  `This removes the difference between fast and slow people; points show the median of these ratios with a 95 % bootstrap interval. Hover over a chart for exact numbers.`,
+  `<b>Jak číst grafy.</b> Přesnost: sloupce/body s 95% intervalem spolehlivosti. Medián RT (reakční doby): sloupce, úsečky = prostředních 50 % odpovědí (25.–75. percentil). ` +
+  `<b>RT ÷ medián účastníka</b> (relativní RT): každá doba odpovědi vydělená mediánem doby téhož člověka, takže 100 % = jeho obvyklá rychlost. ` +
+  `Tím se odstraní rozdíl mezi rychlými a pomalými lidmi; body ukazují medián těchto poměrů s 95% bootstrap intervalem. Přesná čísla se ukážou po najetí myší na graf.`);
+document.getElementById("sub").textContent = L2(
+  `${O.participants} participants used (+ ${D.excluded.length} excluded, ${N_ALL} took part) · ${O.trials} answers · ${O.images} images of ${O.objects} objects · collected ${O.first} – ${O.last}`,
+  `${O.participants} účastníků v analýze (+ ${D.excluded.length} vyřazeno, celkem ${N_ALL}) · ${O.trials} odpovědí · ${O.images} obrázků ${O.objects} předmětů · sběr ${O.first} – ${O.last}`);
+document.getElementById("tiles").innerHTML = [
+  [`${O.participants} + (${D.excluded.length})`, L2(`participants used + (excluded) · ${N_ALL} took part`, `účastníků v analýze + (vyřazení) · celkem ${N_ALL}`)],
+  [O.trials, tr("answers")], [pct(O.accuracy), tr("accuracy (chance 25 %)")], [ms(O.median_rt), tr("median reaction time")]]
+  .map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+const langLink = code => { const u = new URL(location.href); u.searchParams.set("lang", code); return `<a href="${u.search}${u.hash}" class="${code === LANG ? "on" : ""}">${code === "cs" ? "Čeština" : "English"}</a>`; };
+document.getElementById("wip").innerHTML = `<span class="langs">${langLink("cs")}${langLink("en")}</span>` + L2(
+  `<b>Work in progress.</b> Preliminary analysis; data collection is still running, so the numbers will change as more people take part. Data up to ${O.last}`,
+  `<b>Rozpracováno.</b> Předběžná analýza; sběr dat stále probíhá, takže se čísla budou s dalšími účastníky měnit. Data do ${O.last}`) +
+  (D.public ? ` · <a href="https://patulak.github.io/KSY/">${L2("Take the test", "Vyzkoušet test")}</a>` : "") + ".";
+
+// ---------------------------------------------------------------- viewer
+const V = { list: [], i: 0 };
+const ALL = D.objects.flatMap(o => o.images);
+const byId = Object.fromEntries(ALL.map(i => [i.image, i]));
+const dlg = document.getElementById("viewer");
+function openViewer(id, list) { V.list = list && list.length ? list : [id]; V.i = Math.max(0, V.list.indexOf(id)); show(); dlg.showModal(); }
+function show() {
+  const im = byId[V.list[V.i]];
+  document.getElementById("v-img").src = im.src; document.getElementById("v-img2").src = im.src;
+  document.getElementById("v-title").textContent = `${im.image} (${V.i + 1} / ${V.list.length})`;
+  document.getElementById("v-stats").innerHTML =
+    `${nm(im.object)} · <b>${im.occ} %</b> ${L2("occluded", "zakryto")} · ${im.rotated ? tr("rotated 180°") : L2("original orientation", "původní orientace")} · ${L2("step", "krok")} s${String(im.step).padStart(2, "0")}<br>` +
+    `<b>${pct(im.acc)}</b> ${L2("correct", "správně")} (${im.correct} / ${im.n}, 95% ${L2("CI", "IS")} ${pct(im.lo)}–${pct(im.hi)}) · ${L2("median RT", "medián RT")} <b>${ms(im.rt)}</b>` +
+    (im.wrong ? `<br>${L2("Wrong answers", "Špatné odpovědi")}: ${im.wrong}` : "");
+}
+document.getElementById("v-prev").onclick = () => { V.i = (V.i - 1 + V.list.length) % V.list.length; show(); };
+document.getElementById("v-next").onclick = () => { V.i = (V.i + 1) % V.list.length; show(); };
+document.getElementById("v-close").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.addEventListener("keydown", e => { if (!dlg.open) return;
+  if (e.key === "ArrowLeft") document.getElementById("v-prev").click(); if (e.key === "ArrowRight") document.getElementById("v-next").click(); });
+const onClickImage = (id, listFn) => document.getElementById(id).on("plotly_click", ev => {
+  const im = ev.points[0].customdata; if (im && im.image) openViewer(im.image, listFn ? listFn(im) : null); });
+
+// ---------------------------------------------------------------- participants
+const countBars = (id, rows, title) => plot(id, [{ type: "bar", x: rows.map(r => r.level), y: rows.map(r => r.count),
+  marker: { color: css("--s1") }, text: rows.map(r => r.count), textposition: "outside", cliponaxis: false, hovertemplate: "%{x}: %{y} people<extra></extra>" }],
+  { title, yaxis: { title: { text: "people" }, rangemode: "tozero" } });
+countBars("c-age", D.ages, "Age group");
+countBars("c-devices", D.devices, "Device");
+countBars("c-lang", D.languages.map(r => ({ ...r, level: r.level === "cs" ? "Czech" : "English" })), "Language");
+const PE = D.people;
+plot("c-people-acc", [{ type: "bar", x: PE.map((p, i) => i + 1), y: PE.map(p => p.acc),
+  marker: { color: PE.map(p => p.excluded ? css("--bad") : css("--s1")) },
+  customdata: PE.map(p => [p.pid, p.n, p.device, p.age, Math.round(p.rt)]),
+  hovertemplate: "%{customdata[0]}: %{y:.0%} of %{customdata[1]} answers<br>%{customdata[2]}, %{customdata[3]}, median %{customdata[4]} ms<extra></extra>" }],
+  { title: "Accuracy per participant (sorted; red = excluded)", yaxis: accAx(0), xaxis: { title: { text: "participant" }, showticklabels: false },
+    shapes: [chanceH(0.5, PE.length + 0.5)] });
+document.getElementById("t-people").innerHTML = `<table><tr><th>ID</th><th class="num">Answers</th><th class="num">Accuracy</th><th class="num">Median RT</th><th>Device</th><th>Age</th><th>Language</th>${D.public ? "" : "<th>Screen</th>"}<th class="num">Image width</th><th></th></tr>` +
+  PE.map(p => `<tr><td>${p.pid}</td><td class="num">${p.n}</td><td class="num">${pct(p.acc)}</td><td class="num">${ms(p.rt)}</td><td>${p.device}</td><td>${p.age}</td><td>${p.lang}</td>${D.public ? "" : `<td>${p.screen}</td>`}<td class="num">${p.img ? Math.round(p.img) + " px" : "–"}</td><td>${p.excluded ? "excluded" : ""}</td></tr>`).join("") + "</table>";
+const exShort = D.excluded.filter(e => e.reason === "short"), exChance = D.excluded.filter(e => e.reason === "chance");
+const ages = Object.fromEntries(D.ages.map(r => [r.level, r.count])), devs = Object.fromEntries(D.devices.map(r => [r.level, r.count]));
+document.getElementById("f-people").innerHTML =
+  `${O.participants} people answered (median ${O.trials_per_person} answers each): ${ages["<20"] || 0} under 20, ${ages["20-29"] || 0} aged 20–29, ${ages["50+"] || 0} aged 50+; ` +
+  `${devs.phone || 0} on a phone, ${devs.computer || 0} on a computer, ${devs.tablet || 0} on a tablet. ` +
+  `Left out of everything else (counts above are without them): ` +
+  `<b>${exShort.length}</b> ${exShort.length === 1 ? "person" : "people"} who gave fewer than 20 answers (${exShort.map(e => e.n).join(", ") || "–"} answers)` +
+  (exChance.length ? `, and <b>${exChance.map(e => `${e.pid} (${pct(e.acc)} of ${e.n} correct)`).join(", ")}</b>, not above the 25 % chance level, so most likely the task was misunderstood` : "") + `.`;
+
+// ---------------------------------------------------------------- occlusion
+const OC = D.occ, OX = OC.map(r => r.level);
+const fit = occ => 1 / (1 + Math.exp(-(M.curve.b0 + M.curve.b10 * occ / 10)));
+plot("c-occ-acc", [
+  { type: "bar", x: OX, y: OC.map(r => r.acc), marker: { color: css("--s1") }, error_y: errY(OC), customdata: OC.map(r => [r.n, r.participants]),
+    hovertemplate: "%{x} % occluded<br>%{y:.0%} correct (n=%{customdata[0]}, %{customdata[1]} people)<extra></extra>" },
+  { type: "scatter", mode: "lines", x: OX, y: OC.map(r => fit(r.mid)), line: { color: css("--s2"), width: 2 }, hoverinfo: "skip" }],
+  { title: "Accuracy by occlusion", yaxis: accAx(0), xaxis: { type: "category", title: { text: "occlusion %" } }, shapes: [chanceH(-0.5, OX.length - 0.5)] });
+plot("c-occ-rt", [
+  { type: "bar", name: "median RT · whiskers: middle 50 % of answers", x: OX, y: OC.map(r => r.rt), marker: { color: css("--band"), line: { color: css("--s1"), width: 1 } }, error_y: iqr(OC),
+    hovertemplate: "%{x} %: median %{y:.0f} ms<extra></extra>" },
+  { type: "scatter", mode: "lines+markers", name: "RT ÷ person's median · 95 % CI", x: OX, y: OC.map(r => r.rel), yaxis: "y2", error_y: relErr(OC),
+    line: { color: css("--s2"), width: 2 }, hovertemplate: "%{x} %: %{y:.0%} of own median<extra></extra>" }],
+  { title: "Reaction time by occlusion", showlegend: true, legend: { orientation: "h", y: 1.34, x: 1, xanchor: "right", font: { size: 11 } }, margin: { l: 56, r: 56, t: 80, b: 44 }, xaxis: { type: "category", title: { text: "occlusion %" } },
+    yaxis: { title: { text: "median RT (ms)" }, range: RT_RANGE }, yaxis2: relAx({ overlaying: "y", side: "right", range: [0.6, 1.6] }) });
+const CATC = { "writing tools": css("--s1"), tools: css("--s2"), kitchen: css("--s3") };
+const CAT_OF = Object.fromEntries(D.objects.map(o => [o.object, o.category]));
+plot("c-occ-cat", Object.entries(D.occ_cat).map(([c, rows]) => ({ type: "scatter", mode: "lines+markers", name: c, x: rows.map(r => r.level), y: rows.map(r => r.acc),
+  line: { color: CATC[c], width: 2 }, customdata: rows.map(r => r.n), hovertemplate: c + " · %{x} %: %{y:.0%} (n=%{customdata})<extra></extra>" })),
+  { title: "Accuracy by occlusion, per category", showlegend: true, yaxis: accAx(0), xaxis: { type: "category", categoryorder: "array", categoryarray: OX, title: { text: "occlusion %" } },
+    shapes: [chanceH(-0.5, OX.length - 0.5)] });
+document.getElementById("t-models").innerHTML = `<table><tr><th>Effect of +10 % occlusion</th><th class="num">Estimate (95 % CI)</th><th class="num">p</th></tr>` +
+  `<tr><td>Odds of correct, plain</td><td class="num">× ${M.plain.or10.toFixed(2)} (${M.plain.lo.toFixed(2)}–${M.plain.hi.toFixed(2)})</td><td class="num">${fp(M.plain.p)}</td></tr>` +
+  `<tr><td>Odds of correct, controlled for object + person</td><td class="num">× ${M.controlled.or10.toFixed(2)} (${M.controlled.lo.toFixed(2)}–${M.controlled.hi.toFixed(2)})</td><td class="num">${fp(M.controlled.p)}</td></tr>` +
+  `<tr><td>RT of correct answers, controlled</td><td class="num">+${M.rt.pct10.toFixed(1)} % (${M.rt.lo.toFixed(1)}–${M.rt.hi.toFixed(1)})</td><td class="num">${fp(M.rt.p)}</td></tr></table>`;
+const mid = OC.slice(1, 6), midAcc = mid.reduce((s, r) => s + r.acc * r.n, 0) / mid.reduce((s, r) => s + r.n, 0);
+document.getElementById("f-occ").innerHTML =
+  `Accuracy stays around <b>${pct(midAcc)}</b> from 20 to 60 % occlusion, then drops: ${pct(OC[6].acc)} at 70 %, ${pct(OC[7].acc)} at 80 % and <b>${pct(OC[8].acc)} at 90 %</b>. ` +
+  `Each extra 10 % of occlusion multiplies the odds of a correct answer by <b>${M.controlled.or10.toFixed(2)}</b> once object and person are controlled for (${fp(M.controlled.p)}; ${M.plain.or10.toFixed(2)} without controls). ` +
+  `Correct answers also get slightly slower, <b>+${M.rt.pct10.toFixed(1)} % per 10 %</b> (${fp(M.rt.p)}) – small next to the accuracy drop: people do not wait longer, they guess. ` +
+  `Writing tools barely react to occlusion; tools and kitchen items carry the effect.`;
+
+// ---------------------------------------------------------------- objects
+const OB = D.objects, OBr = [...OB].reverse();
+plot("c-obj-acc", [{ type: "bar", orientation: "h", y: OBr.map(o => nm(o.object)), x: OBr.map(o => o.acc), error_x: errX(OBr),
+  marker: { color: OBr.map(o => CATC[o.category]) }, customdata: OBr.map(o => [o.n, o.category]),
+  hovertemplate: "%{y} (%{customdata[1]})<br>%{x:.0%} correct, n=%{customdata[0]}<extra></extra>" }],
+  { title: "Accuracy per object (colour = category)", margin: { l: 96, r: 16, t: 36, b: 40 }, xaxis: accAx(0, { title: { text: "" } }),
+    shapes: [{ type: "line", x0: 0.25, x1: 0.25, y0: -0.5, y1: OB.length - 0.5, line: { color: css("--muted"), dash: "dash", width: 1 } }] });
+plot("c-obj-rt", [{ type: "scatter", mode: "markers", y: OBr.map(o => nm(o.object)), x: OBr.map(o => o.rel), error_x: { type: "data", symmetric: false,
+  array: OBr.map(o => o.rel_hi - o.rel), arrayminus: OBr.map(o => o.rel - o.rel_lo), color: css("--muted"), thickness: 1, width: 3 },
+  marker: { color: OBr.map(o => CATC[o.category]), size: 10 }, customdata: OBr.map(o => Math.round(o.rt)),
+  hovertemplate: "%{y}: %{x:.0%} of own median (median %{customdata} ms)<extra></extra>" }],
+  { title: "Relative reaction time per object", margin: { l: 96, r: 16, t: 36, b: 40 }, xaxis: relAx({ title: { text: "" } }),
+    shapes: [{ type: "line", x0: 1, x1: 1, y0: -0.5, y1: OB.length - 0.5, line: { color: css("--muted"), dash: "dot", width: 1 } }] });
+const half = o => (o.p < 0.05 && o.half_occ != null && o.half_occ >= 0 && o.half_occ <= 90) ? Math.round(o.half_occ) + " %" : (o.p < 0.05 ? "> 90 %" : "–");
+document.getElementById("t-objects").innerHTML =
+  `<tr><th>Object</th><th>Category</th><th class="num">Answers</th><th class="num">Accuracy (95 % CI)</th><th class="num">Median RT</th><th class="num">Relative RT</th><th class="num">Odds per +10 % occl.</th><th class="num">Halfway point</th></tr>` +
+  OB.map(o => `<tr><td>${nm(o.object)}</td><td>${o.category}</td><td class="num">${o.n}</td><td class="num">${pct(o.acc)} (${pct(o.lo)}–${pct(o.hi)})</td>` +
+    `<td class="num">${ms(o.rt)}</td><td class="num">${pct(o.rel)}</td><td class="num">${o.p < 0.05 ? "<b>× " + Math.exp(o.b10).toFixed(2) + "</b> (" + fp(o.p) + ")" : "n.s."}</td><td class="num">${half(o)}</td></tr>`).join("");
+const CT = D.category, catAcc = Object.fromEntries(CT.rows.map(r => [r.level, r.acc]));
+document.getElementById("n-cat").textContent = CT.rows.map(r => `${r.level} ${pct(r.acc)}`).join(", ") + ` (${CT.tests.acc_test}, ${fp(CT.tests.acc_p)}).`;
+const sp = OB.find(o => o.object === "spatula"), wh = OB.find(o => o.object === "whisk");
+const spLow = sp.images.filter(i => i.occ <= 15), spLowAcc = spLow.reduce((s, i) => s + i.correct, 0) / spLow.reduce((s, i) => s + i.n, 0);
+document.getElementById("f-objects").innerHTML =
+  `Writing tools are recognised almost always (${pct(catAcc["writing tools"])}), tools ${pct(catAcc.tools)}, kitchen items only ${pct(catAcc.kitchen)}. ` +
+  `<b>Spatula (${pct(sp.acc)})</b> and <b>whisk (${pct(wh.acc)})</b> are hard even when barely covered: spatula reaches only ${pct(spLowAcc)} at 0–15 % occlusion, ` +
+  `so its problem is the stimulus or its name, not the occlusion. Hard objects are also answered more slowly than each person's normal speed, writing tools faster.`;
+
+// ---------------------------------------------------------------- series panels
+const panels = document.getElementById("panels");
+OB.forEach((o, k) => {
+  const div = document.createElement("div"); div.className = "chart panel"; div.id = "pan" + k; panels.appendChild(div);
+  const list = [...o.images].sort((a, b) => (a.rotated - b.rotated) || (a.occ - b.occ)).map(i => i.image);
+  const trs = [false, true].filter(r => o.images.some(i => i.rotated === r)).map(r => {
+    const ims = o.images.filter(i => i.rotated === r).sort((a, b) => a.occ - b.occ);
+    return { type: "scatter", mode: "markers+lines", name: r ? "rotated" : "original", x: ims.map(i => i.occ), y: ims.map(i => i.acc),
+      line: { color: r ? css("--s2") : css("--s1"), width: 1, dash: "dot" }, marker: { color: r ? css("--s2") : css("--s1"), size: ims.map(i => 5 + Math.sqrt(i.n) * 1.6) },
+      customdata: ims, hovertemplate: ims.map(i => `${i.image}<br>${i.occ} %: ${pct(i.acc)} (${i.correct}/${i.n}), median ${ms(i.rt)}` + (i.wrong ? `<br>wrong: ${i.wrong}` : "") + "<extra></extra>") };
+  });
+  const fx = Array.from({ length: 19 }, (_, i) => i * 5);
+  trs.push({ type: "scatter", mode: "lines", x: fx, y: fx.map(x => 1 / (1 + Math.exp(-(o.b0 + o.b10 * x / 10)))), line: { color: css("--muted"), width: 2 }, hoverinfo: "skip" });
+  plot(div.id, trs, { title: { text: `${nm(o.object)} · ${pct(o.acc)}${o.rotation ? ` · ${L2("rotation", "otočení")} ` + (o.rotation.p < 0.05 ? fp(o.rotation.p) : "n.s.") : ""}`, font: { size: 13 } },
+    margin: { l: 40, r: 8, t: 30, b: 34 }, yaxis: accAx(0, { title: { text: "" }, dtick: 0.25 }), xaxis: { range: [-3, 95], dtick: 30, title: { text: "occlusion %", standoff: 2 } },
+    shapes: [{ type: "line", x0: -3, x1: 95, y0: 0.25, y1: 0.25, line: { color: css("--muted"), dash: "dash", width: 1 } }] });
+  onClickImage(div.id, () => list);
+});
+
+// ---------------------------------------------------------------- rotation
+const RO = OB.filter(o => o.rotation);
+plot("c-rot", [false, true].map(r => ({ type: "bar", name: r ? "rotated 180°" : "original", x: RO.map(o => nm(o.object)),
+  y: RO.map(o => o.rotation.rows[r ? 1 : 0].acc), marker: { color: r ? css("--s2") : css("--s1") },
+  error_y: errY(RO.map(o => o.rotation.rows[r ? 1 : 0])), customdata: RO.map(o => o.rotation.rows[r ? 1 : 0].n),
+  hovertemplate: "%{x}: %{y:.0%} (n=%{customdata})<extra></extra>" })),
+  { barmode: "group", showlegend: true, title: "Original vs rotated", yaxis: accAx(0) });
+document.getElementById("t-rot").innerHTML = `<table><tr><th>Object</th><th class="num">Original</th><th class="num">Rotated</th><th class="num">Odds ratio (95 % CI)</th><th class="num">p</th><th class="num">Wilcoxon</th></tr>` +
+  RO.map(o => { const r = o.rotation; return `<tr><td>${nm(o.object)}</td><td class="num">${pct(r.rows[0].acc)}</td><td class="num">${pct(r.rows[1].acc)}</td>` +
+    `<td class="num">${r.or.toFixed(2)} (${r.lo.toFixed(2)}–${r.hi.toFixed(2)})</td><td class="num">${sigB(r.p, fp(r.p))}</td><td class="num">${sigB(r.wilcoxon_p, fp(r.wilcoxon_p))}</td></tr>`; }).join("") + "</table>";
+const OR = D.orientation;
+document.getElementById("n-rot").textContent = `${OR.rows.map(r => `${r.level} ${pct(r.acc)}`).join(" vs ")} (${OR.tests.acc_test}, ${fp(OR.tests.acc_p)}); RT ${OR.tests.rt_test}: ${fp(OR.tests.rt_p)}.`;
+const rsig = RO.filter(o => o.rotation.p < 0.05);
+document.getElementById("f-rot").innerHTML =
+  `For <b>${rsig.map(o => `${nm(o.object).toLowerCase()} (${pct(o.rotation.rows[0].acc)} → ${pct(o.rotation.rows[1].acc)})`).join(", ")}</b> the rotated series is significantly harder, ` +
+  `in both the logistic model and the per-person Wilcoxon test. In the rotated whisk images the wire loops are under the book and only the handle sticks out; ` +
+  `in the rotated spatula images only the small blade tip is left. So the same amount of occlusion can be easy or hard depending on <i>which part</i> stays visible. ` +
+  `Hammer, pliers, screwdriver and spoon show no significant difference.`;
+
+// ---------------------------------------------------------------- confusion
+const confEl = document.getElementById("conf");
+D.confusion.forEach((c, k) => {
+  const div = document.createElement("div"); div.className = "chart"; div.id = "conf" + k; confEl.appendChild(div);
+  const z = c.counts.map(row => { const s = row.reduce((a, b) => a + b, 0); return row.map(v => s ? v / s : 0); });
+  plot(div.id, [{ type: "heatmap", z, x: c.names, y: c.names, customdata: c.counts, zmin: 0, zmax: 1, showscale: false,
+    colorscale: [[0, css("--surface")], [1, css("--s1")]], text: z.map(r => r.map(v => Math.round(v * 100) + "%")), texttemplate: "%{text}",
+    hovertemplate: "shown %{y}, answered %{x}: %{customdata} (%{z:.0%})<extra></extra>" }],
+    { title: tr(c.category), margin: { l: 100, r: 8, t: 36, b: 90 }, yaxis: { autorange: "reversed", title: { text: "shown" } }, xaxis: { title: { text: "answered" }, tickangle: -35 } });
+});
+const kc = D.confusion.find(c => c.category === "kitchen"), si = kc.names.indexOf("Stěrka"), li = kc.names.indexOf("Lžička");
+document.getElementById("f-conf").innerHTML =
+  `Writing tools are almost never confused. The biggest single error: <b>spatula answered as “Lžička” ${kc.counts[si][li]}×</b> – as often as it was answered correctly (${kc.counts[si][si]}×) – ` +
+  `so the test spatula's rounded blade reads as a spoon. Whisk is mostly taken for a spoon or a spatula; among tools, hammer and pliers are mixed up with everything else.`;
+
+// ---------------------------------------------------------------- comparison sections (same layout as the v1 report)
+function compSection(id, c, finding, opts = {}) {
+  const s = document.getElementById(id), t = c.tests;
+  s.innerHTML = `<h2>${c.title}</h2><p class="finding">${finding}</p><div class="row"><div class="chart short" id="${id}-a"></div><div class="chart short" id="${id}-r"></div></div>` +
+    `<p class="note">Accuracy: ${t.acc_test}, ${fp(t.acc_p)}. Reaction time: ${t.rt_test === "-" ? "no per-person test (more than two levels, or too few people per level)" : t.rt_test + ", " + fp(t.rt_p)}. ${c.note || ""} ${opts.note || ""}</p>`;
+  const rows = c.rows, x = rows.map(r => `${tr(r.level)}<br><span style="font-size:10px">n=${r.n}, ${r.participants} p.</span>`);
+  plot(id + "-a", [{ type: "bar", x, y: rows.map(r => r.acc), error_y: errY(rows), marker: { color: css("--s1") },
+    hovertemplate: rows.map(r => `${r.level}: ${pct(r.acc)} (${r.correct}/${r.n}, ${r.participants} people)<extra></extra>`) }],
+    { title: "Accuracy", yaxis: accAx(0.4) });
+  plot(id + "-r", [
+    { type: "bar", name: "median RT · whiskers: middle 50 % of answers", x, y: rows.map(r => r.rt), error_y: iqr(rows), marker: { color: css("--band"), line: { color: css("--s1"), width: 1 } },
+      hovertemplate: rows.map(r => `${r.level}: median ${ms(r.rt)} (IQR ${ms(r.rt_q1)}–${ms(r.rt_q3)})<extra></extra>`) },
+    { type: "scatter", mode: "markers", name: "RT ÷ person's median · 95 % CI", x, y: rows.map(r => r.rel), yaxis: "y2", error_y: relErr(rows), marker: { color: css("--s2"), size: 10 },
+      hovertemplate: rows.map(r => `${r.level}: ${pct(r.rel)} of own median<extra></extra>`) }],
+    { title: "Reaction time", showlegend: true, legend: { orientation: "h", y: 1.34, x: 1, xanchor: "right", font: { size: 11 } }, margin: { l: 56, r: 56, t: 80, b: 44 }, yaxis: { title: { text: "median RT (ms)" }, range: RT_RANGE },
+      yaxis2: relAx({ overlaying: "y", side: "right", range: [0.6, 1.6] }) });
+}
+const Z = D.zoom, Zm = Z.model;
+compSection("s-zoom", Z, `Zooming in to 2× helps: <b>${pct(Z.rows[0].acc)} → ${pct(Z.rows[1].acc)}</b> correct (${fp(Z.tests.acc_p)}; controlled for occlusion, object and person the odds rise × ${Zm.or.toFixed(2)}, ${fp(Zm.p)}), ` +
+  `and answers are faster (median ${ms(Z.rows[0].rt)} → ${ms(Z.rows[1].rt)}, ${fp(Z.tests.rt_p)} on per-person medians). The objects are small in the full frame, so enlarging them is a real help.`);
+const S = D.size, Sm = S.model;
+compSection("s-size", S, `How large the scene appeared on screen matters too: each extra 100 px of displayed width (image width × zoom) multiplies the odds of a correct answer by <b>${Sm.or100.toFixed(2)}</b> ` +
+  `(${fp(Sm.p)}, controlled for occlusion and object; widths ${Math.round(S.range[0])}–${Math.round(S.range[1])} px). Smallest group ${pct(S.rows[0].acc)}, largest ${pct(S.rows[S.rows.length - 1].acc)}. ` +
+  `The same story as zoom, measured continuously.`, { note: "Displayed width = width of the image element in CSS pixels (column image_px) × zoom. It mixes screen size (between people) and zoom (within people), so the RT test is not paired." });
+const DV = D.device;
+compSection("s-device", DV, `Device differences are small and confounded with people: ${DV.rows.map(r => `${r.level} ${pct(r.acc)} (${r.participants} p.)`).join(", ")}. ` +
+  `Tablet and “other” are one or two people each, so they mostly show those individuals. Relative RT is 100 % by construction for a between-person factor; compare the medians.`);
+const AG = D.age;
+compSection("s-age", AG, `By age: ${AG.rows.map(r => `${r.level} ${pct(r.acc)} (${r.participants} p.)`).join(", ")} (${AG.tests.acc_test}, ${fp(AG.tests.acc_p)}). ` +
+  `The 50+ group is two people, and age goes together with device, so treat this as descriptive.`);
+
+// ---------------------------------------------------------------- learning
+const LE = D.learning, LR = LE.rows;
+plot("c-learn-acc", [{ type: "scatter", mode: "lines+markers", x: LR.map(r => r.level), y: LR.map(r => r.acc), error_y: errY(LR), line: { color: css("--s1"), width: 2 },
+  name: "all trials", customdata: LR.map(r => [r.n, r.participants]), hovertemplate: "trials %{x}: %{y:.0%} (n=%{customdata[0]}, %{customdata[1]} people)<extra></extra>" },
+  { type: "scatter", mode: "lines+markers", name: "without warm-up", x: D.learning_nowarm.rows.map(r => r.level), y: D.learning_nowarm.rows.map(r => r.acc),
+    line: { color: css("--s1"), width: 2, dash: "dash" }, marker: { symbol: "circle-open" }, hovertemplate: "without warm-up, trials %{x}: %{y:.0%}<extra></extra>" }],
+  { title: "Accuracy by position in the test", showlegend: true, yaxis: accAx(0.4), xaxis: { type: "category", title: { text: "trial" } } });
+plot("c-learn-rt", [
+  { type: "bar", name: "median RT · whiskers: middle 50 % of answers", x: LR.map(r => r.level), y: LR.map(r => r.rt), error_y: iqr(LR), marker: { color: css("--band"), line: { color: css("--s1"), width: 1 } },
+    hovertemplate: "trials %{x}: median %{y:.0f} ms<extra></extra>" },
+  { type: "scatter", mode: "lines+markers", name: "RT ÷ person's median · 95 % CI", x: LR.map(r => r.level), y: LR.map(r => r.rel), yaxis: "y2", error_y: relErr(LR), line: { color: css("--s2"), width: 2 },
+    hovertemplate: "trials %{x}: %{y:.0%} of own median<extra></extra>" },
+  { type: "scatter", mode: "lines+markers", name: "RT ÷ person's median, without warm-up", x: D.learning_nowarm.rows.map(r => r.level), y: D.learning_nowarm.rows.map(r => r.rel), yaxis: "y2",
+    line: { color: css("--s2"), width: 2, dash: "dash" }, marker: { symbol: "circle-open" }, hovertemplate: "without warm-up, trials %{x}: %{y:.0%} of own median<extra></extra>" }],
+  { title: "Reaction time by position in the test", showlegend: true, legend: { orientation: "h", y: 1.34, x: 1, xanchor: "right", font: { size: 11 } }, margin: { l: 56, r: 56, t: 80, b: 44 }, xaxis: { type: "category", title: { text: "trial" } },
+    yaxis: { title: { text: "median RT (ms)" }, range: RT_RANGE }, yaxis2: relAx({ overlaying: "y", side: "right", range: [0.6, 1.6] }) });
+const BL = LE.by_block.map(r => ({ ...r, level: L2("block ", "blok ") + r.level }));
+plot("c-block-acc", [{ type: "bar", x: BL.map(r => r.level), y: BL.map(r => r.acc), error_y: errY(BL), marker: { color: css("--s1") }, hovertemplate: "%{x}: %{y:.0%}<extra></extra>" }],
+  { title: "Accuracy by block", yaxis: accAx(0.4) });
+plot("c-block-rt", [{ type: "scatter", mode: "markers", x: BL.map(r => r.level), y: BL.map(r => r.rel), error_y: relErr(BL), marker: { color: css("--s2"), size: 10 }, hovertemplate: "%{x}: %{y:.0%} of own median<extra></extra>" }],
+  { title: "Relative RT by block", yaxis: relAx({ range: [0.6, 1.6] }) });
+document.getElementById("f-learn").innerHTML =
+  `People get much faster: median RT falls from <b>${ms(LR[0].rt)}</b> in the first 10 trials to <b>${ms(LR[LR.length - 1].rt)}</b> in the last 10 ` +
+  `(Spearman ρ = ${LE.rho.toFixed(2)}, ${fp(LE.rho_p)}; within each person ρ = ${LE.rho_w.toFixed(2)}, ${fp(LE.rho_w_p)}). ` +
+  `Accuracy also improves a little: ${pct(LE.acc_first)} in the first half vs ${pct(LE.acc_second)} in the second (Fisher ${fp(LE.acc_p)}); ` +
+  `controlled for occlusion, object and person the odds rise × ${LE.or10.toFixed(2)} per 10 trials (${fp(LE.or10_p)}). The first 10 trials are a slow warm-up.`;
+
+// ---------------------------------------------------------------- reaction time in detail
+const R = D.rt, conds = R.conditions;
+const groups = [...new Set(conds.map(c => c.group))];
+const cLab = c => `${tr(c.group)}: ${tr(c.level)}`, yLab = conds.map(cLab);
+const GC = [css("--s1"), css("--s2"), css("--s3"), "#8a6fd1", "#c9a227", "#d16fa6", "#7a8a99"];
+plot("c-rel", groups.map((g, gi) => { const cs = conds.filter(c => c.group === g); return {
+  type: "scatter", mode: "markers", name: g, y: cs.map(cLab), x: cs.map(c => c.rel),
+  error_x: { type: "data", symmetric: false, array: cs.map(c => c.rel_hi - c.rel), arrayminus: cs.map(c => c.rel - c.rel_lo), color: css("--muted"), thickness: 1, width: 3 },
+  marker: { size: 9, color: GC[gi % GC.length] },
+  customdata: cs.map(c => [c.n, Math.round(c.rt)]), hovertemplate: "%{y}: %{x:.0%} of own median (n=%{customdata[0]}, median %{customdata[1]} ms)<extra></extra>" }; }),
+  { title: "Every condition on the same relative-RT scale", margin: { l: 190, r: 16, t: 36, b: 40 }, xaxis: relAx({ range: [0.6, 2.1] }),
+    yaxis: { autorange: "reversed", categoryorder: "array", categoryarray: yLab, tickfont: { size: 11 }, dtick: 1 },
+    shapes: [{ type: "line", x0: 1, x1: 1, y0: 0, y1: 1, yref: "paper", line: { color: css("--muted"), dash: "dot", width: 1 } }] });
+const TR = R.trials;
+plot("c-hist", [1, 0].map(c => ({ type: "histogram", name: c ? "correct" : "wrong", x: TR.filter(t => t.correct === c).map(t => t.rt),
+  xbins: { start: 0, end: 4000, size: 100 }, histnorm: "probability", marker: { color: c ? css("--s1") : css("--s2") }, opacity: 0.7,
+  hovertemplate: (c ? "correct" : "wrong") + " %{x} ms: %{y:.1%}<extra></extra>" })),
+  { title: "RT distribution, correct vs wrong", barmode: "overlay", showlegend: true, xaxis: { range: [0, 4000], title: { text: "ms" } }, yaxis: { tickformat: ".0%", title: { text: "share of answers" } } });
+const RP = R.people;
+plot("c-people-rt", [{ type: "scatter", mode: "markers", x: RP.map((p, i) => i + 1), y: RP.map(p => p.rt),
+  error_y: { type: "data", symmetric: false, array: RP.map(p => p.rt_q3 - p.rt), arrayminus: RP.map(p => p.rt - p.rt_q1), color: css("--muted"), thickness: 1, width: 0 },
+  marker: { size: 8, color: RP.map(p => p.acc), colorscale: [[0, css("--bad")], [1, css("--s1")]], cmin: 0.5, cmax: 1, showscale: false },
+  customdata: RP.map(p => [p.id, p.device, p.acc, p.n]), hovertemplate: "%{customdata[0]} (%{customdata[1]}): median %{y:.0f} ms, %{customdata[2]:.0%} correct of %{customdata[3]}<extra></extra>" }],
+  { title: "Each person's median RT (IQR; colour = accuracy)", yaxis: { title: { text: "ms" }, range: [0, 3000] }, xaxis: { title: { text: "participant, fastest → slowest" }, showticklabels: false } });
+const SA = R.sa;
+plot("c-sa", [{ type: "scatter", mode: "markers", x: SA.map(s => s.rt), y: SA.map(s => s.acc), customdata: SA.map(s => byId[s.image]),
+  marker: { color: SA.map(s => CATC[CAT_OF[s.object]]), size: 8, opacity: 0.8 },
+  hovertemplate: SA.map(s => `${s.image}<br>${pct(s.acc)} correct, median ${ms(s.rt)}<extra></extra>`) }],
+  { title: "Per image: accuracy vs median RT (click a dot)", xaxis: { title: { text: "median RT (ms)" }, range: RT_RANGE }, yaxis: accAx(0) });
+onClickImage("c-sa", () => SA.map(s => s.image));
+plot("c-person-sa", [{ type: "scatter", mode: "markers", x: RP.map(p => p.rt), y: RP.map(p => p.acc), marker: { color: css("--s1"), size: 9 },
+  customdata: RP.map(p => [p.id, p.n]), hovertemplate: "%{customdata[0]}: %{x:.0f} ms, %{y:.0%} (n=%{customdata[1]})<extra></extra>" }],
+  { title: "Per person: speed vs accuracy", xaxis: { title: { text: "median RT (ms)" }, range: [0, 2500] }, yaxis: accAx(0.4) });
+const RR = R.result;
+document.getElementById("f-rt").innerHTML =
+  `Wrong answers take much longer: <b>${pct(RR.rows[1].rel)}</b> of a person's usual time vs ${pct(RR.rows[0].rel)} for correct ones (${fp(RR.tests.rt_p)}, ${RR.tests.rt_test}) – people hesitate before guessing. ` +
+  `Per image, harder images are slower (Spearman ρ = ${R.sa_rho.toFixed(2)}, ${fp(R.sa_rho_p)}); relative RT rises with occlusion only weakly (ρ = ${R.occ_rho.toFixed(2)}, ${fp(R.occ_rho_p)}). ` +
+  `Kitchen items and the 90 % images are the slowest conditions; the last third of the test is the fastest.`;
+document.getElementById("n-rt").textContent = `${O.rt_excluded} answers slower than ${O.rt_limit / 1000} s are left out of RT statistics (probably distracted). ` +
+  `Relative RT is 100 % by construction for between-person factors (device).`;
+
+const WARMUP_N = D.warmup;
+document.querySelectorAll('.warm-n').forEach(e => e.textContent = WARMUP_N);
+// ---------------------------------------------------------------- object parts
+const HEAT = D.heat, PARTS = D.parts;
+const heatOrder = [...HEAT].sort((a, b) => OB.findIndex(o => o.object === a.object) - OB.findIndex(o => o.object === b.object) || a.rotated - b.rotated);
+const heatLab = heatOrder.map(r => `${nm(r.object)} · ${PARTS.find(p => p.object === r.object).ends[r.rotated ? 1 : 0]} hidden first`.replace(/· (.+) hidden first$/, (m, e) => L2(m, `· zakrývání od: ${tr(e)}`)));
+const heatmap = (id, z, text, hover, title, scale, zmin, zmax, fmt, ylab, xlab, x) => plot(id, [{ type: "heatmap", z, x, y: ylab, text, customdata: hover,
+  texttemplate: "%{text}", textfont: { size: 10 }, colorscale: scale, zmin, zmax, hoverongaps: false, xgap: 1, ygap: 1,
+  colorbar: { thickness: 10, tickformat: fmt, len: 0.8 }, hovertemplate: "%{y}<br>%{x}: %{customdata}<extra></extra>" }],
+  { title, margin: { l: 200, r: 8, t: 36, b: 48 }, xaxis: { type: "category", title: { text: xlab }, showgrid: false }, yaxis: { autorange: "reversed", showgrid: false, tickfont: { size: 11 } } });
+const RdBu = [[0, css("--bad")], [0.5, css("--surface")], [1, css("--s1")]];
+heatmap("c-heat-acc", heatOrder.map(r => r.cells.map(c => c ? c.acc : null)), heatOrder.map(r => r.cells.map(c => c ? Math.round(c.acc * 100) : "")),
+  heatOrder.map(r => r.cells.map(c => c ? `${pct(c.acc)} correct, n=${c.n}` : "no images")), "Accuracy by occlusion and covering direction",
+  [[0, css("--bad")], [0.45, css("--surface")], [1, css("--s1")]], 0.25, 1, ".0%", heatLab, "occlusion %", OC.map(r => r.level));
+heatmap("c-heat-rt", heatOrder.map(r => r.cells.map(c => c && c.rel != null ? c.rel : null)), heatOrder.map(r => r.cells.map(c => c && c.rel != null ? Math.round(c.rel * 100) : "")),
+  heatOrder.map(r => r.cells.map(c => c && c.rel != null ? `${pct(c.rel)} of own median, n=${c.n}` : "no images")), "Relative RT by occlusion and covering direction",
+  [[0, css("--s1")], [0.4, css("--surface")], [1, css("--bad")]], 0.6, 1.6, ".0%", heatLab, "occlusion %", OC.map(r => r.level));
+const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+const segX = Array.from({ length: 10 }, (_, i) => `${i * 10}–${i * 10 + 10}`);
+const PFREE = D.parts_free, PCOMB = D.parts_combined;
+const sortP = arr => [...arr].sort((a, b) => OB.findIndex(o => o.object === a.object) - OB.findIndex(o => o.object === b.object));
+const partsSorted = sortP(PARTS), freeSorted = sortP(PFREE), combSorted = sortP(PCOMB);
+const pLab = partsSorted.map(p => `${nm(p.object)}: ${tr(p.ends[0])} → ${tr(p.ends[1])}`);
+const lossScale = [[0, css("--surface")], [1, css("--bad")]], divScale = [[0, css("--s1")], [0.5, css("--surface")], [1, css("--bad")]];
+const ci = (c, k, u) => `95 % CI ${(c.lo * k).toFixed(1)}–${(c.hi * k).toFixed(1)}${u}; noise floor ${(c.noise * k).toFixed(1)}${u}; permutation ${fp(c.p)}`;
+heatmap("c-part-comb", partsSorted.map(p => p.acc.map(c => c ? c.est : null)),
+  partsSorted.map(p => p.acc.map((c, j) => { if (!c) return ""; const r = p.rt[j];
+    return `${Math.round(c.est * 100)}${c.sig ? "✱" : ""} · ${r ? "+" + Math.round(r.est) + "%" + (r.sig ? "⁺" : "") : ""}`; })),
+  partsSorted.map(p => p.acc.map((c, j) => { if (!c) return "not estimable"; const r = p.rt[j];
+    return `accuracy −${(c.est * 100).toFixed(1)} points (${ci(c, 100, "")})<br>RT +${r.est.toFixed(1)} % (${ci(r, 1, " %")})`; })),
+  "Cost of hiding each part: accuracy points · % slower", lossScale, 0, 0.25, ".0%", pLab, "part of the length, % from end A", segX);
+heatmap("c-part-acc", partsSorted.map(p => p.acc.map(c => c ? c.est : null)),
+  partsSorted.map(p => p.acc.map(c => c ? Math.round(c.est * 100) + (c.sig ? "*" : "") : "")),
+  partsSorted.map(p => p.acc.map(c => c ? `−${(c.est * 100).toFixed(1)} points (${ci(c, 100, "")})` : "not estimable")),
+  "Accuracy points lost when this part is hidden", lossScale, 0, 0.25, ".0%", pLab, "part of the length, % from end A", segX);
+heatmap("c-part-rt", partsSorted.map(p => p.rt.map(c => c ? c.est : null)),
+  partsSorted.map(p => p.rt.map(c => c ? Math.round(c.est) + (c.sig ? "*" : "") : "")),
+  partsSorted.map(p => p.rt.map(c => c ? `+${c.est.toFixed(1)} % slower (${ci(c, 1, " %")})` : "not estimable")),
+  "% slower (correct answers) when this part is hidden", lossScale, 0, 30, "", pLab, "part of the length, % from end A", segX);
+heatmap("c-part-free", freeSorted.map(p => p.acc.map(c => c ? c.est : null)),
+  freeSorted.map(p => p.acc.map(c => c ? Math.round(c.est * 100) + (c.sig ? "*" : "") : "")),
+  freeSorted.map(p => p.acc.map(c => c ? `${(c.est * 100).toFixed(1)} points (bootstrap SD ${(c.sd * 100).toFixed(1)}; |noise| floor ${(c.noise * 100).toFixed(1)})` : "not estimable")),
+  "Unconstrained model: accuracy points lost", divScale, -0.2, 0.2, ".0%", pLab, "part of the length, % from end A", segX);
+heatmap("c-part-raw", combSorted.map(p => p.cells.map(c => c ? c.acc : null)),
+  combSorted.map(p => p.cells.map(c => c ? Math.round(c.acc * 100) + (c.acc_sig ? "*" : "") : "")),
+  combSorted.map(p => p.cells.map(c => c ? `accuracy visible − hidden: ${(c.acc * 100).toFixed(1)} points (95 % CI ${(c.acc_lo * 100).toFixed(1)} to ${(c.acc_hi * 100).toFixed(1)}); ` +
+    `hidden in ${c.n_hidden}, visible in ${c.n_visible} answers` + (c.rt != null ? `<br>RT hidden vs visible ${c.rt > 0 ? "+" : ""}${c.rt.toFixed(1)} %` : "") : "too few answers")),
+  "Model-free: accuracy when visible − when hidden", divScale, -0.35, 0.35, ".0%", pLab, "part of the length, % from end A", segX);
+const negFree = freeSorted.flatMap(p => p.acc.filter(c => c && c.est < 0)), negBeyond = negFree.filter(c => -c.est > c.noise);
+document.getElementById("n-part-free").innerHTML =
+  `<b>Left:</b> the same model without the ≥ 0 constraint. ${negFree.length} cells come out negative, ${negBeyond.length} of them beyond the noise floor. ` +
+  `The negative cells are as large as the noise (typical |noise| floor ${(median(freeSorted.flatMap(p => p.acc.filter(Boolean).map(c => c.noise))) * 100).toFixed(0)} points). ` +
+  `Neighbouring parts are strongly correlated (they get hidden together), so the model can trade one off against the next: one goes up, its neighbour down. The constraint removes that see-saw. ` +
+  `<b>Right:</b> no model, just accuracy on answers where the part was visible minus where it was hidden. It is easy to read but confounded: ` +
+  `when the whisk handle or tong hinge end is hidden (original series), the loops/tips are by construction in full view, so “hidden handle” looks <i>good</i>. ` +
+  `That is exactly why a model that looks at all parts at once is needed.`;
+const topPart = o => { const p = PARTS.find(q => q.object === o); let best = null;
+  p.acc.forEach((c, i) => { if (c && c.sig && c.est > 0 && (!best || c.est > best.est)) best = { ...c, i }; }); return best; };
+const describe = o => { const b = topPart(o); if (!b) return null; const p = PARTS.find(q => q.object === o);
+  const where = b.i <= 2 ? `near the ${p.ends[0]}` : b.i >= 7 ? `near the ${p.ends[1]}` : `in the middle (${b.i * 10}–${b.i * 10 + 10} % from the ${p.ends[0]})`;
+  return `${nm(o).toLowerCase()}: ${where} (−${Math.round(b.est * 100)} points)`; };
+document.getElementById("f-parts").innerHTML =
+  `The book always slides along the object, so every image hides a known stretch of it, starting from one end or (rotated) the other. ` +
+  `That tells us where the identifying part sits. Key parts that clear the noise floor: <b>${["whisk", "spatula", "hammer", "spoon", "tongs", "pliers"].map(describe).filter(Boolean).join("; ")}</b>. ` +
+  `The whisk is recognised by its wire loops; hammer and spoon by their head/bowl. Writing tools, ruler and wrench lose at most a few points whatever is hidden. ` +
+  `The noise floor is large for the kitchen objects (often 6–12 points), so only their strongest parts are trustworthy. Fewer than half of the RT cells beat their noise floor.`;
+
+// ---------------------------------------------------------------- zoom x device
+const ZD = D.zoom_device, zdDev = [...new Set(ZD.rows.map(r => r.device))];
+const zdTrace = (zoom, key, err) => { const rs = ZD.rows.filter(r => r.zoom === zoom); return { type: "bar", name: zoom + " zoom",
+  x: rs.map(r => r.device), y: rs.map(r => r[key]), error_y: err(rs),
+  marker: { color: zoom === "1×" ? css("--s1") : css("--s2") }, customdata: rs.map(r => [r.n, r.participants]),
+  hovertemplate: rs.map(r => `${r.device} · ${zoom}: ${key === "acc" ? pct(r.acc) + " correct" : ms(r.rt) + " median"} (n=${r.n}, ${r.participants} people)<extra></extra>`) }; };
+plot("c-zd-acc", [zdTrace("1×", "acc", errY), zdTrace("2×", "acc", errY)], { title: "Accuracy by device and zoom", barmode: "group", showlegend: true, yaxis: accAx(0.4) });
+plot("c-zd-rt", [zdTrace("1×", "rt", iqr), zdTrace("2×", "rt", iqr)], { title: "Median RT by device and zoom", barmode: "group", showlegend: true, yaxis: { title: { text: "ms" }, range: RT_RANGE } });
+const DEVC = { phone: css("--s1"), computer: css("--s2"), tablet: css("--s3"), other: "#8a6fd1" };
+plot("c-zd-people", Object.keys(DEVC).filter(d => ZD.people.some(p => p.device === d)).map(d => { const ps = ZD.people.filter(p => p.device === d); return {
+  type: "scatter", mode: "markers", name: d, x: ps.map(p => p.img), y: ps.map(p => p.acc_gain), marker: { color: DEVC[d], size: 9 },
+  customdata: ps.map(p => [p.pid, p.n]), hovertemplate: "%{customdata[0]}: image %{x:.0f} px, zoom gain %{y:+.0%} (n=%{customdata[1]})<extra></extra>" }; }),
+  { title: "Each person's zoom gain vs their image width", showlegend: true, xaxis: { title: { text: "image width at 1× (CSS px)" } },
+    yaxis: { tickformat: "+.0%", title: { text: "accuracy 2× − 1×" }, zeroline: true, zerolinecolor: css("--axis") } });
+const zt = ZD.tests, zm = ZD.model;
+document.getElementById("t-zd").innerHTML = `<table><tr><th></th><th class="num">Phone</th><th class="num">Computer</th><th class="num">p</th></tr>` +
+  `<tr><td>People with both zoom levels</td><td class="num">${zt.n_phone}</td><td class="num">${zt.n_computer}</td><td></td></tr>` +
+  `<tr><td>Median accuracy gain from zoom</td><td class="num">${(zt.phone_gain * 100).toFixed(0)} ${L2("points", "bodů")}</td><td class="num">${(zt.computer_gain * 100).toFixed(0)} ${L2("points", "bodů")}</td><td class="num">${fp(zt.acc_p)}</td></tr>` +
+  `<tr><td>Median RT at 2× ÷ 1×</td><td class="num">${pct(zt.phone_rt)}</td><td class="num">${pct(zt.computer_rt)}</td><td class="num">${fp(zt.rt_p)}</td></tr>` +
+  `<tr><td>Zoom odds ratio (model)</td><td class="num">× ${zm.or_phone.toFixed(2)}</td><td class="num">× ${zm.or_computer.toFixed(2)}</td><td class="num">${fp(zm.p)}</td></tr></table>`;
+const zr = k => ZD.rows.find(r => r.level === k);
+document.getElementById("f-zoomdev").innerHTML =
+  `The opposite of what one might expect: zoom helped <b>computer</b> users more (${pct(zr("computer · 1×").acc)} → ${pct(zr("computer · 2×").acc)}) than <b>phone</b> users (${pct(zr("phone · 1×").acc)} → ${pct(zr("phone · 2×").acc)}). ` +
+  `The median person gained ${(zt.computer_gain * 100).toFixed(0)} points on a computer and ${(zt.phone_gain * 100).toFixed(0)} on a phone. With ${zt.n_phone} phone and ${zt.n_computer} computer users the difference is <b>not significant</b> ` +
+  `(Mann-Whitney ${fp(zt.acc_p)}; interaction in the model: phone zoom odds ratio is × ${zm.ratio.toFixed(2)} of the computer one, 95 % CI ${zm.ratio_lo.toFixed(2)}–${zm.ratio_hi.toFixed(2)}, ${fp(zm.p)}). ` +
+  `So there is no evidence that zoom matters more on small screens; if anything the trend goes the other way. Note that phone users can also pinch-zoom or hold the phone closer, which the 1×/2× setting does not capture.`;
+
+// ---------------------------------------------------------------- speed vs accuracy
+const SP = D.speed, AGEC = { "<20": css("--s2"), "20-29": css("--s1"), "30-49": css("--s3"), "50+": "#8a6fd1" };
+plot("c-speed-people", Object.keys(AGEC).filter(a => SP.people.some(p => p.age === a)).map(a => { const ps = SP.people.filter(p => p.age === a); return {
+  type: "scatter", mode: "markers", name: a, x: ps.map(p => p.rt), y: ps.map(p => p.acc), marker: { color: AGEC[a], size: 9 },
+  customdata: ps.map(p => [p.pid, p.device, p.n]), hovertemplate: "%{customdata[0]} (" + a + ", %{customdata[1]}): %{x:.0f} ms, %{y:.0%} (n=%{customdata[2]})<extra></extra>" }; }),
+  { title: "Each person (colour = age group)", showlegend: true, xaxis: { title: { text: "median RT (ms)" } }, yaxis: accAx(0.4) });
+const SG = SP.groups;
+plot("c-speed-groups", ["age", "device"].map((f, k) => { const gs = SG.filter(g => g.factor === f); return {
+  type: "scatter", mode: "markers+text", name: f, x: gs.map(g => g.rt), y: gs.map(g => g.acc), text: gs.map(g => `${tr(g.level)} (${g.people})`), textposition: "top center",
+  marker: { size: gs.map(g => 8 + Math.sqrt(g.people) * 3), color: k ? css("--s3") : css("--s2"), symbol: k ? "square" : "circle" },
+  hovertemplate: gs.map(g => `${f} ${g.level}: median person ${ms(g.rt)}, ${pct(g.acc)} (${g.people} people)<extra></extra>`) }; }),
+  { title: "Groups (median person; size = people)", showlegend: true, xaxis: { title: { text: "median RT (ms)" } }, yaxis: accAx(0.6) });
+const wa = SP.within_age.find(w => w.level === "<20");
+const g = (f, l) => SG.find(x => x.factor === f && x.level === l);
+document.getElementById("f-speed").innerHTML =
+  `The age chart runs against the usual pattern. <b>Between groups</b>, the under-20s are the fastest (median person ${ms(g("age", "<20").rt)}) <i>and</i> less accurate (${pct(g("age", "<20").acc)}) than the 20–29s (${ms(g("age", "20-29").rt)}, ${pct(g("age", "20-29").acc)}). ` +
+  `That looks like a speed–accuracy trade-off, a quicker, less careful style. <b>Within the data</b>, though, slower always goes with <i>less</i> accurate: wrong answers are slower, harder images are slower, ` +
+  `and across people the slower ones tend to be less accurate (Spearman ρ = ${SP.rho.toFixed(2)}, ${fp(SP.rho_p)})` + (wa ? `, even among the under-20s themselves (ρ = ${wa.rho.toFixed(2)}, ${fp(wa.p)})` : "") + `. ` +
+  `So it is not that fast individuals guess more; the young group as a whole sits lower and further left. With ${g("age", "<20").people} vs ${g("age", "20-29").people} people, and age mixed up with device (more phones among the young), this is a hint, not a result.`;
+
+// ---------------------------------------------------------------- learning without warm-up + block position
+const LN = D.learning_nowarm, BP = D.block_pos;
+const PB = BP.rows, warmShade = [{ type: "rect", xref: "x", yref: "paper", x0: 0.5, x1: WARMUP_N + 0.5, y0: 0, y1: 1, fillcolor: css("--band"), line: { width: 0 }, layer: "below" }];
+plot("c-pib-acc", [{ type: "scatter", mode: "lines+markers", x: PB.map(r => r.level), y: PB.map(r => r.acc), error_y: errY(PB), line: { color: css("--s1"), width: 2 },
+  customdata: PB.map(r => r.n), hovertemplate: "position %{x} in block: %{y:.0%} (n=%{customdata})<extra></extra>" }],
+  { title: "Accuracy by position within the block", yaxis: accAx(0.4), xaxis: { title: { text: "trial within block" }, dtick: 1 }, shapes: warmShade });
+plot("c-pib-rt", [{ type: "scatter", mode: "lines+markers", x: PB.map(r => r.level), y: PB.map(r => r.rel), error_y: relErr(PB), line: { color: css("--s2"), width: 2 },
+  customdata: PB.map(r => Math.round(r.rt)), hovertemplate: "position %{x}: %{y:.0%} of own median (median %{customdata} ms)<extra></extra>" }],
+  { title: "Relative RT by position within the block", yaxis: relAx({ range: [0.6, 2.4] }), xaxis: { title: { text: "trial within block" }, dtick: 1 }, shapes: warmShade });
+const lrow = (name, L) => `<tr><td>${name}</td><td class="num">${L.n}</td><td class="num">${pct(L.acc_first)} → ${pct(L.acc_second)} (${fp(L.acc_p)})</td>` +
+  `<td class="num">${sigB(L.or10_p, "× " + L.or10.toFixed(2) + " (" + fp(L.or10_p) + ")")}</td><td class="num">${sigB(L.rt10_p, L.rt10.toFixed(1) + " % (" + fp(L.rt10_p) + ")")}</td><td class="num">${L.rho_w.toFixed(2)}</td></tr>`;
+document.getElementById("t-learn").innerHTML = `<table><tr><th>Trials</th><th class="num">n</th><th class="num">Accuracy 1st → 2nd half</th><th class="num">Odds per 10 trials</th><th class="num">RT of correct per 10 trials</th><th class="num">ρ within person</th></tr>` +
+  lrow(tr("all"), LE) + lrow(L2(`without the first ${WARMUP_N} of each block`, `bez prvních ${WARMUP_N} pokusů každého bloku`), LN) + "</table>";
+document.getElementById("f-learn").innerHTML =
+  `People get much faster: median RT falls from <b>${ms(LR[0].rt)}</b> in the first 10 trials to <b>${ms(LR[LR.length - 1].rt)}</b> in the last 10 ` +
+  `(within each person ρ = ${LE.rho_w.toFixed(2)}, ${fp(LE.rho_w_p)}). Much of the early slowness is <b>the start of each block</b>, when new answer buttons appear: ` +
+  `the first ${WARMUP_N} trials of a block take ${pct(BP.rel_warm)} of a person's usual time vs ${pct(BP.rel_rest)} later (${fp(BP.rt_p)}), and accuracy is ${pct(BP.acc_warm)} vs ${pct(BP.acc_rest)} (${fp(BP.acc_p)}). ` +
+  `<b>Without those warm-up trials</b> the accuracy gain disappears (${pct(LN.acc_first)} → ${pct(LN.acc_second)}, ${fp(LN.acc_p)}; odds × ${LN.or10.toFixed(2)} per 10 trials, ${fp(LN.or10_p)}), ` +
+  `while the speed-up stays (${LN.rt10.toFixed(1)} % per 10 trials, ${fp(LN.rt10_p)}). So people do not get better at recognising objects; they get used to the buttons and the task.`;
+
+// ---------------------------------------------------------------- slow-answer cut-off
+document.getElementById("t-rules").innerHTML = `<table><tr><th>Left out</th><th class="num">Answers</th><th class="num">Their accuracy</th><th class="num">Median RT</th><th class="num">Wrong vs own median</th><th class="num">Occlusion effect on RT</th><th class="num">Zoom RT p</th></tr>` +
+  D.rt_rules.map(r => `<tr${r.rule.includes("used") ? ' style="font-weight:600"' : ""}><td>${tr(r.rule.replace(" (used)", "")) + (r.rule.includes("used") ? L2(" (used)", " (použito)") : "")}</td><td class="num">${r.dropped} (${pct(r.dropped_pct, 1)})</td><td class="num">${pct(r.dropped_acc)}</td><td class="num">${ms(r.median)}</td>` +
+    `<td class="num">${pct(r.wrong_rel)}</td><td class="num">+${r.occ_pct.toFixed(1)} % (${fp(r.occ_p)})</td><td class="num">${fp(r.zoom_p)}</td></tr>`).join("") + "</table>";
+
+
+// ---------------------------------------------------------------- power
+const PW = D.power;
+plot("c-power", PW.map((t, i) => ({ type: "scatter", mode: "lines+markers", name: t.short, x: t.curve.map(c => c.n), y: t.curve.map(c => c.power),
+  line: { width: 2, color: GC[i % GC.length], dash: i >= GC.length ? "dot" : "solid" },
+  hovertemplate: t.short + ": N = %{x} → power %{y:.0%}<extra></extra>" })),
+  { title: "Power vs number of people in the test", showlegend: true, legend: { orientation: "v", x: 1.02, y: 1, xanchor: "left" }, margin: { l: 56, r: 200, t: 36, b: 44 },
+    xaxis: { type: "log", title: { text: "people (log scale)" }, tickvals: [30, 45, 60, 80, 100, 130, 160, 200, 260, 330, 400, 500] },
+    yaxis: { tickformat: ".0%", range: [0, 1.02], title: { text: "power" } },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0.8, y1: 0.8, line: { color: css("--muted"), dash: "dash", width: 1 } }] });
+const powNow = t => { const c = t.curve.reduce((a, b) => Math.abs(b.n - t.n_now) < Math.abs(a.n - t.n_now) ? b : a); return c.power; };
+document.getElementById("t-power").innerHTML = `<table><tr><th>Effect</th><th>Observed</th><th class="num">People now</th><th class="num">p now</th><th class="num">People for 80 % power</th><th class="num">More needed</th></tr>` +
+  PW.map(t => `<tr><td>${t.label}</td><td>${t.effect}</td><td class="num">${t.n_now}</td><td class="num">${sigB(t.p_now, fp(t.p_now))}</td>` +
+    `<td class="num">${t.need ? "≈ " + t.need : "not reached"}</td><td class="num">${t.need ? (t.need <= t.n_now ? "–" : "+" + (t.need - t.n_now)) : "–"}</td></tr>`).join("") + "</table>";
+const pw = s => PW.find(t => t.short === s);
+document.getElementById("f-power").innerHTML =
+  `If the effects we see are real and stay the same size: the <b>zoom × device</b> difference (zoom helps computers more) would need about <b>${pw("zoom × device").need || "500+"}</b> phone/computer users who see both zoom levels, ` +
+  `about ${pw("zoom × device").need ? (pw("zoom × device").need - pw("zoom × device").n_now) : "many"} more than now. ` +
+  `The <b>speed–accuracy link across people</b> needs ≈ ${pw("speed–accuracy (people)").need || "500+"} people, the <b>phone vs computer</b> accuracy gap ≈ ${pw("device (accuracy)").need || "500+"}, ` +
+  `and the faster RT of under-20s ≈ ${pw("age (RT)").need || "500+"}. ` +
+  `The zoom speed-up (${fp(pw("zoom RT").p_now)}) would need ≈ ${pw("zoom RT").need || "500+"} people, the under-20 accuracy gap (${fp(pw("age (accuracy)").p_now)} per person) ≈ ${pw("age (accuracy)").need || "500+"}. ` +
+  `Accuracy learning without warm-up is about zero and does not reach 80 % even with 500 people. For rotation of hammer, pliers and screwdriver the median person shows no difference; only a small average effect remains, needing ≈ ${pw("rotation: hammer").need || "500+"} people. That is not worth chasing. ` +
+  `<b>A practical target is ~80–100 participants in total</b>. That covers the device gap, the speed–accuracy link and the zoom speed-up. The zoom × device interaction and the age RT difference need ~150–250+, or a better design: the same people on phone and computer, and a planned age balance.`;
+
+document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => d.querySelectorAll(".js-plotly-plot").forEach(el => Plotly.Plots.resize(el))));
+// ---------------------------------------------------------------- public copy: data and plots only, no interpretation
+if (D.public) {
+  document.querySelectorAll(".finding, .note").forEach(e => e.remove());
+  document.querySelectorAll("[data-pub]").forEach(e => { e.textContent = e.dataset.pub; });
+  document.getElementById("s-power").remove();
+  document.querySelector('a[href="#s-power"]').remove();
+  document.querySelector('a[href="#s-rot"]').textContent = "Original vs rotated";
+  document.getElementById("sub").textContent += ` · only people with ≥ 20 answers above chance level · RT: answers ≤ ${O.rt_limit / 1000} s`;
+}
+
+// ---------------------------------------------------------------- gallery
+const gObj = document.getElementById("g-obj"), gSort = document.getElementById("g-sort"), gal = document.getElementById("gallery");
+OB.map(o => o.object).sort().forEach(o => gObj.insertAdjacentHTML("beforeend", `<option value="${o}">${nm(o)}</option>`));
+let galList = [];
+function drawGallery() {
+  const rows = ALL.filter(i => !gObj.value || i.object === gObj.value);
+  const s = gSort.value;
+  rows.sort(s === "acc" ? (a, b) => a.acc - b.acc : s === "rt" ? (a, b) => (b.rt || 0) - (a.rt || 0) : (a, b) => a.object.localeCompare(b.object) || (a.rotated - b.rotated) || (a.occ - b.occ));
+  galList = rows.map(i => i.image);
+  gal.innerHTML = rows.map(i => `<button type="button" data-id="${i.image}"><div class="thumb"><img loading="lazy" src="${i.src}" alt="${i.image}"></div>` +
+    `<div class="meter"><i style="width:${i.acc * 100}%"></i></div><div class="cap"><span>${nm(i.object)} ${i.occ}%${i.rotated ? " ↻" : ""}</span><b>${pct(i.acc)}</b></div></button>`).join("");
+}
+gObj.onchange = gSort.onchange = drawGallery; drawGallery();
+gal.addEventListener("click", e => { const b = e.target.closest("button"); if (b) openViewer(b.dataset.id, galList); });
+
+// ---------------------------------------------------------------- translate the remaining static text (headings, menus, tables)
+if (LANG === "cs") {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    n.parentElement.closest("script, style, svg, .finding, .note") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => { const t = n.nodeValue.trim(); if (t && CS[t] !== undefined) n.nodeValue = n.nodeValue.replace(t, CS[t]); });
+  document.title = "Série zakrytí – výsledky";
+}
+</script>
+</body>
+</html>

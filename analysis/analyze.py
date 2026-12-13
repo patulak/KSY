@@ -2,6 +2,7 @@
 
     python analysis/analyze.py              # uses analysis/results.csv
     python analysis/analyze.py --download   # first downloads the "results" sheet from Google Sheets
+    python analysis/analyze.py --csv analysis/results_v2.csv --out report_v2.html   # another export
 
 Accuracy = share of correct answers, shown with 95 % Wilson intervals.
 Reaction time (RT) = median, trials slower than RT_LIMIT_MS are left out of RT statistics only
@@ -127,8 +128,8 @@ def comparison(df, col, title, order=None, labels=None, note="", within=True):
 
 
 # ---------------------------------------------------------------- load
-def load(download):
-    csv = HERE / "results.csv"
+def load(download, csv=None):
+    csv = Path(csv) if csv else HERE / "results.csv"
     if download:
         urllib.request.urlretrieve(SHEET_CSV, csv)
     df = pd.read_csv(csv, dtype={"participant": str, "age_group": str, "device": str, "screen": str})
@@ -364,8 +365,10 @@ def clean(o):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--download", action="store_true", help="download the latest results from Google Sheets first")
+    ap.add_argument("--csv", help="results CSV to analyse (default analysis/results.csv)")
+    ap.add_argument("--out", default="report.html", help="report file name, written next to this script")
     args = ap.parse_args()
-    data = clean(build(load(args.download)))
+    data = clean(build(load(args.download, args.csv)))
     data["fmt"] = {k: fmt_p(v) for k, v in [
         ("key_acc", data["key"]["tests"]["acc_p"]), ("key_rt", data["key"]["tests"]["rt_p"]),
         ("dev_acc", data["device"]["tests"]["acc_p"]), ("dev_rt", data["device"]["tests"]["rt_p"]),
@@ -383,8 +386,8 @@ def main():
         urllib.request.urlretrieve(PLOTLY_URL, plotly)
     tag = f'<script src="{PLOTLY_URL}"></script>'
     html = html.replace(tag, "<script>" + plotly.read_text(encoding="utf-8").replace("</script", "<\\/script") + "</script>")
-    (HERE / "report.html").write_text(html, encoding="utf-8")
-    print("wrote", HERE / "report.html")
+    (HERE / args.out).write_text(html, encoding="utf-8")
+    print("wrote", HERE / args.out)
 
 
 if __name__ == "__main__":

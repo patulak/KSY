@@ -132,5 +132,15 @@ anyone could post rows – it only accepts well-formed rows, and junk can be fil
 2. Repository *Settings → Pages → Build and deployment*: *Deploy from a branch*, branch `main`, folder `/docs`.
 3. The site appears at `https://<owner>.github.io/<repo>/` within a minute or two; every push to `main` updates it.
 
+### Public results page (`docs/results/`)
+
+The end screen links to a work-in-progress analysis at `https://patulak.github.io/KSY/results/`
+(`RESULTS_URL` in `app.py`; the static site links to `results/`). To update it:
+
+1. Download the `results` sheet as CSV to `analysis/results_v2.csv`.
+2. `python analysis/analyze_v2.py` – writes `analysis/report_v2.html` (local, with participant IDs) and the
+   public copy `docs/results/index.html` (IDs replaced by P01…, no screen sizes, images from `docs/images/`).
+3. `git add analysis docs && git commit -m "Update results" && git push`
+
 GitHub Pages on a free account needs a **public** repository (everything in it, including the
 correct answers, is visible). No visitor limit; soft limits of 1 GB site size and 100 GB traffic per month.
