@@ -1661,3 +1661,125 @@ e910a140,254,cs,20-29,phone,384x854,57,3,book_wrench_s08,27.8,,Kladivo|Klíč na
 e910a140,254,cs,20-29,phone,384x854,58,3,book_pliers_s17,63.3,,Kladivo|Klíč na matice|Kleště|Šroubovák,Kleště,Kleště,1,1235,1000,1,text,gray,2026-12-14T15:42:25,350x197,384x713,2.81,2026-12-14T15:42:28
 e910a140,254,cs,20-29,phone,384x854,59,3,book_screwdriver_s03,72.2,,Kladivo|Klíč na matice|Kleště|Šroubovák,Šroubovák,Šroubovák,1,1418,1000,1,text,gray,2026-12-14T15:42:28,350x197,384x713,2.81,2026-12-14T15:42:30
 e910a140,254,cs,20-29,phone,384x854,60,3,book_hammer_s02,18.9,,Kladivo|Klíč na matice|Kleště|Šroubovák,Kladivo,Kladivo,1,1544,1000,2,text,gray,2026-12-14T15:42:30,350x197,384x713,2.81,2026-12-14T15:42:33
+0f1a3ad0,373,cs,20-29,phone,320x693,1,1,book_wrench_s02,81.1,,Kladivo|Šroubovák|Kleště|Klíč na matice,Klíč na matice,Klíč na matice,1,3363,1000,1,text,gray,2026-12-14T16:46:46,286x161,320x562,3,2026-12-14T16:46:48
+0f1a3ad0,373,cs,20-29,phone,320x693,2,1,book_screwdriver_s17,63.3,,Kladivo|Šroubovák|Kleště|Klíč na matice,Šroubovák,Šroubovák,1,1047,1000,1,text,gray,2026-12-14T16:46:48,286x161,320x562,3,2026-12-14T16:46:52
+419c4232,432,cs,20-29,phone,1536x864,1,1,book_marker_s07,36.7,,Pero|Pravítko|Tužka|Fix,Fix,Fix,1,3563,1000,1,text,gray,2026-12-14T16:47:36,804x452,1536x695,1.25,2026-12-14T16:47:37
+419c4232,432,cs,20-29,phone,1536x864,2,1,book_marker_s02,81.1,,Pero|Pravítko|Tužka|Fix,Fix,Fix,1,777,1000,1,text,gray,2026-12-14T16:47:38,804x452,1536x695,1.25,2026-12-14T16:47:40
+419c4232,432,cs,20-29,phone,1536x864,3,1,book_pencil_s03,72.2,,Pero|Pravítko|Tužka|Fix,Tužka,Tužka,1,2217,1000,1,text,gray,2026-12-14T16:47:42,804x452,1536x695,1.25,2026-12-14T16:47:43
+419c4232,432,cs,20-29,phone,1536x864,4,1,book_pencil_s01,90,,Pero|Pravítko|Tužka|Fix,Tužka,Tužka,1,1295,1000,1,text,gray,2026-12-14T16:47:44,804x452,1536x695,1.25,2026-12-14T16:47:46
+419c4232,432,cs,20-29,phone,1536x864,5,1,book_ruler_s10,10,,Pero|Pravítko|Tužka|Fix,Pravítko,Pravítko,1,815,1000,2,text,gray,2026-12-14T16:47:46,804x452,1536x695,1.25,2026-12-14T16:47:48
+419c4232,432,cs,20-29,phone,1536x864,6,1,book_pen_s04,63.3,,Pero|Pravítko|Tužka|Fix,Pero,Pero,1,1926,1000,2,text,gray,2026-12-14T16:47:49,804x452,1536x695,1.25,2026-12-14T16:47:50
+419c4232,432,cs,20-29,phone,1536x864,7,1,book_pen_s02,81.1,,Pero|Pravítko|Tužka|Fix,Pero,Pero,1,856,1000,1,text,gray,2026-12-14T16:47:50,804x452,1536x695,1.25,2026-12-14T16:47:52
+419c4232,432,cs,20-29,phone,1536x864,8,1,book_marker_s08,27.8,,Pero|Pravítko|Tužka|Fix,Fix,Fix,1,1838,1000,2,text,gray,2026-12-14T16:47:53,804x452,1536x695,1.25,2026-12-14T16:47:55
+419c4232,432,cs,20-29,phone,1536x864,9,1,book_pen_s01,90,,Pero|Pravítko|Tužka|Fix,Pero,Pravítko,0,3406,1000,1,text,gray,2026-12-14T16:47:58,804x452,1536x695,1.25,2026-12-14T16:47:58
+419c4232,432,cs,20-29,phone,1536x864,10,1,book_pen_s09,18.9,,Pero|Pravítko|Tužka|Fix,Pero,Pero,1,969,1000,1,text,gray,2026-12-14T16:48:00,804x452,1536x695,1.25,2026-12-14T16:48:00
+419c4232,432,cs,20-29,phone,1536x864,11,1,book_ruler_s07,36.7,,Pero|Pravítko|Tužka|Fix,Pravítko,Pravítko,1,680,1000,2,text,gray,2026-12-14T16:48:01,804x452,1536x695,1.25,2026-12-14T16:48:03
+419c4232,432,cs,20-29,phone,1536x864,12,1,book_marker_s10,10,,Pero|Pravítko|Tužka|Fix,Fix,Fix,1,798,1000,1,text,gray,2026-12-14T16:48:03,804x452,1536x695,1.25,2026-12-14T16:48:08
+419c4232,432,cs,20-29,phone,1536x864,13,1,book_pencil_s02,81.1,,Pero|Pravítko|Tužka|Fix,Tužka,Tužka,1,1876,1000,1,text,gray,2026-12-14T16:48:06,804x452,1536x695,1.25,2026-12-14T16:48:08
+419c4232,432,cs,20-29,phone,1536x864,14,1,book_ruler_s02,81.1,,Pero|Pravítko|Tužka|Fix,Pravítko,Pravítko,1,769,1000,1,text,gray,2026-12-14T16:48:08,804x452,1536x695,1.25,2026-12-14T16:48:10
+419c4232,432,cs,20-29,phone,1536x864,15,1,book_marker_s06,45.6,,Pero|Pravítko|Tužka|Fix,Fix,Fix,1,1818,1000,2,text,gray,2026-12-14T16:48:11,804x452,1536x695,1.25,2026-12-14T16:48:17
+419c4232,432,cs,20-29,phone,1536x864,16,1,book_pencil_s08,27.8,,Pero|Pravítko|Tužka|Fix,Tužka,Tužka,1,889,1000,2,text,gray,2026-12-14T16:48:13,804x452,1536x695,1.25,2026-12-14T16:48:17
+419c4232,432,cs,20-29,phone,1536x864,17,1,book_pen_s03,72.2,,Pero|Pravítko|Tužka|Fix,Pero,Pero,1,918,1000,2,text,gray,2026-12-14T16:48:15,804x452,1536x695,1.25,2026-12-14T16:48:17
+419c4232,432,cs,20-29,phone,1536x864,18,1,book_ruler_s09,18.9,,Pero|Pravítko|Tužka|Fix,Pravítko,Pravítko,1,791,1000,2,text,gray,2026-12-14T16:48:16,804x452,1536x695,1.25,2026-12-14T16:48:17
+419c4232,432,cs,20-29,phone,1536x864,19,1,book_pencil_s09,18.9,,Pero|Pravítko|Tužka|Fix,Tužka,Tužka,1,1531,1000,2,text,gray,2026-12-14T16:48:19,804x452,1536x695,1.25,2026-12-14T16:48:20
+419c4232,432,cs,20-29,phone,1536x864,20,1,book_ruler_s03,72.2,,Pero|Pravítko|Tužka|Fix,Pravítko,Pravítko,1,1673,1000,1,text,gray,2026-12-14T16:48:22,804x452,1536x695,1.25,2026-12-14T16:48:22
+419c4232,432,cs,20-29,phone,1536x864,21,2,book_hammer_s16,90,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kladivo,Klíč na matice,0,2391,1000,2,text,gray,2026-12-14T16:48:35,804x452,1536x695,1.25,2026-12-14T16:48:36
+419c4232,432,cs,20-29,phone,1536x864,22,2,book_wrench_s10,10,,Kleště|Kladivo|Šroubovák|Klíč na matice,Klíč na matice,Klíč na matice,1,625,1000,2,text,gray,2026-12-14T16:48:37,804x452,1536x695,1.25,2026-12-14T16:48:39
+419c4232,432,cs,20-29,phone,1536x864,23,2,book_screwdriver_s06,45.6,,Kleště|Kladivo|Šroubovák|Klíč na matice,Šroubovák,Šroubovák,1,1764,1000,2,text,gray,2026-12-14T16:48:39,804x452,1536x695,1.25,2026-12-14T16:48:41
+419c4232,432,cs,20-29,phone,1536x864,24,2,book_screwdriver_s15,45.6,,Kleště|Kladivo|Šroubovák|Klíč na matice,Šroubovák,Šroubovák,1,626,1000,1,text,gray,2026-12-14T16:48:41,804x452,1536x695,1.25,2026-12-14T16:48:44
+419c4232,432,cs,20-29,phone,1536x864,25,2,book_pliers_s20,90,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kleště,Kleště,1,2324,1000,1,text,gray,2026-12-14T16:48:44,804x452,1536x695,1.25,2026-12-14T16:48:46
+419c4232,432,cs,20-29,phone,1536x864,26,2,book_hammer_s10,90,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kladivo,Šroubovák,0,2289,1000,1,text,gray,2026-12-14T16:48:48,804x452,1536x695,1.25,2026-12-14T16:48:48
+419c4232,432,cs,20-29,phone,1536x864,27,2,book_pliers_s09,18.9,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kleště,Kleště,1,1085,1000,2,text,gray,2026-12-14T16:48:50,804x452,1536x695,1.25,2026-12-14T16:48:51
+419c4232,432,cs,20-29,phone,1536x864,28,2,book_screwdriver_s12,18.9,,Kleště|Kladivo|Šroubovák|Klíč na matice,Šroubovák,Šroubovák,1,1034,1000,1,text,gray,2026-12-14T16:48:52,804x452,1536x695,1.25,2026-12-14T16:48:53
+419c4232,432,cs,20-29,phone,1536x864,29,2,book_pliers_s19,81.1,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kleště,Kleště,1,1041,1000,2,text,gray,2026-12-14T16:48:54,804x452,1536x695,1.25,2026-12-14T16:48:55
+419c4232,432,cs,20-29,phone,1536x864,30,2,book_screwdriver_s11,10,,Kleště|Kladivo|Šroubovák|Klíč na matice,Šroubovák,Šroubovák,1,1025,1000,2,text,gray,2026-12-14T16:48:56,804x452,1536x695,1.25,2026-12-14T16:48:59
+419c4232,432,cs,20-29,phone,1536x864,31,2,book_wrench_s08,27.8,,Kleště|Kladivo|Šroubovák|Klíč na matice,Klíč na matice,Klíč na matice,1,918,1000,2,text,gray,2026-12-14T16:48:58,804x452,1536x695,1.25,2026-12-14T16:49:01
+419c4232,432,cs,20-29,phone,1536x864,32,2,book_wrench_s05,54.4,,Kleště|Kladivo|Šroubovák|Klíč na matice,Klíč na matice,Klíč na matice,1,548,1000,2,text,gray,2026-12-14T16:49:00,804x452,1536x695,1.25,2026-12-14T16:49:01
+419c4232,432,cs,20-29,phone,1536x864,33,2,book_hammer_s09,81.1,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kladivo,Šroubovák,0,1350,1000,2,text,gray,2026-12-14T16:49:02,804x452,1536x695,1.25,2026-12-14T16:49:05
+419c4232,432,cs,20-29,phone,1536x864,34,2,book_hammer_s14,58,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kladivo,Kladivo,1,784,1000,2,text,gray,2026-12-14T16:49:04,804x452,1536x695,1.25,2026-12-14T16:49:08
+419c4232,432,cs,20-29,phone,1536x864,35,2,book_pliers_s03,72.2,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kleště,Klíč na matice,0,2679,1000,1,text,gray,2026-12-14T16:49:07,804x452,1536x695,1.25,2026-12-14T16:49:10
+419c4232,432,cs,20-29,phone,1536x864,36,2,book_pliers_s17,63.3,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kleště,Kleště,1,906,1000,2,text,gray,2026-12-14T16:49:09,804x452,1536x695,1.25,2026-12-14T16:49:10
+419c4232,432,cs,20-29,phone,1536x864,37,2,book_hammer_s13,42,,Kleště|Kladivo|Šroubovák|Klíč na matice,Kladivo,Kladivo,1,1423,1000,2,text,gray,2026-12-14T16:49:12,804x452,1536x695,1.25,2026-12-14T16:49:13
+419c4232,432,cs,20-29,phone,1536x864,38,2,book_screwdriver_s16,54.4,,Kleště|Kladivo|Šroubovák|Klíč na matice,Šroubovák,Šroubovák,1,1228,1000,2,text,gray,2026-12-14T16:49:14,804x452,1536x695,1.25,2026-12-14T16:49:15
+419c4232,432,cs,20-29,phone,1536x864,39,2,book_wrench_s09,18.9,,Kleště|Kladivo|Šroubovák|Klíč na matice,Klíč na matice,Klíč na matice,1,1001,1000,2,text,gray,2026-12-14T16:49:16,804x452,1536x695,1.25,2026-12-14T16:49:17
+419c4232,432,cs,20-29,phone,1536x864,40,2,book_wrench_s07,36.7,,Kleště|Kladivo|Šroubovák|Klíč na matice,Klíč na matice,Klíč na matice,1,544,1000,1,text,gray,2026-12-14T16:49:18,804x452,1536x695,1.25,2026-12-14T16:49:19
+419c4232,432,cs,20-29,phone,1536x864,41,3,book_tongs_s18,72.2,,Kleštičky|Lžička|Stěrka|Metla,Kleštičky,Kleštičky,1,1933,1000,1,text,gray,2026-12-14T16:49:33,804x452,1536x695,1.25,2026-12-14T16:49:33
+419c4232,432,cs,20-29,phone,1536x864,42,3,book_spatula_s02,0,,Kleštičky|Lžička|Stěrka|Metla,Stěrka,Lžička,0,1289,1000,1,text,gray,2026-12-14T16:49:35,804x452,1536x695,1.25,2026-12-14T16:49:36
+419c4232,432,cs,20-29,phone,1536x864,43,3,book_spoon_s20,10,,Kleštičky|Lžička|Stěrka|Metla,Lžička,Lžička,1,566,1000,1,text,gray,2026-12-14T16:49:36,804x452,1536x695,1.25,2026-12-14T16:49:39
+419c4232,432,cs,20-29,phone,1536x864,44,3,book_tongs_s06,45.6,,Kleštičky|Lžička|Stěrka|Metla,Kleštičky,Kleštičky,1,1321,1000,1,text,gray,2026-12-14T16:49:39,804x452,1536x695,1.25,2026-12-14T16:49:41
+419c4232,432,cs,20-29,phone,1536x864,45,3,book_spoon_s08,72.2,,Kleštičky|Lžička|Stěrka|Metla,Lžička,Lžička,1,1552,1000,2,text,gray,2026-12-14T16:49:41,804x452,1536x695,1.25,2026-12-14T16:49:44
+419c4232,432,cs,20-29,phone,1536x864,46,3,book_spatula_s16,90,,Kleštičky|Lžička|Stěrka|Metla,Stěrka,Lžička,0,741,1000,1,text,gray,2026-12-14T16:49:43,804x452,1536x695,1.25,2026-12-14T16:49:44
+419c4232,432,cs,20-29,phone,1536x864,47,3,book_whisk_s15,45.6,,Kleštičky|Lžička|Stěrka|Metla,Metla,Metla,1,1196,1000,2,text,gray,2026-12-14T16:49:45,804x452,1536x695,1.25,2026-12-14T16:49:47
+419c4232,432,cs,20-29,phone,1536x864,48,3,book_tongs_s20,90,,Kleštičky|Lžička|Stěrka|Metla,Kleštičky,Metla,0,807,1000,2,text,gray,2026-12-14T16:49:47,804x452,1536x695,1.25,2026-12-14T16:49:49
+419c4232,432,cs,20-29,phone,1536x864,49,3,book_whisk_s08,27.8,,Kleštičky|Lžička|Stěrka|Metla,Metla,Metla,1,632,1000,1,text,gray,2026-12-14T16:49:49,804x452,1536x695,1.25,2026-12-14T16:49:52
+419c4232,432,cs,20-29,phone,1536x864,50,3,book_spoon_s01,10,,Kleštičky|Lžička|Stěrka|Metla,Lžička,Lžička,1,1386,1000,1,text,gray,2026-12-14T16:49:51,804x452,1536x695,1.25,2026-12-14T16:49:54
+419c4232,432,cs,20-29,phone,1536x864,51,3,book_whisk_s11,10,,Kleštičky|Lžička|Stěrka|Metla,Metla,Metla,1,2473,1000,1,text,gray,2026-12-14T16:49:55,804x452,1536x695,1.25,2026-12-14T16:49:57
+419c4232,432,cs,20-29,phone,1536x864,52,3,book_tongs_s02,81.1,,Kleštičky|Lžička|Stěrka|Metla,Kleštičky,Kleštičky,1,1169,1000,1,text,gray,2026-12-14T16:49:57,804x452,1536x695,1.25,2026-12-14T16:49:59
+419c4232,432,cs,20-29,phone,1536x864,53,3,book_spoon_s04,36.7,,Kleštičky|Lžička|Stěrka|Metla,Lžička,Lžička,1,772,1000,2,text,gray,2026-12-14T16:49:59,804x452,1536x695,1.25,2026-12-14T16:50:01
+419c4232,432,cs,20-29,phone,1536x864,54,3,book_tongs_s01,90,,Kleštičky|Lžička|Stěrka|Metla,Kleštičky,Kleštičky,1,955,1000,1,text,gray,2026-12-14T16:50:01,804x452,1536x695,1.25,2026-12-14T16:50:03
+419c4232,432,cs,20-29,phone,1536x864,55,3,book_spoon_s13,72.2,,Kleštičky|Lžička|Stěrka|Metla,Lžička,Lžička,1,1259,1000,1,text,gray,2026-12-14T16:50:03,804x452,1536x695,1.25,2026-12-14T16:50:06
+419c4232,432,cs,20-29,phone,1536x864,56,3,book_spatula_s13,84,,Kleštičky|Lžička|Stěrka|Metla,Stěrka,Stěrka,1,1896,1000,2,text,gray,2026-12-14T16:50:06,804x452,1536x695,1.25,2026-12-14T16:50:09
+419c4232,432,cs,20-29,phone,1536x864,57,3,book_spatula_s14,86,,Kleštičky|Lžička|Stěrka|Metla,Stěrka,Stěrka,1,642,1000,2,text,gray,2026-12-14T16:50:08,804x452,1536x695,1.25,2026-12-14T16:50:09
+419c4232,432,cs,20-29,phone,1536x864,58,3,book_spatula_s01,0,,Kleštičky|Lžička|Stěrka|Metla,Stěrka,Metla,0,1237,1000,1,text,gray,2026-12-14T16:50:10,804x452,1536x695,1.25,2026-12-14T16:50:12
+419c4232,432,cs,20-29,phone,1536x864,59,3,book_whisk_s14,36.7,,Kleštičky|Lžička|Stěrka|Metla,Metla,Metla,1,592,1000,2,text,gray,2026-12-14T16:50:11,804x452,1536x695,1.25,2026-12-14T16:50:14
+419c4232,432,cs,20-29,phone,1536x864,60,3,book_whisk_s19,81.1,,Kleštičky|Lžička|Stěrka|Metla,Metla,Metla,1,611,1000,1,text,gray,2026-12-14T16:50:13,804x452,1536x695,1.25,2026-12-14T16:50:14
+866dc27c,355,cs,20-29,phone,390x844,1,1,book_wrench_s09,18.9,,Klíč na matice|Kladivo|Šroubovák|Kleště,Klíč na matice,Kleště,0,5231,1000,1,text,gray,2026-12-14T17:11:05,356x200,390x773,3,2026-12-14T17:11:06
+866dc27c,355,cs,20-29,phone,390x844,2,1,book_hammer_s06,54.4,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kladivo,Kladivo,1,818,1000,2,text,gray,2026-12-14T17:11:07,356x200,390x773,3,2026-12-14T17:11:09
+866dc27c,355,cs,20-29,phone,390x844,3,1,book_hammer_s03,27.8,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kladivo,Kladivo,1,1487,1000,2,text,gray,2026-12-14T17:11:09,356x200,390x773,3,2026-12-14T17:11:12
+866dc27c,355,cs,20-29,phone,390x844,4,1,book_pliers_s20,90,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kleště,Kleště,1,1023,1000,2,text,gray,2026-12-14T17:11:11,356x200,390x773,3,2026-12-14T17:11:14
+866dc27c,355,cs,20-29,phone,390x844,5,1,book_hammer_s01,10,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kladivo,Kladivo,1,1336,1000,1,text,gray,2026-12-14T17:11:13,356x200,390x773,3,2026-12-14T17:11:16
+866dc27c,355,cs,20-29,phone,390x844,6,1,book_hammer_s13,42,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kladivo,Kladivo,1,422,1000,2,text,gray,2026-12-14T17:11:15,356x200,390x773,3,2026-12-14T17:11:16
+866dc27c,355,cs,20-29,phone,390x844,7,1,book_wrench_s10,10,,Klíč na matice|Kladivo|Šroubovák|Kleště,Klíč na matice,Klíč na matice,1,590,1000,1,text,gray,2026-12-14T17:11:16,356x200,390x773,3,2026-12-14T17:11:18
+866dc27c,355,cs,20-29,phone,390x844,8,1,book_hammer_s09,81.1,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kladivo,Kladivo,1,576,1000,1,text,gray,2026-12-14T17:11:18,356x200,390x773,3,2026-12-14T17:11:20
+866dc27c,355,cs,20-29,phone,390x844,9,1,book_wrench_s07,36.7,,Klíč na matice|Kladivo|Šroubovák|Kleště,Klíč na matice,Klíč na matice,1,435,1000,2,text,gray,2026-12-14T17:11:20,356x200,390x773,3,2026-12-14T17:11:22
+866dc27c,355,cs,20-29,phone,390x844,10,1,book_pliers_s19,81.1,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kleště,Kleště,1,454,1000,2,text,gray,2026-12-14T17:11:21,356x200,390x773,3,2026-12-14T17:11:22
+866dc27c,355,cs,20-29,phone,390x844,11,1,book_pliers_s12,18.9,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kleště,Kleště,1,462,1000,2,text,gray,2026-12-14T17:11:23,356x200,390x773,3,2026-12-14T17:11:24
+866dc27c,355,cs,20-29,phone,390x844,12,1,book_wrench_s02,81.1,,Klíč na matice|Kladivo|Šroubovák|Kleště,Klíč na matice,Klíč na matice,1,450,1000,2,text,gray,2026-12-14T17:11:24,356x200,390x773,3,2026-12-14T17:11:26
+866dc27c,355,cs,20-29,phone,390x844,13,1,book_wrench_s06,45.6,,Klíč na matice|Kladivo|Šroubovák|Kleště,Klíč na matice,Klíč na matice,1,405,1000,2,text,gray,2026-12-14T17:11:25,356x200,390x773,3,2026-12-14T17:11:26
+866dc27c,355,cs,20-29,phone,390x844,14,1,book_screwdriver_s09,18.9,,Klíč na matice|Kladivo|Šroubovák|Kleště,Šroubovák,Šroubovák,1,639,1000,2,text,gray,2026-12-14T17:11:27,356x200,390x773,3,2026-12-14T17:11:29
+866dc27c,355,cs,20-29,phone,390x844,15,1,book_pliers_s05,54.4,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kleště,Kleště,1,454,1000,2,text,gray,2026-12-14T17:11:29,356x200,390x773,3,2026-12-14T17:11:31
+866dc27c,355,cs,20-29,phone,390x844,16,1,book_screwdriver_s07,36.7,,Klíč na matice|Kladivo|Šroubovák|Kleště,Šroubovák,Šroubovák,1,453,1000,1,text,gray,2026-12-14T17:11:30,356x200,390x773,3,2026-12-14T17:11:32
+866dc27c,355,cs,20-29,phone,390x844,17,1,book_screwdriver_s10,10,,Klíč na matice|Kladivo|Šroubovák|Kleště,Šroubovák,Šroubovák,1,441,1000,1,text,gray,2026-12-14T17:11:32,356x200,390x773,3,2026-12-14T17:11:32
+866dc27c,355,cs,20-29,phone,390x844,18,1,book_screwdriver_s15,45.6,,Klíč na matice|Kladivo|Šroubovák|Kleště,Šroubovák,Šroubovák,1,384,1000,1,text,gray,2026-12-14T17:11:33,356x200,390x773,3,2026-12-14T17:11:35
+866dc27c,355,cs,20-29,phone,390x844,19,1,book_screwdriver_s01,90,,Klíč na matice|Kladivo|Šroubovák|Kleště,Šroubovák,Šroubovák,1,421,1000,2,text,gray,2026-12-14T17:11:34,356x200,390x773,3,2026-12-14T17:11:37
+866dc27c,355,cs,20-29,phone,390x844,20,1,book_pliers_s16,54.4,,Klíč na matice|Kladivo|Šroubovák|Kleště,Kleště,Kleště,1,440,1000,1,text,gray,2026-12-14T17:11:36,356x200,390x773,3,2026-12-14T17:11:37
+866dc27c,355,cs,20-29,phone,390x844,21,2,book_spatula_s01,0,,Kleštičky|Stěrka|Lžička|Metla,Stěrka,Lžička,0,1658,1000,2,text,gray,2026-12-14T17:11:52,356x200,390x773,3,2026-12-14T17:11:53
+866dc27c,355,cs,20-29,phone,390x844,22,2,book_spoon_s10,90,,Kleštičky|Stěrka|Lžička|Metla,Lžička,Lžička,1,1119,1000,2,text,gray,2026-12-14T17:11:54,356x200,390x773,3,2026-12-14T17:11:56
+866dc27c,355,cs,20-29,phone,390x844,23,2,book_spoon_s07,63.3,,Kleštičky|Stěrka|Lžička|Metla,Lžička,Lžička,1,1354,1000,2,text,gray,2026-12-14T17:11:56,356x200,390x773,3,2026-12-14T17:11:58
+866dc27c,355,cs,20-29,phone,390x844,24,2,book_whisk_s06,45.6,,Kleštičky|Stěrka|Lžička|Metla,Metla,Metla,1,788,1000,1,text,gray,2026-12-14T17:11:58,356x200,390x773,3,2026-12-14T17:11:59
+866dc27c,355,cs,20-29,phone,390x844,25,2,book_whisk_s08,27.8,,Kleštičky|Stěrka|Lžička|Metla,Metla,Metla,1,371,1000,2,text,gray,2026-12-14T17:11:59,356x200,390x773,3,2026-12-14T17:12:01
+866dc27c,355,cs,20-29,phone,390x844,26,2,book_whisk_s15,45.6,,Kleštičky|Stěrka|Lžička|Metla,Metla,Kleštičky,0,888,1000,1,text,gray,2026-12-14T17:12:01,356x200,390x773,3,2026-12-14T17:12:04
+866dc27c,355,cs,20-29,phone,390x844,27,2,book_spatula_s14,86,,Kleštičky|Stěrka|Lžička|Metla,Stěrka,Kleštičky,0,872,1000,2,text,gray,2026-12-14T17:12:03,356x200,390x773,3,2026-12-14T17:12:06
+866dc27c,355,cs,20-29,phone,390x844,28,2,book_tongs_s02,81.1,,Kleštičky|Stěrka|Lžička|Metla,Kleštičky,Kleštičky,1,520,1000,1,text,gray,2026-12-14T17:12:05,356x200,390x773,3,2026-12-14T17:12:06
+866dc27c,355,cs,20-29,phone,390x844,29,2,book_tongs_s04,63.3,,Kleštičky|Stěrka|Lžička|Metla,Kleštičky,Kleštičky,1,403,1000,2,text,gray,2026-12-14T17:12:06,356x200,390x773,3,2026-12-14T17:12:08
+866dc27c,355,cs,20-29,phone,390x844,30,2,book_tongs_s05,54.4,,Kleštičky|Stěrka|Lžička|Metla,Kleštičky,Kleštičky,1,404,1000,1,text,gray,2026-12-14T17:12:08,356x200,390x773,3,2026-12-14T17:12:11
+866dc27c,355,cs,20-29,phone,390x844,31,2,book_spatula_s10,52,,Kleštičky|Stěrka|Lžička|Metla,Stěrka,Stěrka,1,740,1000,2,text,gray,2026-12-14T17:12:09,356x200,390x773,3,2026-12-14T17:12:11
+866dc27c,355,cs,20-29,phone,390x844,32,2,book_spatula_s06,20,,Kleštičky|Stěrka|Lžička|Metla,Stěrka,Stěrka,1,650,1000,2,text,gray,2026-12-14T17:12:11,356x200,390x773,3,2026-12-14T17:12:13
+866dc27c,355,cs,20-29,phone,390x844,33,2,book_tongs_s13,27.8,,Kleštičky|Stěrka|Lžička|Metla,Kleštičky,Kleštičky,1,401,1000,2,text,gray,2026-12-14T17:12:13,356x200,390x773,3,2026-12-14T17:12:16
+866dc27c,355,cs,20-29,phone,390x844,34,2,book_spoon_s09,81.1,,Kleštičky|Stěrka|Lžička|Metla,Lžička,Lžička,1,371,1000,1,text,gray,2026-12-14T17:12:14,356x200,390x773,3,2026-12-14T17:12:16
+866dc27c,355,cs,20-29,phone,390x844,35,2,book_tongs_s01,90,,Kleštičky|Stěrka|Lžička|Metla,Kleštičky,Kleštičky,1,920,1000,1,text,gray,2026-12-14T17:12:16,356x200,390x773,3,2026-12-14T17:12:18
+866dc27c,355,cs,20-29,phone,390x844,36,2,book_whisk_s18,72.2,,Kleštičky|Stěrka|Lžička|Metla,Metla,Metla,1,391,1000,2,text,gray,2026-12-14T17:12:17,356x200,390x773,3,2026-12-14T17:12:21
+866dc27c,355,cs,20-29,phone,390x844,37,2,book_spoon_s06,54.4,,Kleštičky|Stěrka|Lžička|Metla,Lžička,Kleštičky,0,457,1000,1,text,gray,2026-12-14T17:12:19,356x200,390x773,3,2026-12-14T17:12:21
+866dc27c,355,cs,20-29,phone,390x844,38,2,book_spoon_s03,27.8,,Kleštičky|Stěrka|Lžička|Metla,Lžička,Kleštičky,0,301,1000,2,text,gray,2026-12-14T17:12:20,356x200,390x773,3,2026-12-14T17:12:23
+866dc27c,355,cs,20-29,phone,390x844,39,2,book_spatula_s16,90,,Kleštičky|Stěrka|Lžička|Metla,Stěrka,Kleštičky,0,572,1000,1,text,gray,2026-12-14T17:12:22,356x200,390x773,3,2026-12-14T17:12:23
+866dc27c,355,cs,20-29,phone,390x844,40,2,book_whisk_s16,54.4,,Kleštičky|Stěrka|Lžička|Metla,Metla,Lžička,0,2272,1000,1,text,gray,2026-12-14T17:12:25,356x200,390x773,3,2026-12-14T17:12:26
+866dc27c,355,cs,20-29,phone,390x844,41,3,book_marker_s10,10,,Tužka|Pravítko|Fix|Pero,Fix,Fix,1,871,1000,1,text,gray,2026-12-14T17:12:46,356x200,390x773,3,2026-12-14T17:12:47
+866dc27c,355,cs,20-29,phone,390x844,42,3,book_ruler_s08,27.8,,Tužka|Pravítko|Fix|Pero,Pravítko,Pravítko,1,484,1000,1,text,gray,2026-12-14T17:12:47,356x200,390x773,3,2026-12-14T17:12:50
+866dc27c,355,cs,20-29,phone,390x844,43,3,book_marker_s02,81.1,,Tužka|Pravítko|Fix|Pero,Fix,Fix,1,487,1000,1,text,gray,2026-12-14T17:12:49,356x200,390x773,3,2026-12-14T17:12:50
+866dc27c,355,cs,20-29,phone,390x844,44,3,book_pen_s10,10,,Tužka|Pravítko|Fix|Pero,Pero,Pero,1,371,1000,1,text,gray,2026-12-14T17:12:50,356x200,390x773,3,2026-12-14T17:12:53
+866dc27c,355,cs,20-29,phone,390x844,45,3,book_marker_s04,63.3,,Tužka|Pravítko|Fix|Pero,Fix,Fix,1,722,1000,2,text,gray,2026-12-14T17:12:52,356x200,390x773,3,2026-12-14T17:12:55
+866dc27c,355,cs,20-29,phone,390x844,46,3,book_pen_s06,45.6,,Tužka|Pravítko|Fix|Pero,Pero,Pero,1,467,1000,1,text,gray,2026-12-14T17:12:53,356x200,390x773,3,2026-12-14T17:12:55
+866dc27c,355,cs,20-29,phone,390x844,47,3,book_marker_s08,27.8,,Tužka|Pravítko|Fix|Pero,Fix,Fix,1,404,1000,2,text,gray,2026-12-14T17:12:55,356x200,390x773,3,2026-12-14T17:12:58
+866dc27c,355,cs,20-29,phone,390x844,48,3,book_pencil_s08,27.8,,Tužka|Pravítko|Fix|Pero,Tužka,Tužka,1,183,1000,2,text,gray,2026-12-14T17:12:56,356x200,390x773,3,2026-12-14T17:12:58
+866dc27c,355,cs,20-29,phone,390x844,49,3,book_pen_s02,81.1,,Tužka|Pravítko|Fix|Pero,Pero,Pero,1,805,1000,2,text,gray,2026-12-14T17:12:58,356x200,390x773,3,2026-12-14T17:13:00
+866dc27c,355,cs,20-29,phone,390x844,50,3,book_ruler_s06,45.6,,Tužka|Pravítko|Fix|Pero,Pravítko,Pravítko,1,404,1000,1,text,gray,2026-12-14T17:12:59,356x200,390x773,3,2026-12-14T17:13:02
+866dc27c,355,cs,20-29,phone,390x844,51,3,book_pen_s01,90,,Tužka|Pravítko|Fix|Pero,Pero,Pero,1,404,1000,1,text,gray,2026-12-14T17:13:01,356x200,390x773,3,2026-12-14T17:13:02
+866dc27c,355,cs,20-29,phone,390x844,52,3,book_pencil_s05,54.4,,Tužka|Pravítko|Fix|Pero,Tužka,Tužka,1,370,1000,2,text,gray,2026-12-14T17:13:02,356x200,390x773,3,2026-12-14T17:13:04
+866dc27c,355,cs,20-29,phone,390x844,53,3,book_pencil_s10,10,,Tužka|Pravítko|Fix|Pero,Tužka,Tužka,1,237,1000,1,text,gray,2026-12-14T17:13:03,356x200,390x773,3,2026-12-14T17:13:06
+866dc27c,355,cs,20-29,phone,390x844,54,3,book_marker_s03,72.2,,Tužka|Pravítko|Fix|Pero,Fix,Fix,1,374,1000,2,text,gray,2026-12-14T17:13:05,356x200,390x773,3,2026-12-14T17:13:06
+866dc27c,355,cs,20-29,phone,390x844,55,3,book_pencil_s02,81.1,,Tužka|Pravítko|Fix|Pero,Tužka,Tužka,1,339,1000,1,text,gray,2026-12-14T17:13:06,356x200,390x773,3,2026-12-14T17:13:07
+866dc27c,355,cs,20-29,phone,390x844,56,3,book_ruler_s05,54.4,,Tužka|Pravítko|Fix|Pero,Pravítko,Pravítko,1,335,1000,1,text,gray,2026-12-14T17:13:07,356x200,390x773,3,2026-12-14T17:13:10
+866dc27c,355,cs,20-29,phone,390x844,57,3,book_pencil_s03,72.2,,Tužka|Pravítko|Fix|Pero,Tužka,Tužka,1,385,1000,1,text,gray,2026-12-14T17:13:09,356x200,390x773,3,2026-12-14T17:13:10
+866dc27c,355,cs,20-29,phone,390x844,58,3,book_ruler_s10,10,,Tužka|Pravítko|Fix|Pero,Pravítko,Pravítko,1,432,1000,2,text,gray,2026-12-14T17:13:10,356x200,390x773,3,2026-12-14T17:13:13
+866dc27c,355,cs,20-29,phone,390x844,59,3,book_ruler_s09,18.9,,Tužka|Pravítko|Fix|Pero,Pravítko,Pravítko,1,373,1000,1,text,gray,2026-12-14T17:13:12,356x200,390x773,3,2026-12-14T17:13:15
+866dc27c,355,cs,20-29,phone,390x844,60,3,book_pen_s07,36.7,,Tužka|Pravítko|Fix|Pero,Pero,Pero,1,370,1000,1,text,gray,2026-12-14T17:13:13,356x200,390x773,3,2026-12-14T17:13:15
