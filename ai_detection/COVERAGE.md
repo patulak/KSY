@@ -1,6 +1,6 @@
 # AI test coverage
 
-Generated 2026-12-14 17:45 by `python ai_detection/coverage.py` from `ai_detection/results/`. Re-run it after a test run to update this page.
+Generated 2026-12-14 18:18 by `python ai_detection/coverage.py` from `ai_detection/results/`. Re-run it after a test run to update this page.
 
 Priming: **none** = names only; **training** = names + 4 training photos per object (what people see); **images** = one photo of the exact test model. DO NOT RUN: people never get this, so it is not comparable. Thinking: **off** = as little as the model allows, **on** = high effort. Zoom: **2×** = the centre crop people see when the page zooms in.
 
@@ -57,12 +57,15 @@ Deterministic: one answer per image, so a cell = 182 trials. A whole model runs 
 | clip | full | 1× | done | done | done |
 | clip | full | 2× | done | done | done |
 | clip | crop | 1× | done | done | done |
+| clip | crop | 2× | done | done | done |
 | siglip2 | full | 1× | done | done | done |
 | siglip2 | full | 2× | done | done | done |
 | siglip2 | crop | 1× | done | done | done |
+| siglip2 | crop | 2× | done | done | done |
 | dinov3 | full | 1× | no text input | done | done |
 | dinov3 | full | 2× | no text input | done | done |
 | dinov3 | crop | 1× | no text input | done | done |
+| dinov3 | crop | 2× | no text input | done | done |
 
 ## How to run tests
 

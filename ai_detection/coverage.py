@@ -97,7 +97,7 @@ def local_section(lines):
             path = RESULTS / f"local_{label}-{view}.csv"
             rows = read([path]) if path.exists() else []
             c = Counter((r["reference"], r["zoom"]) for r in rows)
-            for zoom in (("1", "2") if view == "full" else ("1",)):
+            for zoom in ("1", "2"):
                 cells = []
                 for ref, _ in PRIMING:
                     if key == "dinov3" and ref == "none":

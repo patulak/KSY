@@ -134,7 +134,7 @@ def build() -> dict:
             x = x[x.image_id.isin(series)]
             row = {"model": key, "view": vlab}
             for ref in ["none", "training"]:
-                for zoom in ([1, 2] if view == "full" else [1]):
+                for zoom in [1, 2]:
                     y = x[(x.reference == ref) & (x.zoom == zoom)]
                     row[f"{ref}_{zoom}"] = float(y.is_correct.mean()) if len(y) else None
             local.append(row)

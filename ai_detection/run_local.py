@@ -9,7 +9,8 @@ Stronger and better-matched baselines than the plain CLIP run in run_ai.py:
   view       full     the whole photo, letterboxed to a square (CLIP's default centre crop would cut off
                       the sides); zoom 1 and 2 like the webpage
              crop     a fixed 400 x 400 px square at the right edge of the book, where every object sticks
-                      out (the same square for every image, i.e. "looking at the book" like a person does)
+                      out (the same square for every image, i.e. "looking at the book" like a person does);
+                      zoom 2 = a 200 x 200 square starting at the book edge, inside what the 2x webpage view shows
 
   reference  none     text only: "a photo of a <name>" (not for dinov3)
              training the 4 training examples per item that humans see (OTHER models), as a prototype =
@@ -40,6 +41,7 @@ from run_ai import (FIELDS, IMAGES, LETTERS, RESULTS, build_trials, english, ref
                     training_tiles)
 
 CROP_BOX = (1000, 156, 1400, 556)     # in the 1920 x 1080 renders: right edge of the book + where objects stick out
+CROP_BOX_2X = (1045, 270, 1245, 470)  # zoom 2: half the size, starting just left of the book edge (x ~1060)
 TEMPLATES = ["a photo of a {}.", "a black and white photo of a {}.", "a photo of a {} on a table.",
              "a {} partially hidden behind a book."]
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -54,10 +56,15 @@ def letterbox(im: Image.Image) -> Image.Image:
     return out
 
 
+def crop_box(size, zoom: int) -> tuple:
+    """CROP_BOX at zoom 1; at zoom 2 CROP_BOX_2X, half the size, anchored at the book edge (inside the 2x view)."""
+    return CROP_BOX if zoom == 1 else CROP_BOX_2X
+
+
 def test_view(image_id: str, view: str, zoom: int) -> Image.Image:
     im = ImageOps.grayscale(Image.open(IMAGES / f"{image_id}.webp"))
     if view == "crop":
-        return im.crop(CROP_BOX).convert("RGB")
+        return im.crop(crop_box(im.size, zoom)).convert("RGB")
     if zoom != 1:
         w, h = im.size
         cw, ch = w / zoom, h / zoom
@@ -141,7 +148,7 @@ def main() -> None:
             refs["images"] = dict(zip(items, enc.images([letterbox(reference_image(i)) for i in items])))
         scale = 100.0                                  # softmax temperature for the 4-way choice
         for view in args.views:
-            todo = [t for t in trials if view == "full" or t["zoom"] == 1]
+            todo = trials
             out = RESULTS / f"local_{MODEL_LABEL[key]}-{view}.csv"
             feats = {}
             for k in range(0, len(todo), 16):
@@ -165,7 +172,8 @@ def main() -> None:
                 w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
                 w.writeheader()
                 w.writerows(rows)
-            acc = {r: np.mean([x["is_correct"] for x in rows if x["reference"] == r]) for r in refs}
+            acc = {f"{r}@{z}x": np.mean([x["is_correct"] for x in rows if x["reference"] == r and x["zoom"] == z])
+                   for r in refs for z in (1, 2)}
             print(f"{MODEL_LABEL[key]:20} {view:5} " + "  ".join(f"{r} {a:.0%}" for r, a in acc.items())
                   + f"  -> {out.relative_to(RESULTS.parent.parent)}")
         del enc

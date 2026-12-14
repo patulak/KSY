@@ -165,7 +165,7 @@ p.lead b { color: var(--text); }
   </section>
 
   <section id="s-local"><h2>Local vision models</h2>
-    <p class="lead">Local models only work when they look at the book: they shrink the photo to 224–384 px, so on the whole photo the visible part of the object is a few pixels wide. The crop is the same 400 × 400 px square at the right edge of the book for every image.</p>
+    <p class="lead">Local models only work when they look at the book: they shrink the photo to 224–384 px, so on the whole photo the visible part of the object is a few pixels wide. The book crop is the same 400 × 400 px square at the right edge of the book for every image (people also know where to look); at 2× it is a 200 × 200 px square starting at the book edge, so only the far tip of the longest, least hidden objects can fall outside it.</p>
     <div class="scroll"><table id="t-local"></table></div>
   </section>
 
@@ -308,7 +308,7 @@ document.getElementById("tiles").innerHTML = [[pct(D.people.acc), "people correc
 // ---- local
 document.getElementById("t-local").innerHTML = `<tr><th>Model</th><th>View</th><th class="num">Names only, 1×</th><th class="num">Training photos, 1×</th><th class="num">Names only, 2×</th><th class="num">Training photos, 2×</th></tr>` +
   D.local.map(r => `<tr><td>${r.model}</td><td>${r.view}</td><td class="num">${r.model === "DINOv3" ? "no text input" : pct(r.none_1)}</td><td class="num">${pct(r.training_1)}</td>` +
-    `<td class="num">${r.view === "book crop" ? "" : r.model === "DINOv3" ? "" : pct(r.none_2)}</td><td class="num">${r.view === "book crop" ? "" : pct(r.training_2)}</td></tr>`).join("");
+    `<td class="num">${r.model === "DINOv3" ? "no text input" : pct(r.none_2)}</td><td class="num">${pct(r.training_2)}</td></tr>`).join("");
 // ---- coverage
 {
   const C = D.coverage, cell = C.cell;
