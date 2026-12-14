@@ -1813,3 +1813,683 @@ timestamp,backend,model,model_version,image_id,object,correct_answer,occlusion_p
 2026-12-08T01:59:57,claude,sonnet,claude-sonnet-5-5,book_spoon_s03,spoon,Lžička,72.2,,1,images,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,3156,151,148,3145,D
 2026-12-08T01:59:59,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,36.7,,1,none,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,1904,48,45,2184,A
 2026-12-08T02:00:02,claude,sonnet,claude-sonnet-5-5,book_spatula_s09,spatula,Stěrka,18.9,,1,none,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,1904,161,151,3245,C) Teaspoon
+2026-12-14T02:18:35,claude,sonnet,claude-sonnet-5-5,book_whisk_s05,whisk,Metla,54.4,,1,training,off,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,107,104,3651,A
+2026-12-14T02:18:38,claude,sonnet,claude-sonnet-5-5,book_spoon_s16,spoon,Lžička,45.6,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,69,66,2564,A
+2026-12-14T02:18:44,claude,sonnet,claude-sonnet-5-5,book_spatula_s14,spatula,Stěrka,86,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,325,322,5984,D
+2026-12-14T02:18:46,claude,sonnet,claude-sonnet-5-5,book_hammer_s13,hammer,Kladivo,42.0,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,C,Kladivo,1,,,5405,3,0,2304,C
+2026-12-14T02:18:50,claude,sonnet,claude-sonnet-5-5,book_tongs_s17,tongs,Kleštičky,63.3,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,D,B,Stěrka,0,,,5405,259,256,4076,B
+2026-12-14T02:18:56,claude,sonnet,claude-sonnet-5-5,book_spatula_s06,spatula,Stěrka,20,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,5405,367,364,6078,A
+2026-12-14T02:19:01,claude,sonnet,claude-sonnet-5-5,book_tongs_s07,tongs,Kleštičky,36.7,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,5405,327,324,4966,B
+2026-12-14T02:19:04,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,64,61,2766,B
+2026-12-14T02:19:08,claude,sonnet,claude-sonnet-5-5,book_pliers_s11,pliers,Kleště,10.0,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,B,Kleště,1,,,5405,181,178,3899,B
+2026-12-14T02:19:12,claude,sonnet,claude-sonnet-5-5,book_spoon_s11,spoon,Lžička,90.0,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,A,D,Kleštičky,0,,,5405,140,137,4093,D
+2026-12-14T02:19:16,claude,sonnet,claude-sonnet-5-5,book_pencil_s05,pencil,Tužka,54.4,,1,training,off,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,158,155,3526,C
+2026-12-14T02:19:21,claude,sonnet,claude-sonnet-5-5,book_hammer_s16,hammer,Kladivo,90.0,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,C,Kladivo,1,,,5405,323,320,5729,C
+2026-12-14T02:19:26,claude,sonnet,claude-sonnet-5-5,book_pen_s01,pen,Pero,90.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,214,211,4296,D
+2026-12-14T02:19:29,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s16,screwdriver,Šroubovák,54.4,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5405,144,141,3491,A
+2026-12-14T02:19:33,claude,sonnet,claude-sonnet-5-5,book_spoon_s05,spoon,Lžička,45.6,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,163,160,3537,D
+2026-12-14T02:19:37,claude,sonnet,claude-sonnet-5-5,book_pliers_s17,pliers,Kleště,63.3,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,B,Šroubovák,0,,,5405,229,226,4464,B
+2026-12-14T02:19:41,claude,sonnet,claude-sonnet-5-5,book_spatula_s02,spatula,Stěrka,0,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,5405,150,147,4074,B
+2026-12-14T02:19:44,claude,sonnet,claude-sonnet-5-5,book_pen_s08,pen,Pero,27.8,,1,training,off,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,47,44,2478,C
+2026-12-14T02:19:47,claude,sonnet,claude-sonnet-5-5,book_spoon_s15,spoon,Lžička,54.4,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,51,0,3047,"A small spoon-like bowl is visible at the right edge of the book, with a thin handle extending behind the book. This matches a teaspoon.\n\n**A**"
+2026-12-14T02:19:50,claude,sonnet,claude-sonnet-5-5,book_whisk_s10,whisk,Metla,10.0,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,5,0,3077,**D**
+2026-12-14T02:19:52,claude,sonnet,claude-sonnet-5-5,book_wrench_s04,wrench,Klíč na matice,63.3,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5405,3,0,2090,C
+2026-12-14T02:19:58,claude,sonnet,claude-sonnet-5-5,book_spoon_s01,spoon,Lžička,10.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,A,Metla,0,,,5405,454,446,6149,A) Whisk
+2026-12-14T02:20:02,claude,sonnet,claude-sonnet-5-5,book_tongs_s11,tongs,Kleštičky,10.0,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,A,B,Lžička,0,,,5405,288,285,4353,B
+2026-12-14T02:20:07,claude,sonnet,claude-sonnet-5-5,book_spatula_s08,spatula,Stěrka,24,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,C,Metla,0,,,5405,354,351,5040,C
+2026-12-14T02:20:11,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s17,screwdriver,Šroubovák,63.3,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5405,125,122,3095,B
+2026-12-14T02:20:16,claude,sonnet,claude-sonnet-5-5,book_pencil_s06,pencil,Tužka,45.6,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,200,197,5018,C
+2026-12-14T02:20:20,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s20,screwdriver,Šroubovák,90.0,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5405,232,229,4456,B
+2026-12-14T02:20:27,claude,sonnet,claude-sonnet-5-5,book_tongs_s03,tongs,Kleštičky,72.2,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,5405,544,536,6674,B) Whisk
+2026-12-14T02:20:30,claude,sonnet,claude-sonnet-5-5,book_spoon_s20,spoon,Lžička,10.0,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,3,0,2901,D
+2026-12-14T02:20:32,claude,sonnet,claude-sonnet-5-5,book_ruler_s03,ruler,Pravítko,72.2,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,46,0,2307,"The visible part sticks out to the right of the book, a small flat piece with what looks like tick marks, which suggests a ruler.\n\n**C**"
+2026-12-14T02:20:37,claude,sonnet,claude-sonnet-5-5,book_tongs_s07,tongs,Kleštičky,36.7,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,5405,380,377,5397,D
+2026-12-14T02:20:41,claude,sonnet,claude-sonnet-5-5,book_spatula_s04,spatula,Stěrka,10,,1,training,off,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,227,224,4057,C
+2026-12-14T02:20:43,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s06,screwdriver,Šroubovák,45.6,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5405,3,0,2110,D
+2026-12-14T02:20:47,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s18,screwdriver,Šroubovák,72.2,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5405,168,165,3566,B
+2026-12-14T02:20:51,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s01,screwdriver,Šroubovák,90.0,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5405,178,175,3509,B
+2026-12-14T02:20:56,claude,sonnet,claude-sonnet-5-5,book_pliers_s03,pliers,Kleště,72.2,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,A,Klíč na matice,0,,,5405,245,242,5027,A
+2026-12-14T02:20:59,claude,sonnet,claude-sonnet-5-5,book_tongs_s09,tongs,Kleštičky,18.9,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,5405,159,0,3291,"The visible part is a thin handle with a small rounded end sticking out from behind the book. It looks like the end of a slender handle with a ring or a tip, which fits tongs (a hinged end with a metal tip) or a whisk handle. The visible piece is narrow with a dark end cap, and the tongs' arms are flat and paired, ending in a rounded tip. Its metallic, tubular look with a knob-like end is most consistent with the tongs' ring/hinge end.\n\n**D**"
+2026-12-14T02:21:02,claude,sonnet,claude-sonnet-5-5,book_pencil_s09,pencil,Tužka,18.9,,1,training,off,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,5397,104,101,3069,D
+2026-12-14T02:21:05,claude,sonnet,claude-sonnet-5-5,book_spoon_s13,spoon,Lžička,72.2,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,62,0,3021,"The visible part is a small oval with a ring-like bit next to it, peeking out from behind the book at the right. That looks like the bowl of a spoon, with the handle joining it.\n\n**A**"
+2026-12-14T02:21:08,claude,sonnet,claude-sonnet-5-5,book_ruler_s03,ruler,Pravítko,72.2,,1,training,off,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,36,0,3381,"The small visible part next to the book looks like a flat piece with tick marks, which suggests a ruler.\n\nD"
+2026-12-14T02:21:13,claude,sonnet,claude-sonnet-5-5,book_spatula_s08,spatula,Stěrka,24,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,B,C,Metla,0,,,5405,286,283,4380,C
+2026-12-14T02:21:16,claude,sonnet,claude-sonnet-5-5,book_pliers_s09,pliers,Kleště,18.9,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5405,206,198,3481,D) Pliers
+2026-12-14T02:21:18,claude,sonnet,claude-sonnet-5-5,book_wrench_s09,wrench,Klíč na matice,18.9,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5405,3,0,2190,C
+2026-12-14T02:21:22,claude,sonnet,claude-sonnet-5-5,book_wrench_s03,wrench,Klíč na matice,72.2,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5405,41,0,3495,"The visible part is a small open-ended jaw sticking out beside the book, which looks like the head of a wrench.\n\n**B**"
+2026-12-14T02:21:25,claude,sonnet,claude-sonnet-5-5,book_spoon_s18,spoon,Lžička,27.8,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,3,0,2860,A
+2026-12-14T02:21:28,claude,sonnet,claude-sonnet-5-5,book_pen_s01,pen,Pero,90.0,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,123,120,3281,D
+2026-12-14T02:21:35,claude,sonnet,claude-sonnet-5-5,book_hammer_s05,hammer,Kladivo,45.6,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,D,Kleště,0,,,5405,647,644,7323,D
+2026-12-14T02:21:37,claude,sonnet,claude-sonnet-5-5,book_wrench_s06,wrench,Klíč na matice,45.6,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5405,5,0,2157,**C**
+2026-12-14T02:21:41,claude,sonnet,claude-sonnet-5-5,book_whisk_s09,whisk,Metla,18.9,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,47,44,3303,B
+2026-12-14T02:21:47,claude,sonnet,claude-sonnet-5-5,book_pliers_s17,pliers,Kleště,63.3,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,D,Klíč na matice,0,,,5405,441,438,6154,D
+2026-12-14T02:21:51,claude,sonnet,claude-sonnet-5-5,book_spoon_s11,spoon,Lžička,90.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,C,Kleštičky,0,,,5405,248,240,4119,C) Tongs
+2026-12-14T02:21:54,claude,sonnet,claude-sonnet-5-5,book_whisk_s16,whisk,Metla,54.4,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,C,Lžička,0,,,5405,157,154,3243,C
+2026-12-14T02:21:57,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s16,screwdriver,Šroubovák,54.4,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5405,154,151,3063,B
+2026-12-14T02:22:01,claude,sonnet,claude-sonnet-5-5,book_whisk_s07,whisk,Metla,36.7,,1,training,off,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,118,115,3419,A
+2026-12-14T02:22:08,claude,sonnet,claude-sonnet-5-5,book_tongs_s12,tongs,Kleštičky,18.9,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,5405,598,588,7492,A) Teaspoon
+2026-12-14T02:22:14,claude,sonnet,claude-sonnet-5-5,book_pliers_s10,pliers,Kleště,10.0,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5405,398,390,5764,D) Pliers
+2026-12-14T02:22:17,claude,sonnet,claude-sonnet-5-5,book_whisk_s10,whisk,Metla,10.0,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,3,0,3104,B
+2026-12-14T02:22:21,claude,sonnet,claude-sonnet-5-5,book_whisk_s07,whisk,Metla,36.7,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,132,129,3453,B
+2026-12-14T02:22:25,claude,sonnet,claude-sonnet-5-5,book_pliers_s02,pliers,Kleště,81.1,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,C,Šroubovák,0,,,5405,346,266,4703,"C) Screwdriver\n\nThis is a best guess. Only a small, light, narrow piece sticks out from behind the book on the right. It looks most like a metal screwdriver shaft or tip. A hammer handle or a wrench head would be wider."
+2026-12-14T02:22:28,claude,sonnet,claude-sonnet-5-5,book_hammer_s01,hammer,Kladivo,10.0,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,B,Šroubovák,0,,,5405,94,91,3028,B
+2026-12-14T02:22:33,claude,sonnet,claude-sonnet-5-5,book_spatula_s02,spatula,Stěrka,0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,5405,210,207,4465,A
+2026-12-14T02:22:37,claude,sonnet,claude-sonnet-5-5,book_pen_s02,pen,Pero,81.1,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,126,123,4343,D
+2026-12-14T02:22:42,claude,sonnet,claude-sonnet-5-5,book_spoon_s04,spoon,Lžička,36.7,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,267,262,4406,**B**
+2026-12-14T02:22:45,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s18,screwdriver,Šroubovák,72.2,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5405,128,125,3233,B
+2026-12-14T02:22:49,claude,sonnet,claude-sonnet-5-5,book_spatula_s11,spatula,Stěrka,66,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,287,284,4225,A
+2026-12-14T02:22:51,claude,sonnet,claude-sonnet-5-5,book_whisk_s09,whisk,Metla,18.9,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,46,38,2492,A) Whisk
+2026-12-14T02:22:54,claude,sonnet,claude-sonnet-5-5,book_marker_s07,marker,Fix,36.7,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,39,0,2412,"A\n\nThe visible part is a thick, short cylinder with a dark rounded cap and a white body, which matches the marker."
+2026-12-14T02:22:58,claude,sonnet,claude-sonnet-5-5,book_spoon_s04,spoon,Lžička,36.7,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,228,225,4308,D
+2026-12-14T02:23:04,claude,sonnet,claude-sonnet-5-5,book_pliers_s02,pliers,Kleště,81.1,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,5405,456,453,6097,C
+2026-12-14T02:23:09,claude,sonnet,claude-sonnet-5-5,book_tongs_s16,tongs,Kleštičky,54.4,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,C,D,Lžička,0,,,5405,184,181,4356,D
+2026-12-14T02:23:14,claude,sonnet,claude-sonnet-5-5,book_hammer_s05,hammer,Kladivo,45.6,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,D,Kleště,0,,,5405,428,425,5659,D
+2026-12-14T02:23:18,claude,sonnet,claude-sonnet-5-5,book_ruler_s10,ruler,Pravítko,10.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,42,0,3350,"The object sticking out from behind the book is thin and flat, with tick marks along its edge, which points to a ruler.\n\n**C**"
+2026-12-14T02:23:23,claude,sonnet,claude-sonnet-5-5,book_pliers_s05,pliers,Kleště,54.4,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,D,Klíč na matice,0,,,5405,293,290,4954,D
+2026-12-14T02:23:31,claude,sonnet,claude-sonnet-5-5,book_tongs_s07,tongs,Kleštičky,36.7,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,C,Metla,0,,,5405,679,671,7987,C) Whisk
+2026-12-14T02:23:35,claude,sonnet,claude-sonnet-5-5,book_tongs_s08,tongs,Kleštičky,27.8,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,5405,155,152,4392,A
+2026-12-14T02:23:40,claude,sonnet,claude-sonnet-5-5,book_spatula_s15,spatula,Stěrka,88,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,346,343,4647,D
+2026-12-14T02:23:42,claude,sonnet,claude-sonnet-5-5,book_ruler_s07,ruler,Pravítko,36.7,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,43,40,2293,D
+2026-12-14T02:23:49,claude,sonnet,claude-sonnet-5-5,book_pliers_s03,pliers,Kleště,72.2,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5405,437,434,6695,B
+2026-12-14T02:23:54,claude,sonnet,claude-sonnet-5-5,book_spatula_s12,spatula,Stěrka,80,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,374,371,5664,A
+2026-12-14T02:24:00,claude,sonnet,claude-sonnet-5-5,book_tongs_s12,tongs,Kleštičky,18.9,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,A,B,Lžička,0,,,5405,244,241,5964,B
+2026-12-14T02:24:05,claude,sonnet,claude-sonnet-5-5,book_whisk_s14,whisk,Metla,36.7,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,D,C,Stěrka,0,,,5405,134,131,4317,C
+2026-12-14T02:24:09,claude,sonnet,claude-sonnet-5-5,book_pliers_s17,pliers,Kleště,63.3,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,D,Šroubovák,0,,,5405,170,167,4392,D
+2026-12-14T02:24:12,claude,sonnet,claude-sonnet-5-5,book_tongs_s10,tongs,Kleštičky,10.0,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,162,159,3453,C
+2026-12-14T02:24:19,claude,sonnet,claude-sonnet-5-5,book_spoon_s05,spoon,Lžička,45.6,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,382,379,6410,B
+2026-12-14T02:24:23,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,46,0,4071,"The visible part next to the book is a small, round, shallow bowl-shaped end, which looks like the bowl of a spoon.\n\n**D**"
+2026-12-14T02:24:28,claude,sonnet,claude-sonnet-5-5,book_spatula_s11,spatula,Stěrka,66,,1,training,off,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,269,266,4898,C
+2026-12-14T02:24:32,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s01,screwdriver,Šroubovák,90.0,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5405,128,125,3965,C
+2026-12-14T02:24:36,claude,sonnet,claude-sonnet-5-5,book_tongs_s08,tongs,Kleštičky,27.8,,1,training,off,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,5405,264,261,4162,D
+2026-12-14T02:24:42,claude,sonnet,claude-sonnet-5-5,book_tongs_s01,tongs,Kleštičky,90.0,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,5405,251,248,5734,B
+2026-12-14T02:24:45,claude,sonnet,claude-sonnet-5-5,book_ruler_s02,ruler,Pravítko,81.1,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,78,75,3378,C
+2026-12-14T02:24:50,claude,sonnet,claude-sonnet-5-5,book_pliers_s05,pliers,Kleště,54.4,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5405,217,214,4741,B
+2026-12-14T02:24:55,claude,sonnet,claude-sonnet-5-5,book_ruler_s01,ruler,Pravítko,90.0,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,195,192,4773,C
+2026-12-14T02:24:58,claude,sonnet,claude-sonnet-5-5,book_marker_s10,marker,Fix,10.0,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,104,101,2976,B
+2026-12-14T02:25:01,claude,sonnet,claude-sonnet-5-5,book_marker_s07,marker,Fix,36.7,,1,training,off,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,5397,86,83,3729,C
+2026-12-14T02:25:05,claude,sonnet,claude-sonnet-5-5,book_pencil_s05,pencil,Tužka,54.4,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,141,138,3483,B
+2026-12-14T02:25:08,claude,sonnet,claude-sonnet-5-5,book_ruler_s06,ruler,Pravítko,45.6,,1,training,off,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,44,0,3410,"The visible part sticking out from behind the book is a thin strip with tick marks along its edge, which looks like a ruler.\n\n**C**"
+2026-12-14T02:25:11,claude,sonnet,claude-sonnet-5-5,book_wrench_s02,wrench,Klíč na matice,81.1,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5405,96,93,3026,A
+2026-12-14T02:25:14,claude,sonnet,claude-sonnet-5-5,book_spatula_s02,spatula,Stěrka,0,,1,training,off,1,0,Stěrka|Metla|Kleštičky|Lžička,A,D,Lžička,0,,,5405,135,132,3271,D
+2026-12-14T02:25:19,claude,sonnet,claude-sonnet-5-5,book_spoon_s07,spoon,Lžička,63.3,,1,training,off,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,229,226,4185,B
+2026-12-14T02:25:24,claude,sonnet,claude-sonnet-5-5,book_whisk_s05,whisk,Metla,54.4,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,197,116,5142,"**C**\n\nI'm judging from a small, faint, glassy-looking patch of thin lines poking out to the right of the book. This is a low-confidence guess. It resembles the thin wires of a whisk more than the solid shapes of the other three objects."
+2026-12-14T15:05:51,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,165,162,10932,C
+2026-12-14T15:05:58,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,3,0,7071,C
+2026-12-14T15:06:14,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,855,852,15903,A
+2026-12-14T15:06:21,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,58,53,6944,**D**
+2026-12-14T15:06:28,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,3,0,7124,B
+2026-12-14T15:06:42,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,922,914,14118,C) Pliers
+2026-12-14T15:06:51,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,5404,244,241,8947,C
+2026-12-14T15:06:59,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,3,0,7637,A
+2026-12-14T15:07:08,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5404,184,181,8593,B
+2026-12-14T15:07:21,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,B,Kleště,1,,,5404,770,762,13696,B) Pliers
+2026-12-14T15:07:30,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,5404,270,267,9029,D
+2026-12-14T15:07:41,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5404,359,356,10612,B
+2026-12-14T15:07:46,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,D,Šroubovák,0,,,5404,201,191,4998,D) Screwdriver
+2026-12-14T15:07:51,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,288,280,5274,C) Pliers
+2026-12-14T15:07:54,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,3,0,2631,A
+2026-12-14T15:07:57,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,3,0,2945,D
+2026-12-14T15:08:00,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,3,0,3626,A
+2026-12-14T15:08:03,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,31,28,2838,A
+2026-12-14T15:08:10,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,475,472,6493,B
+2026-12-14T15:08:17,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,586,583,7588,A
+2026-12-14T15:08:28,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,A,Šroubovák,0,,,5404,485,482,10805,A
+2026-12-14T15:08:36,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,147,144,7560,D
+2026-12-14T15:08:44,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,244,241,8417,D
+2026-12-14T15:08:53,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,280,277,9067,C
+2026-12-14T15:09:01,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,5,0,7926,**C**
+2026-12-14T15:09:10,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,D,Šroubovák,0,,,5404,248,245,8882,D
+2026-12-14T15:09:20,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,238,235,10065,A
+2026-12-14T15:09:31,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,301,298,10470,A
+2026-12-14T15:09:40,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,236,233,9300,A
+2026-12-14T15:09:48,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,116,106,7646,B) Screwdriver
+2026-12-14T15:09:59,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,521,518,11101,B
+2026-12-14T15:10:09,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,D,Kleště,0,,,5404,472,469,10594,D
+2026-12-14T15:10:19,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,245,242,9590,B
+2026-12-14T15:10:34,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,601,598,14866,B
+2026-12-14T15:10:43,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,A,Kleště,1,,,5404,316,308,9236,A) Pliers
+2026-12-14T15:10:51,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,118,115,8272,D
+2026-12-14T15:11:01,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,5404,350,347,9565,C
+2026-12-14T15:11:05,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,5,0,4321,**C**
+2026-12-14T15:11:15,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,B,Kladivo,1,,,5404,296,293,9901,B
+2026-12-14T15:11:27,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,A,Šroubovák,0,,,5404,574,571,12494,A
+2026-12-14T15:11:36,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,A,Klíč na matice,0,,,5404,202,199,8516,A
+2026-12-14T15:11:43,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,3,0,6667,D
+2026-12-14T15:11:51,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,153,150,8607,B
+2026-12-14T15:12:06,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,A,Šroubovák,0,,,5404,800,797,14728,A
+2026-12-14T15:12:14,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,3,0,7968,B
+2026-12-14T15:12:23,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,A,Klíč na matice,0,,,5404,205,202,8675,A
+2026-12-14T15:12:35,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,D,Klíč na matice,0,,,5404,682,679,12457,D
+2026-12-14T15:12:43,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,142,139,7602,A
+2026-12-14T15:12:50,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,39,0,7772,"D\n\nThe visible part of the object is a small open-ended jaw sticking out from behind the book, which matches a wrench."
+2026-12-14T15:12:57,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,3,0,6896,D
+2026-12-14T15:13:08,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,5404,300,297,10403,C
+2026-12-14T15:13:17,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,A,Šroubovák,0,,,5404,288,285,9292,A
+2026-12-14T15:13:28,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,B,Šroubovák,0,,,5404,345,342,11016,B
+2026-12-14T15:13:36,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,183,180,8219,C
+2026-12-14T15:13:45,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,302,299,8800,A
+2026-12-14T15:13:54,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,36,0,8667,"D\n\nThe visible part of the object is a thin handle ending in an open-jaw head, which matches a wrench."
+2026-12-14T15:14:02,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,107,104,8370,C
+2026-12-14T15:14:10,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,52,0,7890,"A) Wrench\n\nThe visible part sticking out from behind the book is a small open-ended jaw with a slim shaft, which matches a wrench.\n\n**A**"
+2026-12-14T15:14:18,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,108,105,8424,A
+2026-12-14T15:14:27,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,142,139,8677,B
+2026-12-14T15:14:37,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,A,Klíč na matice,0,,,5404,388,385,9521,A
+2026-12-14T15:14:49,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,461,458,12557,A
+2026-12-14T15:15:00,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5404,430,422,10432,D) Pliers
+2026-12-14T15:15:07,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,57,52,7266,**B**
+2026-12-14T15:15:18,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,B,Šroubovák,0,,,5404,593,583,11020,B) Screwdriver
+2026-12-14T15:15:26,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,218,215,8395,C
+2026-12-14T15:15:35,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,5404,198,188,8248,D) Screwdriver
+2026-12-14T15:15:41,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,3,0,6766,B
+2026-12-14T15:15:54,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,A,Šroubovák,0,,,5404,536,533,12904,A
+2026-12-14T15:16:06,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,B,Kladivo,1,,,5404,561,558,12150,B
+2026-12-14T15:16:18,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,C,Kleště,0,,,5404,462,459,11968,C
+2026-12-14T15:16:26,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,49,0,7283,"The visible part sticking out from behind the book has an open-ended jaw at its tip, and the thin shaft is typical of a wrench.\n\n**D**"
+2026-12-14T15:16:35,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,348,345,9768,A
+2026-12-14T15:16:45,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,5404,287,284,9662,D
+2026-12-14T15:16:55,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,239,236,9903,B
+2026-12-14T15:17:03,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,173,170,8195,D
+2026-12-14T15:17:14,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,511,508,11328,A
+2026-12-14T15:17:21,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,3,0,6533,C
+2026-12-14T15:17:28,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,3,0,7122,D
+2026-12-14T15:17:39,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,5404,465,462,10648,D
+2026-12-14T15:17:47,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,175,172,8369,C
+2026-12-14T15:17:57,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,A,Šroubovák,0,,,5404,309,306,9883,A
+2026-12-14T15:18:04,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,3,0,7144,D
+2026-12-14T15:18:16,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,540,537,11783,B
+2026-12-14T15:18:27,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,A,Kleště,1,,,5404,453,450,11088,A
+2026-12-14T15:18:35,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,168,165,7950,B
+2026-12-14T15:18:46,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,A,Klíč na matice,0,,,5404,311,308,11219,A
+2026-12-14T15:18:56,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,D,Kladivo,0,,,5404,170,167,9881,D
+2026-12-14T15:19:04,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,3,0,7664,C
+2026-12-14T15:19:13,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,111,108,9098,D
+2026-12-14T15:19:22,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,242,234,9176,B) Pliers
+2026-12-14T15:19:34,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5404,505,502,12399,D
+2026-12-14T15:19:44,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,150,142,9803,C) Pliers
+2026-12-14T15:19:54,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,335,239,10035,"C) Screwdriver. The only part of the hidden object that shows is a thin, tapering shaft sticking out from behind the right side of the book. That matches a screwdriver's shaft and tip. The wrench, hammer and pliers would show something thicker, such as a handle or head.\n\n**C**"
+2026-12-14T15:20:02,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,106,103,7566,A
+2026-12-14T15:20:09,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,3,0,7229,C
+2026-12-14T15:20:16,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,3,0,6985,A
+2026-12-14T15:20:25,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,A,Klíč na matice,0,,,5404,208,205,9378,A
+2026-12-14T15:20:33,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,41,0,7308,C\n\nThe visible part is a small open-ended jaw sticking out from behind the book. That jaw shape matches a wrench.
+2026-12-14T15:20:41,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,5404,163,160,8257,D
+2026-12-14T15:20:54,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,C,Šroubovák,0,,,5404,692,682,12852,C) Screwdriver
+2026-12-14T15:21:03,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,B,Kleště,1,,,5404,263,260,9416,B
+2026-12-14T15:21:16,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,B,Kleště,1,,,5404,436,433,12727,B
+2026-12-14T15:21:23,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,36,31,6941,**D**
+2026-12-14T15:21:32,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,137,127,8610,C) Screwdriver
+2026-12-14T15:21:42,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,320,317,10103,C
+2026-12-14T15:21:49,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,63,60,7786,B
+2026-12-14T15:21:55,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,B,Šroubovák,0,,,5404,326,316,5648,B) Screwdriver
+2026-12-14T15:22:01,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,D,Šroubovák,0,,,5404,284,281,5717,D
+2026-12-14T15:22:04,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,60,0,2978,"The visible part is a thin dark shaft with a metal ferrule-like end, which looks like a screwdriver's shaft and handle tip sticking out from behind the book.\n\n**C**"
+2026-12-14T15:22:11,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,C,Kleště,0,,,5404,431,423,6976,C) Pliers
+2026-12-14T15:22:22,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,484,481,11615,C
+2026-12-14T15:22:32,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,D,Kladivo,1,,,5404,219,216,9993,D
+2026-12-14T15:22:40,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,50,47,7394,C
+2026-12-14T15:22:55,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,D,Šroubovák,0,,,5404,644,641,15739,D
+2026-12-14T15:23:04,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,B,Šroubovák,0,,,5404,269,264,8768,**B**
+2026-12-14T15:23:12,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,203,200,7879,C
+2026-12-14T15:23:22,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,A,Šroubovák,0,,,5404,313,310,9379,A
+2026-12-14T15:23:28,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,3,0,6961,B
+2026-12-14T15:23:36,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,127,124,7946,C
+2026-12-14T15:23:45,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,3,0,8098,C
+2026-12-14T15:23:57,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,A,Kleště,0,,,5404,632,629,12367,A
+2026-12-14T15:24:05,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,3,0,8162,B
+2026-12-14T15:24:15,claude,sonnet,claude-sonnet-5-5,book_hammer_s08,hammer,Kladivo,72.2,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,C,Kleště,0,,,5404,349,341,10278,C) Pliers
+2026-12-14T15:24:26,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,A,Šroubovák,0,,,5404,205,202,10228,A
+2026-12-14T15:24:34,claude,sonnet,claude-sonnet-5-5,book_wrench_s07,wrench,Klíč na matice,36.7,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,3,0,8422,B
+2026-12-14T15:24:46,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,B,Šroubovák,0,,,5404,372,369,11871,B
+2026-12-14T15:24:53,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,3,0,7232,A
+2026-12-14T15:25:02,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,133,130,8975,C
+2026-12-14T15:25:11,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,5404,192,189,9159,C
+2026-12-14T15:25:21,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,5404,219,216,9328,D
+2026-12-14T15:25:28,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,3,0,7803,C
+2026-12-14T15:25:40,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,B,Kladivo,1,,,5404,512,509,11451,B
+2026-12-14T15:25:49,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5404,245,242,8917,B
+2026-12-14T15:25:56,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,3,0,7431,A
+2026-12-14T15:26:06,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,B,Kladivo,1,,,5404,379,376,10235,B
+2026-12-14T15:26:15,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,133,130,8375,A
+2026-12-14T15:26:23,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,3,0,8091,B
+2026-12-14T15:26:33,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,A,Šroubovák,0,,,5404,303,300,9890,A
+2026-12-14T15:26:43,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,319,316,10034,A
+2026-12-14T15:26:50,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,3,0,7516,C
+2026-12-14T15:26:59,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,169,166,8551,D
+2026-12-14T15:27:07,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,115,112,7963,C
+2026-12-14T15:27:18,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,525,517,11086,A) Hammer
+2026-12-14T15:27:29,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,D,Kladivo,0,,,5404,394,391,10835,D
+2026-12-14T15:27:38,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,D,Klíč na matice,0,,,5404,218,215,8856,D
+2026-12-14T15:27:46,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,3,0,8658,A
+2026-12-14T15:27:58,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,428,425,11832,A
+2026-12-14T15:28:08,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,C,Kleště,0,,,5404,446,443,10423,C
+2026-12-14T15:28:19,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5404,225,222,10243,D
+2026-12-14T15:28:27,claude,sonnet,claude-sonnet-5-5,book_pliers_s01,pliers,Kleště,90.0,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5404,400,397,8015,B
+2026-12-14T15:28:39,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,B,Kleště,1,,,5404,517,509,12067,B) Pliers
+2026-12-14T15:28:44,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,188,185,5686,D
+2026-12-14T15:28:49,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,B,Šroubovák,0,,,5404,262,257,4835,**B**
+2026-12-14T15:28:56,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,D,Šroubovák,0,,,5404,498,495,7077,D
+2026-12-14T15:29:04,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,D,Kleště,0,,,5404,309,306,7551,D
+2026-12-14T15:29:12,claude,sonnet,claude-sonnet-5-5,book_hammer_s02,hammer,Kladivo,18.9,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,96,0,8159,"The visible part is a thin dark cylindrical piece sticking out from behind the book, which looks like a handle with a slightly flared end. That matches a screwdriver's shaft or handle. A hammer's handle would be wider and tapered, and wrench and pliers parts would look different.\n\n**C**"
+2026-12-14T15:29:21,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,101,98,8835,B
+2026-12-14T15:29:30,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,204,194,8805,C) Screwdriver
+2026-12-14T15:29:38,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,3,0,8007,A
+2026-12-14T15:29:47,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,206,196,8982,A) Screwdriver
+2026-12-14T15:29:55,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s02,screwdriver,Šroubovák,81.1,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,154,151,8340,A
+2026-12-14T15:30:02,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,37,0,7302,"B\n\nThe visible part of the object is a thin handle ending in an open-ended jaw, which matches a wrench."
+2026-12-14T15:30:11,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,138,135,8444,A
+2026-12-14T15:30:20,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,279,274,9342,**A**
+2026-12-14T15:30:29,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,130,127,8935,A
+2026-12-14T15:30:36,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,3,0,6761,B
+2026-12-14T15:30:47,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,377,374,11564,C
+2026-12-14T15:30:58,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,C,Šroubovák,0,,,5404,337,241,10108,"**C) Screwdriver**\n\nOnly a small part of the object shows beside the book. It is a thin, light shaft that leads into a thicker handle with dark and light bands, like the ridged handles in the screwdriver examples. This is a judgment from a small visible region, so I can't be fully certain."
+2026-12-14T15:31:09,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,A,Kleště,1,,,5404,355,352,11404,A
+2026-12-14T15:31:17,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,5404,47,0,8007,"A) The visible part sticking out from behind the book is a small open-ended jaw with a thin shaft, which matches a wrench.\n\n**A**"
+2026-12-14T15:31:26,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,5404,174,171,8619,C
+2026-12-14T15:31:34,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,112,109,8208,B
+2026-12-14T15:31:45,claude,sonnet,claude-sonnet-5-5,book_pliers_s07,pliers,Kleště,36.7,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,410,402,10968,C) Pliers
+2026-12-14T15:31:54,claude,sonnet,claude-sonnet-5-5,book_hammer_s04,hammer,Kladivo,36.7,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,C,Kladivo,1,,,5404,236,233,9263,C
+2026-12-14T15:32:03,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,210,207,8595,B
+2026-12-14T15:32:14,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5404,470,462,11327,D) Pliers
+2026-12-14T15:32:25,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,D,B,Kleště,0,,,5404,519,516,11295,B
+2026-12-14T15:32:33,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,5,0,8031,**D**
+2026-12-14T15:32:42,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,140,137,9201,B
+2026-12-14T15:32:52,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,D,Klíč na matice,0,,,5404,289,286,9782,D
+2026-12-14T15:32:59,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s08,screwdriver,Šroubovák,27.8,,1,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,3,0,6559,D
+2026-12-14T15:33:09,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,5404,360,357,10657,A
+2026-12-14T15:33:17,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,5404,3,0,7054,C
+2026-12-14T15:33:28,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,off,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,5404,378,375,11556,C
+2026-12-14T15:33:39,claude,sonnet,claude-sonnet-5-5,book_hammer_s07,hammer,Kladivo,63.3,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,D,Kleště,0,,,5404,430,427,10728,D
+2026-12-14T15:33:48,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,off,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,224,221,8819,A
+2026-12-14T15:33:57,claude,sonnet,claude-sonnet-5-5,book_hammer_s09,hammer,Kladivo,81.1,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,B,C,Šroubovák,0,,,5404,251,246,9563,**C**
+2026-12-14T15:34:04,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s07,screwdriver,Šroubovák,36.7,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,5404,3,0,7088,A
+2026-12-14T15:34:13,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,5404,263,255,8931,D) Pliers
+2026-12-14T15:34:21,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,106,103,7923,D
+2026-12-14T15:34:31,claude,sonnet,claude-sonnet-5-5,book_pliers_s06,pliers,Kleště,45.6,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,A,Šroubovák,0,,,5404,380,377,10110,A
+2026-12-14T15:34:42,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,C,Šroubovák,0,,,5404,271,266,10452,**C**
+2026-12-14T15:34:50,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,1,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,5404,139,136,8169,B
+2026-12-14T15:34:59,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,5404,179,176,9036,D
+2026-12-14T15:35:08,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,A,Kleště,1,,,5404,215,212,9589,A
+2026-12-14T15:35:19,claude,sonnet,claude-sonnet-5-5,book_hammer_s03,hammer,Kladivo,27.8,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,5404,217,214,10140,D
+2026-12-14T15:35:28,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,1,training,off,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,C,Šroubovák,0,,,5404,279,190,9397,"**C) Screwdriver**\n\nI chose this from the small part sticking out from behind the book. It shows a thin shaft at the left end and a ridged, banded handle next to it. That fits a screwdriver better than the other tools. The visible part is small, so I'm not certain."
+2026-12-14T15:35:35,claude,sonnet,claude-sonnet-5-5,book_wrench_s10,wrench,Klíč na matice,10.0,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,5404,3,0,6881,B
+2026-12-14T15:35:44,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,1,training,off,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,5404,226,223,8955,B
+2026-12-14T15:48:51,claude,sonnet,claude-sonnet-5-5,book_tongs_s10,tongs,Kleštičky,10.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,232,229,5625,C
+2026-12-14T15:48:54,claude,sonnet,claude-sonnet-5-5,book_whisk_s02,whisk,Metla,81.1,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,131,123,3883,A) Whisk
+2026-12-14T15:49:01,claude,sonnet,claude-sonnet-5-5,book_whisk_s19,whisk,Metla,81.1,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,D,Lžička,0,,,5405,369,366,6661,D
+2026-12-14T15:49:04,claude,sonnet,claude-sonnet-5-5,book_pencil_s08,pencil,Tužka,27.8,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,95,92,3327,B
+2026-12-14T15:49:10,claude,sonnet,claude-sonnet-5-5,book_spatula_s16,spatula,Stěrka,90,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,C,Kleštičky,0,,,5405,281,278,5279,C
+2026-12-14T15:49:17,claude,sonnet,claude-sonnet-5-5,book_tongs_s01,tongs,Kleštičky,90.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,5405,371,368,7556,D
+2026-12-14T15:49:23,claude,sonnet,claude-sonnet-5-5,book_tongs_s05,tongs,Kleštičky,54.4,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,5405,321,318,5658,B
+2026-12-14T15:49:32,claude,sonnet,claude-sonnet-5-5,book_tongs_s16,tongs,Kleštičky,54.4,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,D,Lžička,0,,,5405,227,224,8874,D
+2026-12-14T15:49:40,claude,sonnet,claude-sonnet-5-5,book_ruler_s03,ruler,Pravítko,72.2,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,5397,46,43,8156,A
+2026-12-14T15:49:48,claude,sonnet,claude-sonnet-5-5,book_pen_s10,pen,Pero,10.0,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,64,61,7671,C
+2026-12-14T15:49:53,claude,sonnet,claude-sonnet-5-5,book_marker_s08,marker,Fix,27.8,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,97,94,5771,B
+2026-12-14T15:50:02,claude,sonnet,claude-sonnet-5-5,book_tongs_s08,tongs,Kleštičky,27.8,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,B,Stěrka,0,,,5405,563,560,8353,B
+2026-12-14T15:50:08,claude,sonnet,claude-sonnet-5-5,book_spatula_s13,spatula,Stěrka,84,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,B,Kleštičky,0,,,5405,395,392,6628,B
+2026-12-14T15:50:12,claude,sonnet,claude-sonnet-5-5,book_whisk_s10,whisk,Metla,10.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,42,37,3447,**A**
+2026-12-14T15:50:18,claude,sonnet,claude-sonnet-5-5,book_whisk_s12,whisk,Metla,18.9,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,299,291,5868,C) Whisk
+2026-12-14T15:50:21,claude,sonnet,claude-sonnet-5-5,book_ruler_s05,ruler,Pravítko,54.4,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,51,48,2961,C
+2026-12-14T15:50:26,claude,sonnet,claude-sonnet-5-5,book_tongs_s06,tongs,Kleštičky,45.6,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,C,Metla,0,,,5405,378,375,5804,C
+2026-12-14T15:50:32,claude,sonnet,claude-sonnet-5-5,book_whisk_s20,whisk,Metla,90.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,D,Kleštičky,0,,,5405,417,325,5977,"D) Tongs\n\nThis is a low-confidence guess. Only a small light tab sticks out from behind the right edge of the book, so there is very little of the object to go on. Its small, flat, blunt shape looked most like the end of a tongs arm, but a spatula handle could look similar."
+2026-12-14T15:50:40,claude,sonnet,claude-sonnet-5-5,book_tongs_s17,tongs,Kleštičky,63.3,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,B,Lžička,0,,,5405,425,422,7242,B
+2026-12-14T15:50:47,claude,sonnet,claude-sonnet-5-5,book_spatula_s10,spatula,Stěrka,52,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,360,357,7022,D
+2026-12-14T15:50:54,claude,sonnet,claude-sonnet-5-5,book_spatula_s11,spatula,Stěrka,66,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,365,280,7187,"C) Teaspoon\n\nThis is a best guess. Only a small, light, elongated tip sticks out from behind the right edge of the book, so I couldn't make out much detail. It looks most like the end of a teaspoon handle, so I chose the teaspoon."
+2026-12-14T15:50:59,claude,sonnet,claude-sonnet-5-5,book_whisk_s03,whisk,Metla,72.2,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,244,170,5049,"A) Whisk\n\nI can't see the object itself, only a few thin, glinting specks just right of the book's top edge. They look like fine metal wires, which fits a whisk best, so this is a best guess rather than a clear identification."
+2026-12-14T15:51:06,claude,sonnet,claude-sonnet-5-5,book_whisk_s14,whisk,Metla,36.7,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,D,Lžička,0,,,5405,547,544,6819,D
+2026-12-14T15:51:09,claude,sonnet,claude-sonnet-5-5,book_ruler_s09,ruler,Pravítko,18.9,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,59,56,3000,C
+2026-12-14T15:51:14,claude,sonnet,claude-sonnet-5-5,book_spatula_s13,spatula,Stěrka,84,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,378,298,5633,"A small ring-like piece sticks out from the right edge of the book. That matches the metal ring on the first tongs example, so my answer is tongs, though the visible part is tiny and the whisk with a ring handle is a possible alternative.\n\n**A**"
+2026-12-14T15:51:22,claude,sonnet,claude-sonnet-5-5,book_spatula_s13,spatula,Stěrka,84,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,573,570,7275,D
+2026-12-14T15:51:29,claude,sonnet,claude-sonnet-5-5,book_spoon_s09,spoon,Lžička,81.1,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,A,Kleštičky,0,,,5405,449,326,7319,"**B**\n\nThe only part of the hidden object that shows is a small, thin, flat tip sticking out from the right side of the book. That looks most like the narrow, pointed handle end of a teaspoon. This is a judgment from a very small visible sliver. A thin tong end is a possible alternative, but a whisk handle would be thicker and a spatula handle would have a rounded tip."
+2026-12-14T15:51:34,claude,sonnet,claude-sonnet-5-5,book_spoon_s11,spoon,Lžička,90.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,D,Kleštičky,0,,,5405,337,257,5447,"D) Tongs\n\nThis is a best guess. Only a tiny dark, rounded tip sticks out to the right of the book, so I couldn't identify the object with confidence. The tip looks most like the dark, rounded end of a pair of tongs."
+2026-12-14T15:51:38,claude,sonnet,claude-sonnet-5-5,book_marker_s07,marker,Fix,36.7,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,75,72,3480,B
+2026-12-14T15:51:41,claude,sonnet,claude-sonnet-5-5,book_ruler_s06,ruler,Pravítko,45.6,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,5397,40,35,2696,**B**
+2026-12-14T15:51:44,claude,sonnet,claude-sonnet-5-5,book_ruler_s02,ruler,Pravítko,81.1,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,5397,121,118,3393,A
+2026-12-14T15:51:48,claude,sonnet,claude-sonnet-5-5,book_pencil_s06,pencil,Tužka,45.6,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,5397,153,145,3995,D) Pencil
+2026-12-14T15:51:52,claude,sonnet,claude-sonnet-5-5,book_pen_s04,pen,Pero,63.3,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,172,169,4063,A
+2026-12-14T15:51:57,claude,sonnet,claude-sonnet-5-5,book_whisk_s16,whisk,Metla,54.4,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,5405,235,232,4887,B
+2026-12-14T15:52:00,claude,sonnet,claude-sonnet-5-5,book_marker_s07,marker,Fix,36.7,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,5397,73,70,3215,C
+2026-12-14T15:52:06,claude,sonnet,claude-sonnet-5-5,book_pen_s02,pen,Pero,81.1,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,181,178,5927,A
+2026-12-14T15:52:09,claude,sonnet,claude-sonnet-5-5,book_pencil_s07,pencil,Tužka,36.7,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,96,93,3163,B
+2026-12-14T15:52:15,claude,sonnet,claude-sonnet-5-5,book_spatula_s10,spatula,Stěrka,52,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,401,398,5997,A
+2026-12-14T15:52:19,claude,sonnet,claude-sonnet-5-5,book_whisk_s07,whisk,Metla,36.7,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,82,78,3497,A.
+2026-12-14T15:52:23,claude,sonnet,claude-sonnet-5-5,book_pen_s05,pen,Pero,54.4,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,157,154,3939,A
+2026-12-14T15:52:28,claude,sonnet,claude-sonnet-5-5,book_spatula_s04,spatula,Stěrka,10,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,D,Lžička,0,,,5405,337,327,5700,D) Teaspoon
+2026-12-14T15:52:33,claude,sonnet,claude-sonnet-5-5,book_pen_s08,pen,Pero,27.8,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,179,102,4328,"**D) Pen**\n\nThe visible part sticking out from behind the book has a metallic, conical tip with a ring-like band. That looks like a pen, not a marker's blunt end, a pencil's wooden point, or a flat ruler."
+2026-12-14T15:52:36,claude,sonnet,claude-sonnet-5-5,book_whisk_s10,whisk,Metla,10.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,45,42,3232,B
+2026-12-14T15:52:39,claude,sonnet,claude-sonnet-5-5,book_spoon_s18,spoon,Lžička,27.8,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,48,43,2799,**B**
+2026-12-14T15:52:44,claude,sonnet,claude-sonnet-5-5,book_spatula_s16,spatula,Stěrka,90,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,330,327,5255,D
+2026-12-14T15:52:51,claude,sonnet,claude-sonnet-5-5,book_spatula_s07,spatula,Stěrka,10,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,578,575,7281,A
+2026-12-14T15:52:54,claude,sonnet,claude-sonnet-5-5,book_spoon_s15,spoon,Lžička,54.4,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,95,92,3060,D
+2026-12-14T15:52:58,claude,sonnet,claude-sonnet-5-5,book_pen_s06,pen,Pero,45.6,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,132,129,3644,C
+2026-12-14T15:53:02,claude,sonnet,claude-sonnet-5-5,book_spatula_s02,spatula,Stěrka,0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,5405,220,217,4561,B
+2026-12-14T15:53:06,claude,sonnet,claude-sonnet-5-5,book_pen_s04,pen,Pero,63.3,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,167,164,3853,D
+2026-12-14T15:53:10,claude,sonnet,claude-sonnet-5-5,book_pen_s07,pen,Pero,36.7,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,B,B,Pero,1,,,5397,101,98,3371,B
+2026-12-14T15:53:16,claude,sonnet,claude-sonnet-5-5,book_pencil_s04,pencil,Tužka,63.3,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,506,503,6661,B
+2026-12-14T15:53:21,claude,sonnet,claude-sonnet-5-5,book_spoon_s12,spoon,Lžička,81.1,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,220,217,4323,C
+2026-12-14T15:53:26,claude,sonnet,claude-sonnet-5-5,book_tongs_s05,tongs,Kleštičky,54.4,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,5405,319,316,5613,D
+2026-12-14T15:53:32,claude,sonnet,claude-sonnet-5-5,book_whisk_s19,whisk,Metla,81.1,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,5405,281,278,5274,B
+2026-12-14T15:53:38,claude,sonnet,claude-sonnet-5-5,book_spoon_s06,spoon,Lžička,54.4,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,381,378,5925,B
+2026-12-14T15:53:42,claude,sonnet,claude-sonnet-5-5,book_marker_s02,marker,Fix,81.1,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,153,150,4898,D
+2026-12-14T15:53:46,claude,sonnet,claude-sonnet-5-5,book_whisk_s03,whisk,Metla,72.2,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,148,145,4041,D
+2026-12-14T15:53:52,claude,sonnet,claude-sonnet-5-5,book_spoon_s12,spoon,Lžička,81.1,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,199,196,5455,D
+2026-12-14T15:53:55,claude,sonnet,claude-sonnet-5-5,book_marker_s04,marker,Fix,63.3,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,121,118,3508,D
+2026-12-14T15:54:01,claude,sonnet,claude-sonnet-5-5,book_spatula_s07,spatula,Stěrka,10,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,5405,322,319,6005,B
+2026-12-14T15:54:10,claude,sonnet,claude-sonnet-5-5,book_tongs_s02,tongs,Kleštičky,81.1,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,441,438,8096,C
+2026-12-14T15:54:15,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,D,Lžička,0,,,5405,291,288,5289,D
+2026-12-14T15:54:20,claude,sonnet,claude-sonnet-5-5,book_pencil_s10,pencil,Tužka,10.0,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,A,Tužka,1,,,5397,176,173,5168,A
+2026-12-14T15:54:26,claude,sonnet,claude-sonnet-5-5,book_spoon_s13,spoon,Lžička,72.2,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,223,220,5570,B
+2026-12-14T15:54:32,claude,sonnet,claude-sonnet-5-5,book_spatula_s07,spatula,Stěrka,10,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,C,Metla,0,,,5405,381,378,6285,C
+2026-12-14T15:54:41,claude,sonnet,claude-sonnet-5-5,book_spoon_s07,spoon,Lžička,63.3,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,732,729,9578,B
+2026-12-14T15:54:50,claude,sonnet,claude-sonnet-5-5,book_pen_s01,pen,Pero,90.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,B,B,Pero,1,,,5397,532,529,8158,B
+2026-12-14T15:54:56,claude,sonnet,claude-sonnet-5-5,book_spatula_s14,spatula,Stěrka,86,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,C,Kleštičky,0,,,5405,330,327,6462,C
+2026-12-14T15:55:02,claude,sonnet,claude-sonnet-5-5,book_tongs_s11,tongs,Kleštičky,10.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,C,Lžička,0,,,5405,436,433,6377,C
+2026-12-14T15:55:07,claude,sonnet,claude-sonnet-5-5,book_marker_s01,marker,Fix,90.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,233,226,4536,A) Marker
+2026-12-14T15:55:16,claude,sonnet,claude-sonnet-5-5,book_tongs_s01,tongs,Kleštičky,90.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,C,Metla,0,,,5405,583,575,9113,C) Whisk
+2026-12-14T15:55:22,claude,sonnet,claude-sonnet-5-5,book_whisk_s13,whisk,Metla,27.8,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,D,Lžička,0,,,5405,307,304,6310,D
+2026-12-14T15:55:28,claude,sonnet,claude-sonnet-5-5,book_tongs_s19,tongs,Kleštičky,81.1,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,B,Kleštičky,1,,,5405,412,409,6088,B
+2026-12-14T15:55:32,claude,sonnet,claude-sonnet-5-5,book_ruler_s02,ruler,Pravítko,81.1,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,111,108,3972,C
+2026-12-14T15:55:36,claude,sonnet,claude-sonnet-5-5,book_marker_s06,marker,Fix,45.6,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,78,75,3354,D
+2026-12-14T15:55:39,claude,sonnet,claude-sonnet-5-5,book_pen_s08,pen,Pero,27.8,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,61,58,3168,A
+2026-12-14T15:55:45,claude,sonnet,claude-sonnet-5-5,book_whisk_s14,whisk,Metla,36.7,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,C,Stěrka,0,,,5405,377,286,6477,"C) Spatula\n\nI'm going on a small visible part: a short, light-colored rod with a rounded end sticks out from behind the book. That looks most like the white, rounded handle of the first spatula example. A teaspoon handle is a plausible alternative, so I'm not certain."
+2026-12-14T15:55:52,claude,sonnet,claude-sonnet-5-5,book_whisk_s19,whisk,Metla,81.1,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,A,Lžička,0,,,5405,446,443,6480,A
+2026-12-14T15:55:59,claude,sonnet,claude-sonnet-5-5,book_pen_s05,pen,Pero,54.4,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,464,457,6622,C) Pen
+2026-12-14T15:56:02,claude,sonnet,claude-sonnet-5-5,book_whisk_s03,whisk,Metla,72.2,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,149,146,3826,C
+2026-12-14T15:56:09,claude,sonnet,claude-sonnet-5-5,book_spatula_s07,spatula,Stěrka,10,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,A,Metla,0,,,5405,396,393,6289,A
+2026-12-14T15:56:12,claude,sonnet,claude-sonnet-5-5,book_ruler_s07,ruler,Pravítko,36.7,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,5397,39,36,2945,B
+2026-12-14T15:56:18,claude,sonnet,claude-sonnet-5-5,book_spoon_s08,spoon,Lžička,72.2,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,364,361,6578,B
+2026-12-14T15:56:25,claude,sonnet,claude-sonnet-5-5,book_spoon_s06,spoon,Lžička,54.4,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,293,288,6451,**C**
+2026-12-14T15:56:32,claude,sonnet,claude-sonnet-5-5,book_pencil_s08,pencil,Tužka,27.8,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,99,96,7741,C
+2026-12-14T15:56:40,claude,sonnet,claude-sonnet-5-5,book_pencil_s10,pencil,Tužka,10.0,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,112,109,7851,C
+2026-12-14T15:56:48,claude,sonnet,claude-sonnet-5-5,book_whisk_s02,whisk,Metla,81.1,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,116,113,8200,B
+2026-12-14T15:56:58,claude,sonnet,claude-sonnet-5-5,book_whisk_s16,whisk,Metla,54.4,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,A,Lžička,0,,,5405,236,233,9445,A
+2026-12-14T15:57:06,claude,sonnet,claude-sonnet-5-5,book_ruler_s03,ruler,Pravítko,72.2,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,62,57,7644,**C**
+2026-12-14T15:57:17,claude,sonnet,claude-sonnet-5-5,book_tongs_s03,tongs,Kleštičky,72.2,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,A,Metla,0,,,5405,439,431,11301,A) Whisk
+2026-12-14T15:57:24,claude,sonnet,claude-sonnet-5-5,book_marker_s07,marker,Fix,36.7,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,91,88,7520,D
+2026-12-14T15:57:35,claude,sonnet,claude-sonnet-5-5,book_spoon_s02,spoon,Lžička,18.9,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,225,222,10899,A
+2026-12-14T15:57:44,claude,sonnet,claude-sonnet-5-5,book_marker_s03,marker,Fix,72.2,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,134,131,8351,D
+2026-12-14T15:57:54,claude,sonnet,claude-sonnet-5-5,book_marker_s02,marker,Fix,81.1,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,318,315,10006,B
+2026-12-14T15:57:58,claude,sonnet,claude-sonnet-5-5,book_ruler_s05,ruler,Pravítko,54.4,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,40,37,4556,D
+2026-12-14T15:58:08,claude,sonnet,claude-sonnet-5-5,book_pencil_s03,pencil,Tužka,72.2,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,408,400,10331,C) Pencil
+2026-12-14T15:58:17,claude,sonnet,claude-sonnet-5-5,book_pen_s07,pen,Pero,36.7,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,94,91,8357,D
+2026-12-14T15:58:27,claude,sonnet,claude-sonnet-5-5,book_spoon_s10,spoon,Lžička,90.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,351,348,10013,C
+2026-12-14T15:58:36,claude,sonnet,claude-sonnet-5-5,book_pencil_s09,pencil,Tužka,18.9,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,5397,101,98,9024,D
+2026-12-14T15:58:45,claude,sonnet,claude-sonnet-5-5,book_pen_s08,pen,Pero,27.8,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,82,79,8934,C
+2026-12-14T15:58:54,claude,sonnet,claude-sonnet-5-5,book_marker_s02,marker,Fix,81.1,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,180,177,9176,A
+2026-12-14T15:58:58,claude,sonnet,claude-sonnet-5-5,book_whisk_s18,whisk,Metla,72.2,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,C,Lžička,0,,,5405,175,172,4088,C
+2026-12-14T15:59:02,claude,sonnet,claude-sonnet-5-5,book_pencil_s06,pencil,Tužka,45.6,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,137,132,3819,**B**
+2026-12-14T15:59:08,claude,sonnet,claude-sonnet-5-5,book_ruler_s01,ruler,Pravítko,90.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,D,Pero,0,,,5397,232,225,6200,D) Pen
+2026-12-14T15:59:13,claude,sonnet,claude-sonnet-5-5,book_ruler_s08,ruler,Pravítko,27.8,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,5397,45,0,4733,"The visible part sticking out from behind the book is thin and flat with tick-like markings along its edge, which matches a ruler.\n\n**B**"
+2026-12-14T15:59:22,claude,sonnet,claude-sonnet-5-5,book_tongs_s16,tongs,Kleštičky,54.4,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,C,Stěrka,0,,,5405,260,257,9247,C
+2026-12-14T15:59:30,claude,sonnet,claude-sonnet-5-5,book_pen_s10,pen,Pero,10.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,117,114,7901,D
+2026-12-14T15:59:43,claude,sonnet,claude-sonnet-5-5,book_whisk_s12,whisk,Metla,18.9,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,563,553,13290,**D) Whisk**
+2026-12-14T15:59:52,claude,sonnet,claude-sonnet-5-5,book_marker_s08,marker,Fix,27.8,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,79,76,8749,D
+2026-12-14T16:00:00,claude,sonnet,claude-sonnet-5-5,book_marker_s07,marker,Fix,36.7,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,72,69,7804,A
+2026-12-14T16:00:10,claude,sonnet,claude-sonnet-5-5,book_spoon_s04,spoon,Lžička,36.7,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,349,346,9734,A
+2026-12-14T16:00:21,claude,sonnet,claude-sonnet-5-5,book_whisk_s17,whisk,Metla,63.3,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,C,Stěrka,0,,,5405,344,341,11296,C
+2026-12-14T16:00:29,claude,sonnet,claude-sonnet-5-5,book_ruler_s10,ruler,Pravítko,10.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,5397,47,0,8113,"A\n\nThe visible part sticking out from behind the book is a thin, flat strip with tick marks along its edge, which is what a ruler looks like."
+2026-12-14T16:00:37,claude,sonnet,claude-sonnet-5-5,book_pen_s04,pen,Pero,63.3,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,136,133,8348,C
+2026-12-14T16:00:49,claude,sonnet,claude-sonnet-5-5,book_spatula_s09,spatula,Stěrka,38,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,A,Metla,0,,,5405,472,469,11497,A
+2026-12-14T16:00:59,claude,sonnet,claude-sonnet-5-5,book_pencil_s01,pencil,Tužka,90.0,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,A,Pero,0,,,5397,291,284,10362,A) Pen
+2026-12-14T16:01:09,claude,sonnet,claude-sonnet-5-5,book_spatula_s02,spatula,Stěrka,0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,D,Lžička,0,,,5405,157,154,9469,D
+2026-12-14T16:01:20,claude,sonnet,claude-sonnet-5-5,book_tongs_s03,tongs,Kleštičky,72.2,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,5405,456,453,10895,D
+2026-12-14T16:01:28,claude,sonnet,claude-sonnet-5-5,book_whisk_s11,whisk,Metla,10.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,124,119,8088,**A**
+2026-12-14T16:01:35,claude,sonnet,claude-sonnet-5-5,book_marker_s06,marker,Fix,45.6,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,78,75,7487,A
+2026-12-14T16:01:44,claude,sonnet,claude-sonnet-5-5,book_whisk_s15,whisk,Metla,45.6,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,D,Lžička,0,,,5405,290,287,9310,D
+2026-12-14T16:01:54,claude,sonnet,claude-sonnet-5-5,book_marker_s04,marker,Fix,63.3,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,157,154,9640,B
+2026-12-14T16:02:03,claude,sonnet,claude-sonnet-5-5,book_pencil_s10,pencil,Tužka,10.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,5397,99,96,8860,D
+2026-12-14T16:02:12,claude,sonnet,claude-sonnet-5-5,book_spatula_s14,spatula,Stěrka,86,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,248,245,8931,D
+2026-12-14T16:02:23,claude,sonnet,claude-sonnet-5-5,book_pencil_s01,pencil,Tužka,90.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,B,Pero,0,,,5397,485,482,11175,B
+2026-12-14T16:02:32,claude,sonnet,claude-sonnet-5-5,book_ruler_s02,ruler,Pravítko,81.1,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,5397,189,181,9098,B) Ruler
+2026-12-14T16:02:41,claude,sonnet,claude-sonnet-5-5,book_marker_s03,marker,Fix,72.2,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,94,89,8627,**A**
+2026-12-14T16:02:53,claude,sonnet,claude-sonnet-5-5,book_spatula_s12,spatula,Stěrka,80,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,A,Metla,0,,,5405,546,444,12027,"A) Whisk\n\nI'm not fully certain. The only visible part is a small ring-like piece sticking out at the right edge of the book. It looks like the flat ring at the end of the handle on the fourth whisk. The ring on the tongs example is a larger loop that stands upright around the arms, so it fits less well."
+2026-12-14T16:03:02,claude,sonnet,claude-sonnet-5-5,book_spoon_s16,spoon,Lžička,45.6,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,111,108,9059,D
+2026-12-14T16:03:12,claude,sonnet,claude-sonnet-5-5,book_whisk_s05,whisk,Metla,54.4,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,121,116,10145,**D**
+2026-12-14T16:03:19,claude,sonnet,claude-sonnet-5-5,book_ruler_s04,ruler,Pravítko,63.3,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,5397,37,34,6915,A
+2026-12-14T16:03:31,claude,sonnet,claude-sonnet-5-5,book_tongs_s07,tongs,Kleštičky,36.7,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,C,Lžička,0,,,5405,652,567,12332,"C) Teaspoon. This is a low-confidence guess. Only a thin rod with a small dark rounded tip sticks out from behind the book. That fits a teaspoon's slim handle end best, though a spatula handle or a whisk handle could look similar."
+2026-12-14T16:03:42,claude,sonnet,claude-sonnet-5-5,book_spatula_s11,spatula,Stěrka,66,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,C,Kleštičky,0,,,5405,260,257,10676,C
+2026-12-14T16:03:52,claude,sonnet,claude-sonnet-5-5,book_tongs_s16,tongs,Kleštičky,54.4,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,5405,348,345,9674,A
+2026-12-14T16:04:01,claude,sonnet,claude-sonnet-5-5,book_tongs_s07,tongs,Kleštičky,36.7,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,334,331,9369,C
+2026-12-14T16:04:09,claude,sonnet,claude-sonnet-5-5,book_whisk_s01,whisk,Metla,90.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,126,121,8231,**D**
+2026-12-14T16:04:16,claude,sonnet,claude-sonnet-5-5,book_whisk_s11,whisk,Metla,10.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,104,99,7255,**D**
+2026-12-14T16:04:24,claude,sonnet,claude-sonnet-5-5,book_spoon_s17,spoon,Lžička,36.7,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,3,0,7610,A
+2026-12-14T16:04:35,claude,sonnet,claude-sonnet-5-5,book_spatula_s09,spatula,Stěrka,38,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,5405,373,370,10609,B
+2026-12-14T16:04:42,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,97,94,7189,D
+2026-12-14T16:04:50,claude,sonnet,claude-sonnet-5-5,book_whisk_s06,whisk,Metla,45.6,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,120,115,8637,**C**
+2026-12-14T16:05:01,claude,sonnet,claude-sonnet-5-5,book_spatula_s13,spatula,Stěrka,84,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,5405,409,406,10181,B
+2026-12-14T16:05:09,claude,sonnet,claude-sonnet-5-5,book_tongs_s06,tongs,Kleštičky,45.6,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,265,262,8772,C
+2026-12-14T16:05:16,claude,sonnet,claude-sonnet-5-5,book_whisk_s10,whisk,Metla,10.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,51,46,7032,**D**
+2026-12-14T16:05:25,claude,sonnet,claude-sonnet-5-5,book_tongs_s09,tongs,Kleštičky,18.9,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,229,226,8810,C
+2026-12-14T16:05:33,claude,sonnet,claude-sonnet-5-5,book_pencil_s09,pencil,Tužka,18.9,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,A,Tužka,1,,,5397,78,75,7369,A
+2026-12-14T16:05:41,claude,sonnet,claude-sonnet-5-5,book_whisk_s01,whisk,Metla,90.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,126,118,8401,C) Whisk
+2026-12-14T16:05:48,claude,sonnet,claude-sonnet-5-5,book_pen_s05,pen,Pero,54.4,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,96,91,7169,**D**
+2026-12-14T16:05:57,claude,sonnet,claude-sonnet-5-5,book_spoon_s01,spoon,Lžička,10.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,300,297,9137,D
+2026-12-14T16:06:09,claude,sonnet,claude-sonnet-5-5,book_spoon_s02,spoon,Lžička,18.9,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,548,545,11152,B
+2026-12-14T16:06:19,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,349,339,10398,C) Teaspoon
+2026-12-14T16:06:27,claude,sonnet,claude-sonnet-5-5,book_pen_s03,pen,Pero,72.2,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,138,135,8375,D
+2026-12-14T16:06:35,claude,sonnet,claude-sonnet-5-5,book_ruler_s09,ruler,Pravítko,18.9,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,50,47,7399,D
+2026-12-14T16:06:44,claude,sonnet,claude-sonnet-5-5,book_whisk_s05,whisk,Metla,54.4,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,148,145,9331,A
+2026-12-14T16:06:54,claude,sonnet,claude-sonnet-5-5,book_spoon_s03,spoon,Lžička,27.8,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,B,Stěrka,0,,,5405,318,310,9615,B) Spatula
+2026-12-14T16:07:01,claude,sonnet,claude-sonnet-5-5,book_whisk_s09,whisk,Metla,18.9,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,41,38,6951,C
+2026-12-14T16:07:09,claude,sonnet,claude-sonnet-5-5,book_pencil_s07,pencil,Tužka,36.7,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,A,Tužka,1,,,5397,80,77,8497,A
+2026-12-14T16:07:19,claude,sonnet,claude-sonnet-5-5,book_spatula_s08,spatula,Stěrka,24,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,359,356,10306,A
+2026-12-14T16:07:28,claude,sonnet,claude-sonnet-5-5,book_spoon_s17,spoon,Lžička,36.7,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,96,93,8626,D
+2026-12-14T16:07:39,claude,sonnet,claude-sonnet-5-5,book_whisk_s13,whisk,Metla,27.8,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,5405,329,324,10815,**B**
+2026-12-14T16:07:47,claude,sonnet,claude-sonnet-5-5,book_marker_s09,marker,Fix,18.9,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,79,72,7758,A) Marker
+2026-12-14T16:07:58,claude,sonnet,claude-sonnet-5-5,book_whisk_s20,whisk,Metla,90.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,C,Stěrka,0,,,5405,375,372,11584,C
+2026-12-14T16:08:06,claude,sonnet,claude-sonnet-5-5,book_whisk_s06,whisk,Metla,45.6,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,105,102,7820,A
+2026-12-14T16:08:13,claude,sonnet,claude-sonnet-5-5,book_pen_s09,pen,Pero,18.9,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,111,104,7472,D) Pen
+2026-12-14T16:08:22,claude,sonnet,claude-sonnet-5-5,book_ruler_s10,ruler,Pravítko,10.0,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,41,38,8166,D
+2026-12-14T16:08:31,claude,sonnet,claude-sonnet-5-5,book_pencil_s03,pencil,Tužka,72.2,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,A,Tužka,1,,,5397,198,195,8900,A
+2026-12-14T16:08:41,claude,sonnet,claude-sonnet-5-5,book_tongs_s19,tongs,Kleštičky,81.1,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,5405,441,438,10529,B
+2026-12-14T16:08:52,claude,sonnet,claude-sonnet-5-5,book_spatula_s09,spatula,Stěrka,38,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,D,Metla,0,,,5405,440,437,10729,D
+2026-12-14T16:09:00,claude,sonnet,claude-sonnet-5-5,book_marker_s09,marker,Fix,18.9,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,148,145,8070,D
+2026-12-14T16:09:09,claude,sonnet,claude-sonnet-5-5,book_whisk_s15,whisk,Metla,45.6,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,5405,263,253,9486,B) Teaspoon
+2026-12-14T16:09:17,claude,sonnet,claude-sonnet-5-5,book_ruler_s05,ruler,Pravítko,54.4,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,5397,52,49,7234,A
+2026-12-14T16:09:24,claude,sonnet,claude-sonnet-5-5,book_whisk_s11,whisk,Metla,10.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,83,80,7575,B
+2026-12-14T16:09:33,claude,sonnet,claude-sonnet-5-5,book_spoon_s03,spoon,Lžička,27.8,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,173,170,8648,D
+2026-12-14T16:09:42,claude,sonnet,claude-sonnet-5-5,book_pencil_s02,pencil,Tužka,81.1,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,294,284,9125,**B) Pencil**
+2026-12-14T16:09:52,claude,sonnet,claude-sonnet-5-5,book_tongs_s08,tongs,Kleštičky,27.8,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,5405,302,294,9935,A) Tongs
+2026-12-14T16:10:00,claude,sonnet,claude-sonnet-5-5,book_pencil_s10,pencil,Tužka,10.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,162,159,8134,B
+2026-12-14T16:10:12,claude,sonnet,claude-sonnet-5-5,book_spoon_s08,spoon,Lžička,72.2,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,487,484,11914,C
+2026-12-14T16:10:21,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,5405,274,271,9300,A
+2026-12-14T16:10:29,claude,sonnet,claude-sonnet-5-5,book_ruler_s06,ruler,Pravítko,45.6,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,5397,48,45,7539,A
+2026-12-14T16:10:36,claude,sonnet,claude-sonnet-5-5,book_marker_s10,marker,Fix,10.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,5397,102,99,7287,C
+2026-12-14T16:10:46,claude,sonnet,claude-sonnet-5-5,book_spatula_s03,spatula,Stěrka,0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,5405,237,234,10275,A
+2026-12-14T16:10:59,claude,sonnet,claude-sonnet-5-5,book_tongs_s13,tongs,Kleštičky,27.8,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,D,Stěrka,0,,,5405,517,514,12541,D
+2026-12-14T16:11:10,claude,sonnet,claude-sonnet-5-5,book_pencil_s03,pencil,Tužka,72.2,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,5397,386,378,10974,D) Pencil
+2026-12-14T16:11:17,claude,sonnet,claude-sonnet-5-5,book_pen_s10,pen,Pero,10.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,B,B,Pero,1,,,5397,78,75,7616,B
+2026-12-14T16:11:29,claude,sonnet,claude-sonnet-5-5,book_spoon_s03,spoon,Lžička,27.8,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,499,496,11169,C
+2026-12-14T16:11:37,claude,sonnet,claude-sonnet-5-5,book_ruler_s03,ruler,Pravítko,72.2,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,5397,66,63,8775,B
+2026-12-14T16:11:49,claude,sonnet,claude-sonnet-5-5,book_tongs_s11,tongs,Kleštičky,10.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,5405,442,439,11385,A
+2026-12-14T16:11:56,claude,sonnet,claude-sonnet-5-5,book_ruler_s07,ruler,Pravítko,36.7,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,58,55,7563,C
+2026-12-14T16:12:07,claude,sonnet,claude-sonnet-5-5,book_tongs_s08,tongs,Kleštičky,27.8,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,385,382,10825,C
+2026-12-14T16:12:17,claude,sonnet,claude-sonnet-5-5,book_spoon_s10,spoon,Lžička,90.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,356,353,10191,B
+2026-12-14T16:12:26,claude,sonnet,claude-sonnet-5-5,book_spatula_s04,spatula,Stěrka,10,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,266,256,8498,C) Teaspoon
+2026-12-14T16:12:36,claude,sonnet,claude-sonnet-5-5,book_pencil_s03,pencil,Tužka,72.2,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,277,272,9702,**B**
+2026-12-14T16:12:43,claude,sonnet,claude-sonnet-5-5,book_whisk_s08,whisk,Metla,27.8,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,69,66,7531,D
+2026-12-14T16:12:51,claude,sonnet,claude-sonnet-5-5,book_pen_s06,pen,Pero,45.6,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,145,142,7913,A
+2026-12-14T16:13:02,claude,sonnet,claude-sonnet-5-5,book_whisk_s14,whisk,Metla,36.7,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,C,Lžička,0,,,5405,492,489,11235,C
+2026-12-14T16:13:14,claude,sonnet,claude-sonnet-5-5,book_spatula_s04,spatula,Stěrka,10,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,5405,327,322,11392,**B**
+2026-12-14T16:13:22,claude,sonnet,claude-sonnet-5-5,book_pencil_s01,pencil,Tužka,90.0,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,C,Pero,0,,,5397,244,241,8183,C
+2026-12-14T16:13:28,claude,sonnet,claude-sonnet-5-5,book_marker_s08,marker,Fix,27.8,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,5397,75,72,6699,A
+2026-12-14T16:13:39,claude,sonnet,claude-sonnet-5-5,book_tongs_s18,tongs,Kleštičky,72.2,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,5405,500,497,10988,A
+2026-12-14T16:13:50,claude,sonnet,claude-sonnet-5-5,book_pencil_s02,pencil,Tužka,81.1,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,A,Tužka,1,,,5397,327,319,10372,A) Pencil
+2026-12-14T16:14:00,claude,sonnet,claude-sonnet-5-5,book_whisk_s17,whisk,Metla,63.3,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,A,Stěrka,0,,,5405,400,397,9881,A
+2026-12-14T16:14:07,claude,sonnet,claude-sonnet-5-5,book_tongs_s19,tongs,Kleštičky,81.1,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,5405,348,345,6760,A
+2026-12-14T16:14:12,claude,sonnet,claude-sonnet-5-5,book_whisk_s17,whisk,Metla,63.3,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,A,Lžička,0,,,5405,262,252,5842,A) Teaspoon
+2026-12-14T16:14:17,claude,sonnet,claude-sonnet-5-5,book_spoon_s15,spoon,Lžička,54.4,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,47,0,4404,"The small visible part next to the book looks like a spoon bowl with a thin handle going behind the book, which fits the teaspoon.\n\n**B**"
+2026-12-14T16:14:22,claude,sonnet,claude-sonnet-5-5,book_whisk_s19,whisk,Metla,81.1,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,C,Lžička,0,,,5405,270,267,5536,C
+2026-12-14T16:14:27,claude,sonnet,claude-sonnet-5-5,book_spoon_s04,spoon,Lžička,36.7,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,268,265,5215,B
+2026-12-14T16:14:32,claude,sonnet,claude-sonnet-5-5,book_spoon_s16,spoon,Lžička,45.6,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,47,0,4600,"The visible part sticking out from behind the book looks like a small spoon bowl with a thin handle, which matches a teaspoon.\n\n**B**"
+2026-12-14T16:14:41,claude,sonnet,claude-sonnet-5-5,book_pencil_s04,pencil,Tužka,63.3,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,A,Pero,0,,,5397,300,297,8901,A
+2026-12-14T16:14:48,claude,sonnet,claude-sonnet-5-5,book_spatula_s16,spatula,Stěrka,90,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,5405,259,256,7209,A
+2026-12-14T16:14:53,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,5405,264,254,4653,B) Teaspoon
+2026-12-14T16:15:00,claude,sonnet,claude-sonnet-5-5,book_tongs_s20,tongs,Kleštičky,90.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,5405,356,290,6926,"**D**\n\nI'm not certain. Only a tiny piece sticks out at the right edge of the book, and its small, rounded, light-colored shape looks most like the hinge or ring end of the tongs."
+2026-12-14T16:15:06,claude,sonnet,claude-sonnet-5-5,book_whisk_s02,whisk,Metla,81.1,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,119,116,6228,D
+2026-12-14T16:15:16,claude,sonnet,claude-sonnet-5-5,book_tongs_s12,tongs,Kleštičky,18.9,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,C,Stěrka,0,,,5405,391,388,10153,C
+2026-12-14T16:15:23,claude,sonnet,claude-sonnet-5-5,book_spatula_s15,spatula,Stěrka,88,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,C,Kleštičky,0,,,5405,373,370,6487,C
+2026-12-14T16:15:28,claude,sonnet,claude-sonnet-5-5,book_whisk_s20,whisk,Metla,90.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,C,Kleštičky,0,,,5405,341,338,5730,C
+2026-12-14T16:15:35,claude,sonnet,claude-sonnet-5-5,book_tongs_s01,tongs,Kleštičky,90.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,A,Metla,0,,,5405,286,278,6255,A) Whisk
+2026-12-14T16:15:44,claude,sonnet,claude-sonnet-5-5,book_tongs_s02,tongs,Kleštičky,81.1,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,5405,568,560,9018,D) Whisk
+2026-12-14T16:21:53,claude,sonnet,claude-sonnet-5-5,book_pencil_s07,pencil,Tužka,36.7,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,10794,154,146,369564,D
+2026-12-14T16:22:01,claude,sonnet,claude-sonnet-5-5,book_spoon_s06,spoon,Lžička,54.4,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,235,230,7637,**D**
+2026-12-14T16:22:04,claude,sonnet,claude-sonnet-5-5,book_spoon_s20,spoon,Lžička,10.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,3,0,3482,C
+2026-12-14T16:22:12,claude,sonnet,claude-sonnet-5-5,book_tongs_s14,tongs,Kleštičky,36.7,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,B,Lžička,0,,,5405,340,337,7331,B
+2026-12-14T16:22:17,claude,sonnet,claude-sonnet-5-5,book_pencil_s05,pencil,Tužka,54.4,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,5397,187,184,5335,D
+2026-12-14T16:22:22,claude,sonnet,claude-sonnet-5-5,book_marker_s03,marker,Fix,72.2,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,5397,191,184,4577,C) Marker
+2026-12-14T16:22:26,claude,sonnet,claude-sonnet-5-5,book_marker_s05,marker,Fix,54.4,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,5397,78,75,4616,D
+2026-12-14T16:22:34,claude,sonnet,claude-sonnet-5-5,book_tongs_s04,tongs,Kleštičky,63.3,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,5405,556,548,7512,C) Tongs
+2026-12-14T16:22:38,claude,sonnet,claude-sonnet-5-5,book_tongs_s10,tongs,Kleštičky,10.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,5405,165,162,3966,A
+2026-12-14T16:22:41,claude,sonnet,claude-sonnet-5-5,book_pen_s06,pen,Pero,45.6,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,142,133,3566,**D) Pen**
+2026-12-14T16:22:46,claude,sonnet,claude-sonnet-5-5,book_tongs_s15,tongs,Kleštičky,45.6,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,C,Lžička,0,,,5405,208,198,4810,C) Teaspoon
+2026-12-14T16:22:52,claude,sonnet,claude-sonnet-5-5,book_tongs_s14,tongs,Kleštičky,36.7,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,C,Lžička,0,,,5405,247,237,6032,C) Teaspoon
+2026-12-14T16:22:59,claude,sonnet,claude-sonnet-5-5,book_whisk_s12,whisk,Metla,18.9,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,276,273,7037,B
+2026-12-14T16:23:05,claude,sonnet,claude-sonnet-5-5,book_spoon_s13,spoon,Lžička,72.2,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,112,109,5743,D
+2026-12-14T16:23:10,claude,sonnet,claude-sonnet-5-5,book_spoon_s18,spoon,Lžička,27.8,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,68,63,4907,**D**
+2026-12-14T16:23:15,claude,sonnet,claude-sonnet-5-5,book_marker_s06,marker,Fix,45.6,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,5397,123,116,5239,C) Marker
+2026-12-14T16:23:22,claude,sonnet,claude-sonnet-5-5,book_whisk_s15,whisk,Metla,45.6,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,B,Stěrka,0,,,5405,336,333,6704,B
+2026-12-14T16:23:26,claude,sonnet,claude-sonnet-5-5,book_pen_s09,pen,Pero,18.9,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,63,60,4201,C
+2026-12-14T16:23:32,claude,sonnet,claude-sonnet-5-5,book_whisk_s18,whisk,Metla,72.2,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,A,Lžička,0,,,5405,332,329,6159,A
+2026-12-14T16:23:38,claude,sonnet,claude-sonnet-5-5,book_spatula_s15,spatula,Stěrka,88,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,B,Kleštičky,0,,,5405,341,338,6358,B
+2026-12-14T16:23:46,claude,sonnet,claude-sonnet-5-5,book_tongs_s18,tongs,Kleštičky,72.2,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,B,Kleštičky,1,,,5405,325,322,7154,B
+2026-12-14T16:23:53,claude,sonnet,claude-sonnet-5-5,book_pencil_s02,pencil,Tužka,81.1,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,B,Pero,0,,,5397,412,409,7702,B
+2026-12-14T16:23:59,claude,sonnet,claude-sonnet-5-5,book_pencil_s09,pencil,Tužka,18.9,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,192,189,5267,C
+2026-12-14T16:24:03,claude,sonnet,claude-sonnet-5-5,book_ruler_s05,ruler,Pravítko,54.4,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,5397,43,40,4067,B
+2026-12-14T16:24:10,claude,sonnet,claude-sonnet-5-5,book_marker_s03,marker,Fix,72.2,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,185,182,6969,B
+2026-12-14T16:24:15,claude,sonnet,claude-sonnet-5-5,book_whisk_s04,whisk,Metla,63.3,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,5405,168,165,5523,A
+2026-12-14T16:24:22,claude,sonnet,claude-sonnet-5-5,book_spatula_s03,spatula,Stěrka,0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,5405,343,340,6790,B
+2026-12-14T16:24:33,claude,sonnet,claude-sonnet-5-5,book_tongs_s05,tongs,Kleštičky,54.4,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,B,Kleštičky,1,,,5405,734,648,10752,"B) Tongs\n\nThis is a best guess. Only a small tip of the object sticks out from behind the book, a thin light part ending in a dark rounded blob. That could match one of the tongs, so I chose B, but it is not clearly distinguishable from the other objects."
+2026-12-14T16:24:41,claude,sonnet,claude-sonnet-5-5,book_tongs_s17,tongs,Kleštičky,63.3,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,D,Lžička,0,,,5405,445,442,8091,D
+2026-12-14T16:24:51,claude,sonnet,claude-sonnet-5-5,book_spoon_s07,spoon,Lžička,63.3,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,629,517,10401,"D) Teaspoon\n\nThis is a best guess. All I can see of the hidden object is a thin, flat sliver with a pointed tip sticking out past the right edge of the book. That fits the tapered handle end of a teaspoon. A whisk or tongs would show a thicker handle, and a spatula would more likely show a wider blade or handle."
+2026-12-14T16:24:56,claude,sonnet,claude-sonnet-5-5,book_pen_s05,pen,Pero,54.4,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,B,B,Pero,1,,,5397,138,135,4767,B
+2026-12-14T16:25:00,claude,sonnet,claude-sonnet-5-5,book_whisk_s04,whisk,Metla,63.3,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,5405,95,90,4415,**C**
+2026-12-14T16:25:07,claude,sonnet,claude-sonnet-5-5,book_spatula_s06,spatula,Stěrka,20,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,292,289,6695,C
+2026-12-14T16:25:11,claude,sonnet,claude-sonnet-5-5,book_ruler_s06,ruler,Pravítko,45.6,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,43,40,4118,D
+2026-12-14T16:25:17,claude,sonnet,claude-sonnet-5-5,book_spatula_s14,spatula,Stěrka,86,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,264,254,5829,C) Teaspoon
+2026-12-14T16:25:21,claude,sonnet,claude-sonnet-5-5,book_spoon_s20,spoon,Lžička,10.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,41,38,4049,D
+2026-12-14T16:25:26,claude,sonnet,claude-sonnet-5-5,book_pencil_s08,pencil,Tužka,27.8,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,A,Tužka,1,,,5397,101,98,4635,A
+2026-12-14T16:25:33,claude,sonnet,claude-sonnet-5-5,book_spoon_s11,spoon,Lžička,90.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,D,Metla,0,,,5405,351,348,7217,D
+2026-12-14T16:25:38,claude,sonnet,claude-sonnet-5-5,book_ruler_s06,ruler,Pravítko,45.6,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,44,0,4701,"The visible part sticking out from behind the book is a thin strip with tick marks along its edge, which looks like a ruler.\n\n**C**"
+2026-12-14T16:25:43,claude,sonnet,claude-sonnet-5-5,book_spoon_s12,spoon,Lžička,81.1,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,D,Kleštičky,0,,,5405,260,257,5556,D
+2026-12-14T16:25:49,claude,sonnet,claude-sonnet-5-5,book_spatula_s11,spatula,Stěrka,66,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,5405,198,195,5896,D
+2026-12-14T16:25:53,claude,sonnet,claude-sonnet-5-5,book_whisk_s04,whisk,Metla,63.3,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,92,89,4441,B
+2026-12-14T16:25:59,claude,sonnet,claude-sonnet-5-5,book_whisk_s01,whisk,Metla,90.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,117,114,5054,B
+2026-12-14T16:26:03,claude,sonnet,claude-sonnet-5-5,book_marker_s05,marker,Fix,54.4,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,5397,84,81,4553,C
+2026-12-14T16:26:08,claude,sonnet,claude-sonnet-5-5,book_pen_s10,pen,Pero,10.0,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,47,44,4605,A
+2026-12-14T16:26:14,claude,sonnet,claude-sonnet-5-5,book_tongs_s11,tongs,Kleštičky,10.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,B,Lžička,0,,,5405,377,374,6603,B
+2026-12-14T16:26:21,claude,sonnet,claude-sonnet-5-5,book_pen_s02,pen,Pero,81.1,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,5397,157,154,6608,D
+2026-12-14T16:26:26,claude,sonnet,claude-sonnet-5-5,book_whisk_s08,whisk,Metla,27.8,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,51,48,4915,B
+2026-12-14T16:26:32,claude,sonnet,claude-sonnet-5-5,book_tongs_s09,tongs,Kleštičky,18.9,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,B,Stěrka,0,,,5405,253,248,6277,**B**
+2026-12-14T16:26:37,claude,sonnet,claude-sonnet-5-5,book_whisk_s06,whisk,Metla,45.6,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,5405,91,88,4973,B
+2026-12-14T16:26:41,claude,sonnet,claude-sonnet-5-5,book_marker_s05,marker,Fix,54.4,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,72,69,4289,B
+2026-12-14T16:26:46,claude,sonnet,claude-sonnet-5-5,book_pencil_s05,pencil,Tužka,54.4,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,5397,166,163,4864,C
+2026-12-14T16:26:52,claude,sonnet,claude-sonnet-5-5,book_ruler_s08,ruler,Pravítko,27.8,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,37,34,5299,D
+2026-12-14T16:27:00,claude,sonnet,claude-sonnet-5-5,book_ruler_s01,ruler,Pravítko,90.0,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,D,Tužka,0,,,5397,537,529,8396,D) Pencil
+2026-12-14T16:27:06,claude,sonnet,claude-sonnet-5-5,book_spatula_s01,spatula,Stěrka,0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,322,319,6425,C
+2026-12-14T16:27:13,claude,sonnet,claude-sonnet-5-5,book_whisk_s20,whisk,Metla,90.0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,B,Kleštičky,0,,,5405,291,283,6217,B) Tongs
+2026-12-14T16:27:19,claude,sonnet,claude-sonnet-5-5,book_tongs_s01,tongs,Kleštičky,90.0,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,5405,225,222,6264,B
+2026-12-14T16:27:24,claude,sonnet,claude-sonnet-5-5,book_whisk_s15,whisk,Metla,45.6,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,C,Lžička,0,,,5405,159,154,5312,**C**
+2026-12-14T16:27:31,claude,sonnet,claude-sonnet-5-5,book_spoon_s01,spoon,Lžička,10.0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,5405,318,313,6543,**B**
+2026-12-14T16:27:37,claude,sonnet,claude-sonnet-5-5,book_tongs_s18,tongs,Kleštičky,72.2,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,5405,297,294,6582,A
+2026-12-14T16:27:42,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,111,106,5190,**A**
+2026-12-14T16:27:48,claude,sonnet,claude-sonnet-5-5,book_whisk_s04,whisk,Metla,63.3,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,146,141,5494,**D**
+2026-12-14T16:27:54,claude,sonnet,claude-sonnet-5-5,book_whisk_s07,whisk,Metla,36.7,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,5405,153,145,6338,D) Whisk
+2026-12-14T16:27:59,claude,sonnet,claude-sonnet-5-5,book_pen_s06,pen,Pero,45.6,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,B,B,Pero,1,,,5397,108,105,4929,B
+2026-12-14T16:28:03,claude,sonnet,claude-sonnet-5-5,book_ruler_s08,ruler,Pravítko,27.8,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,5397,31,26,4214,**C**
+2026-12-14T16:28:09,claude,sonnet,claude-sonnet-5-5,book_pen_s04,pen,Pero,63.3,,1,training,on,3,0,Pravítko|Pero|Fix|Tužka,B,B,Pero,1,,,5397,180,177,5310,B
+2026-12-14T16:28:17,claude,sonnet,claude-sonnet-5-5,book_spoon_s07,spoon,Lžička,63.3,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,512,397,8317,"C) Teaspoon. This is a best guess: only a thin, tapered strip sticks out from behind the book. That shape fits a teaspoon handle tip better than the whisk's thick handle, the tongs' flat ends, or the spatula's wide blade. It could also be the book's own bookmark ribbon, so I'm not certain.\n\n**C**"
+2026-12-14T16:28:27,claude,sonnet,claude-sonnet-5-5,book_spoon_s10,spoon,Lžička,90.0,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,435,432,9725,A
+2026-12-14T16:28:32,claude,sonnet,claude-sonnet-5-5,book_spatula_s01,spatula,Stěrka,0,,1,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,5405,258,253,5036,**B**
+2026-12-14T16:28:37,claude,sonnet,claude-sonnet-5-5,book_pen_s02,pen,Pero,81.1,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,5397,227,224,5412,C
+2026-12-14T16:28:44,claude,sonnet,claude-sonnet-5-5,book_spoon_s02,spoon,Lžička,18.9,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,5405,215,212,6517,D
+2026-12-14T16:28:49,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,5405,62,59,4951,C
+2026-12-14T16:28:53,claude,sonnet,claude-sonnet-5-5,book_pen_s09,pen,Pero,18.9,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,5397,75,72,3949,A
+2026-12-14T16:29:00,claude,sonnet,claude-sonnet-5-5,book_ruler_s01,ruler,Pravítko,90.0,,1,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,A,Tužka,0,,,5397,462,459,7252,A
+2026-12-14T16:29:05,claude,sonnet,claude-sonnet-5-5,book_pencil_s09,pencil,Tužka,18.9,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,B,Tužka,1,,,5397,86,81,4867,**B**
+2026-12-14T16:29:11,claude,sonnet,claude-sonnet-5-5,book_tongs_s15,tongs,Kleštičky,45.6,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,5405,255,252,6052,A
+2026-12-14T16:29:21,claude,sonnet,claude-sonnet-5-5,book_whisk_s12,whisk,Metla,18.9,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,B,Kleštičky,0,,,5405,647,644,9718,B
+2026-12-14T16:29:26,claude,sonnet,claude-sonnet-5-5,book_ruler_s02,ruler,Pravítko,81.1,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,5397,71,68,4978,D
+2026-12-14T16:29:33,claude,sonnet,claude-sonnet-5-5,book_spatula_s03,spatula,Stěrka,0,,1,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,5405,279,276,7783,C
+2026-12-14T16:29:41,claude,sonnet,claude-sonnet-5-5,book_spoon_s08,spoon,Lžička,72.2,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,5405,372,369,7557,A
+2026-12-14T16:29:48,claude,sonnet,claude-sonnet-5-5,book_marker_s01,marker,Fix,90.0,,1,training,on,0,0,Pero|Fix|Tužka|Pravítko,B,B,Fix,1,,,5397,260,257,7457,B
+2026-12-14T16:29:58,claude,sonnet,claude-sonnet-5-5,book_tongs_s05,tongs,Kleštičky,54.4,,1,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,5405,389,381,9758,D) Tongs
+2026-12-14T17:23:15,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s04,screwdriver,Šroubovák,63.3,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,4908,110,107,6155,B
+2026-12-14T17:23:23,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,4908,245,242,7260,C
+2026-12-14T17:23:29,claude,sonnet,claude-sonnet-5-5,book_ruler_s01,ruler,Pravítko,90.0,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,4900,197,194,6225,C
+2026-12-14T17:23:37,claude,sonnet,claude-sonnet-5-5,book_hammer_s13,hammer,Kladivo,42.0,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,C,Kladivo,1,,,4908,428,425,8554,C
+2026-12-14T17:23:48,claude,sonnet,claude-sonnet-5-5,book_spatula_s09,spatula,Stěrka,38,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,4908,692,689,10216,B
+2026-12-14T17:23:52,claude,sonnet,claude-sonnet-5-5,book_pen_s05,pen,Pero,54.4,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,4900,81,78,4703,A
+2026-12-14T17:24:00,claude,sonnet,claude-sonnet-5-5,book_pliers_s04,pliers,Kleště,63.3,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,4908,384,381,7684,B
+2026-12-14T17:24:05,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,4908,3,0,5386,C
+2026-12-14T17:24:10,claude,sonnet,claude-sonnet-5-5,book_tongs_s07,tongs,Kleštičky,36.7,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,B,Kleštičky,1,,,4908,70,67,4795,B
+2026-12-14T17:24:14,claude,sonnet,claude-sonnet-5-5,book_ruler_s05,ruler,Pravítko,54.4,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,4900,39,36,3649,D
+2026-12-14T17:24:19,claude,sonnet,claude-sonnet-5-5,book_marker_s09,marker,Fix,18.9,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,4900,94,91,4933,D
+2026-12-14T17:24:25,claude,sonnet,claude-sonnet-5-5,book_hammer_s06,hammer,Kladivo,54.4,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,4908,315,312,6120,A
+2026-12-14T17:24:31,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,B,Stěrka,1,,,4908,383,380,5889,B
+2026-12-14T17:24:35,claude,sonnet,claude-sonnet-5-5,book_pencil_s07,pencil,Tužka,36.7,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,4900,215,212,4475,D
+2026-12-14T17:24:40,claude,sonnet,claude-sonnet-5-5,book_marker_s02,marker,Fix,81.1,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,4900,189,186,4920,D
+2026-12-14T17:24:46,claude,sonnet,claude-sonnet-5-5,book_wrench_s01,wrench,Klíč na matice,90.0,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,4908,114,111,5423,A
+2026-12-14T17:24:50,claude,sonnet,claude-sonnet-5-5,book_ruler_s03,ruler,Pravítko,72.2,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,4900,50,47,4588,B
+2026-12-14T17:24:58,claude,sonnet,claude-sonnet-5-5,book_whisk_s07,whisk,Metla,36.7,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,4908,316,313,8040,B
+2026-12-14T17:25:01,claude,sonnet,claude-sonnet-5-5,book_pliers_s08,pliers,Kleště,27.8,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,4908,89,86,3288,C
+2026-12-14T17:25:08,claude,sonnet,claude-sonnet-5-5,book_whisk_s20,whisk,Metla,90.0,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,4908,404,401,6778,A
+2026-12-14T17:25:15,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,D,Stěrka,1,,,4908,418,410,6457,D) Spatula
+2026-12-14T17:25:23,claude,sonnet,claude-sonnet-5-5,book_tongs_s02,tongs,Kleštičky,81.1,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,4908,359,356,7893,A
+2026-12-14T17:25:36,claude,sonnet,claude-sonnet-5-5,book_tongs_s01,tongs,Kleštičky,90.0,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,4908,1029,1026,13622,D
+2026-12-14T17:25:41,claude,sonnet,claude-sonnet-5-5,book_marker_s08,marker,Fix,27.8,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,4900,127,124,4962,D
+2026-12-14T17:25:50,claude,sonnet,claude-sonnet-5-5,book_tongs_s19,tongs,Kleštičky,81.1,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,C,Kleštičky,1,,,4908,399,396,9079,C
+2026-12-14T17:25:58,claude,sonnet,claude-sonnet-5-5,book_pen_s08,pen,Pero,27.8,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,4900,265,262,7840,D
+2026-12-14T17:26:02,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,4908,3,0,3830,B
+2026-12-14T17:26:08,claude,sonnet,claude-sonnet-5-5,book_whisk_s15,whisk,Metla,45.6,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,4908,238,235,6144,B
+2026-12-14T17:26:14,claude,sonnet,claude-sonnet-5-5,book_whisk_s18,whisk,Metla,72.2,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,A,Lžička,0,,,4908,234,231,5911,A
+2026-12-14T17:26:19,claude,sonnet,claude-sonnet-5-5,book_pliers_s10,pliers,Kleště,10.0,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,4908,59,56,4605,D
+2026-12-14T17:26:25,claude,sonnet,claude-sonnet-5-5,book_tongs_s15,tongs,Kleštičky,45.6,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,4908,265,262,6078,A
+2026-12-14T17:26:31,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s18,screwdriver,Šroubovák,72.2,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,4908,231,228,6578,B
+2026-12-14T17:26:37,claude,sonnet,claude-sonnet-5-5,book_whisk_s04,whisk,Metla,63.3,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,4908,105,97,6179,A) Whisk
+2026-12-14T17:26:43,claude,sonnet,claude-sonnet-5-5,book_spatula_s03,spatula,Stěrka,0,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,4908,243,240,5896,A
+2026-12-14T17:26:48,claude,sonnet,claude-sonnet-5-5,book_wrench_s09,wrench,Klíč na matice,18.9,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,4908,5,0,4618,**C**
+2026-12-14T17:26:52,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,4908,72,69,4183,D
+2026-12-14T17:27:02,claude,sonnet,claude-sonnet-5-5,book_spatula_s07,spatula,Stěrka,10,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,D,Metla,0,,,4908,585,582,9966,D
+2026-12-14T17:27:10,claude,sonnet,claude-sonnet-5-5,book_tongs_s03,tongs,Kleštičky,72.2,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,4908,496,488,8303,D) Whisk
+2026-12-14T17:27:15,claude,sonnet,claude-sonnet-5-5,book_ruler_s09,ruler,Pravítko,18.9,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,4900,32,27,4229,**D**
+2026-12-14T17:27:20,claude,sonnet,claude-sonnet-5-5,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,4908,227,224,5864,B
+2026-12-14T17:27:25,claude,sonnet,claude-sonnet-5-5,book_whisk_s11,whisk,Metla,10.0,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,4908,74,71,4191,D
+2026-12-14T17:27:32,claude,sonnet,claude-sonnet-5-5,book_spatula_s09,spatula,Stěrka,38,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,D,Metla,0,,,4908,352,349,7352,D
+2026-12-14T17:27:36,claude,sonnet,claude-sonnet-5-5,book_whisk_s18,whisk,Metla,72.2,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,C,Lžička,0,,,4908,178,168,4426,C) Teaspoon
+2026-12-14T17:27:39,claude,sonnet,claude-sonnet-5-5,book_pen_s10,pen,Pero,10.0,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,4900,73,68,3046,**C**
+2026-12-14T17:27:46,claude,sonnet,claude-sonnet-5-5,book_spatula_s11,spatula,Stěrka,66,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,D,Stěrka,1,,,4908,424,421,6210,D
+2026-12-14T17:27:52,claude,sonnet,claude-sonnet-5-5,book_pen_s02,pen,Pero,81.1,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,4900,246,239,6214,D) Pen
+2026-12-14T17:27:59,claude,sonnet,claude-sonnet-5-5,book_spatula_s12,spatula,Stěrka,80,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,B,Kleštičky,0,,,4908,388,385,7485,B
+2026-12-14T17:28:07,claude,sonnet,claude-sonnet-5-5,book_pencil_s02,pencil,Tužka,81.1,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,4900,432,429,7115,D
+2026-12-14T17:28:11,claude,sonnet,claude-sonnet-5-5,book_pencil_s08,pencil,Tužka,27.8,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,4900,221,218,4588,C
+2026-12-14T17:28:18,claude,sonnet,claude-sonnet-5-5,book_spoon_s04,spoon,Lžička,36.7,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,A,Kleštičky,0,,,4908,499,496,6674,A
+2026-12-14T17:28:21,claude,sonnet,claude-sonnet-5-5,book_whisk_s08,whisk,Metla,27.8,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,4908,3,0,3514,B
+2026-12-14T17:28:27,claude,sonnet,claude-sonnet-5-5,book_tongs_s06,tongs,Kleštičky,45.6,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,4908,458,453,6161,**D**
+2026-12-14T17:28:33,claude,sonnet,claude-sonnet-5-5,book_pencil_s04,pencil,Tužka,63.3,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,4900,321,313,5840,C) Pencil
+2026-12-14T17:28:37,claude,sonnet,claude-sonnet-5-5,book_wrench_s05,wrench,Klíč na matice,54.4,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,4908,3,0,3547,C
+2026-12-14T17:28:44,claude,sonnet,claude-sonnet-5-5,book_spatula_s05,spatula,Stěrka,15,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,D,Lžička,0,,,4908,311,301,6886,D) Teaspoon
+2026-12-14T17:28:47,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,4908,103,100,3268,A
+2026-12-14T17:28:54,claude,sonnet,claude-sonnet-5-5,book_whisk_s14,whisk,Metla,36.7,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,D,Stěrka,0,,,4908,472,469,6877,D
+2026-12-14T17:28:59,claude,sonnet,claude-sonnet-5-5,book_whisk_s14,whisk,Metla,36.7,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,A,Stěrka,0,,,4908,358,350,5244,A) Spatula
+2026-12-14T17:29:03,claude,sonnet,claude-sonnet-5-5,book_pen_s04,pen,Pero,63.3,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,4900,187,180,3813,C) Pen
+2026-12-14T17:29:06,claude,sonnet,claude-sonnet-5-5,book_wrench_s08,wrench,Klíč na matice,27.8,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,4908,3,0,3171,D
+2026-12-14T17:29:10,claude,sonnet,claude-sonnet-5-5,book_tongs_s16,tongs,Kleštičky,54.4,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,D,Lžička,0,,,4908,233,230,4358,D
+2026-12-14T17:29:16,claude,sonnet,claude-sonnet-5-5,book_pencil_s03,pencil,Tužka,72.2,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,A,Fix,0,,,4900,313,310,5518,A
+2026-12-14T17:29:21,claude,sonnet,claude-sonnet-5-5,book_whisk_s07,whisk,Metla,36.7,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,4908,174,169,4575,**A**
+2026-12-14T17:29:26,claude,sonnet,claude-sonnet-5-5,book_spatula_s16,spatula,Stěrka,90,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,D,Kleštičky,0,,,4908,394,391,5790,D
+2026-12-14T17:29:31,claude,sonnet,claude-sonnet-5-5,book_whisk_s06,whisk,Metla,45.6,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,4908,275,272,4617,C
+2026-12-14T17:29:34,claude,sonnet,claude-sonnet-5-5,book_ruler_s05,ruler,Pravítko,54.4,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,4900,45,42,2809,A
+2026-12-14T17:29:39,claude,sonnet,claude-sonnet-5-5,book_whisk_s17,whisk,Metla,63.3,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,4908,293,290,5626,B
+2026-12-14T17:29:44,claude,sonnet,claude-sonnet-5-5,book_marker_s08,marker,Fix,27.8,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,4900,78,73,4258,**A**
+2026-12-14T17:29:48,claude,sonnet,claude-sonnet-5-5,book_tongs_s19,tongs,Kleštičky,81.1,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,4908,218,215,4356,A
+2026-12-14T17:29:51,claude,sonnet,claude-sonnet-5-5,book_pliers_s13,pliers,Kleště,27.8,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,4908,35,0,3459,"The visible part of the object, with black and gray striped handles, looks like the handles of pliers.\n\n**C**"
+2026-12-14T17:29:56,claude,sonnet,claude-sonnet-5-5,book_spoon_s14,spoon,Lžička,63.3,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,4908,78,73,4099,**D**
+2026-12-14T17:30:00,claude,sonnet,claude-sonnet-5-5,book_pen_s09,pen,Pero,18.9,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,4900,93,90,4093,A
+2026-12-14T17:30:04,claude,sonnet,claude-sonnet-5-5,book_tongs_s08,tongs,Kleštičky,27.8,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,4908,75,72,4424,A
+2026-12-14T17:30:07,claude,sonnet,claude-sonnet-5-5,book_ruler_s02,ruler,Pravítko,81.1,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,4900,104,101,3301,D
+2026-12-14T17:30:10,claude,sonnet,claude-sonnet-5-5,book_whisk_s10,whisk,Metla,10.0,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,4908,3,0,2556,B
+2026-12-14T17:30:14,claude,sonnet,claude-sonnet-5-5,book_ruler_s07,ruler,Pravítko,36.7,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,4900,37,32,3810,**D**
+2026-12-14T17:30:21,claude,sonnet,claude-sonnet-5-5,book_pencil_s09,pencil,Tužka,18.9,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,D,Tužka,1,,,4900,400,392,7037,D) Pencil
+2026-12-14T17:30:24,claude,sonnet,claude-sonnet-5-5,book_pliers_s12,pliers,Kleště,18.9,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,4908,50,47,3155,C
+2026-12-14T17:30:33,claude,sonnet,claude-sonnet-5-5,book_spatula_s02,spatula,Stěrka,0,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,B,Lžička,0,,,4908,585,582,8959,B
+2026-12-14T17:30:39,claude,sonnet,claude-sonnet-5-5,book_pencil_s10,pencil,Tužka,10.0,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,4900,110,107,6246,C

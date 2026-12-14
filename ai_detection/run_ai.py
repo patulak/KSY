@@ -2,8 +2,12 @@
 
 Every image is asked in all combinations of these conditions:
   zoom       1, 2          centre crop, as the webpage zooms the stimulus
-  reference  none, images  "images" = the 4 unoccluded training renders are shown first,
-                           like the training screen humans see before each block
+  reference  none          only the item names
+             images        one unoccluded render per item, of the SAME model as in the test. DO NOT RUN:
+                           people never see this, so it is not comparable (asked only with --reference images)
+             training      what humans see on the training screen before each block: per item 4
+                           photos of OTHER models (static/images/training/examples/<object>/), sent as
+                           4 separate images so each one looks like a normal single-object photo
   thinking   off, on       only for models that can think (not CLIP)
   rotation   0-3           cyclic rotation of the A-D order, so the correct answer is in every
                            position once -> position bias cancels out and can be measured
@@ -51,6 +55,8 @@ KEYS = Path(__file__).resolve().parent / "api_keys"
 LETTERS = "ABCD"
 TEST_WIDTH = 1280       # test image width sent to the model (source renders are 1920x1080)
 REFERENCE_WIDTH = 640   # width of each reference (training) image
+TRAINING_WIDTH = 512    # width of each training example image
+TRAINING_EXAMPLES_MAX = 4  # as on the webpage (app.py)
 ORDER_SEED = 0          # trials are asked in a fixed shuffled order, so a partial run covers all conditions
 
 SYSTEM_PROMPT = "You are a participant in a visual object recognition experiment."
@@ -86,16 +92,23 @@ def reference_image(item: str) -> Image.Image:
     return resize(ImageOps.grayscale(Image.open(TRAINING / f"{obj}.webp")), REFERENCE_WIDTH)
 
 
+def training_tiles(item: str) -> list[Image.Image]:
+    obj = next(o for o, name in OBJECT_NAMES.items() if name == item)
+    files = sorted((TRAINING / "examples" / obj).glob("*.webp"))[:TRAINING_EXAMPLES_MAX]
+    return [ImageOps.grayscale(Image.open(f)) for f in files] or [reference_image(item)]
+
+
 def resize(im: Image.Image, width: int) -> Image.Image:
     return im.resize((width, round(im.height * width / im.width)), Image.LANCZOS) if im.width > width else im
 
 
 def build_trials(conditions: dict, repeats: int, patterns: list[str] | None = None) -> list[dict]:
-    """patterns: only images whose id or image_path matches one of these globs (all images if None)."""
+    """patterns: only images whose id or image_path matches one of these globs.
+    Without patterns: the series images, i.e. the 182 images of the human web test (app.py IMAGE_SET = "series")."""
     categories = load_categories()
     trials = []
     entries = [e for e in load_images()
-               if not patterns or any(fnmatch.fnmatch(e["id"], p) or fnmatch.fnmatch(e["image_path"], p)
+               if (e.get("series") or patterns) and not patterns or patterns and any(fnmatch.fnmatch(e["id"], p) or fnmatch.fnmatch(e["image_path"], p)
                                       for p in patterns)]
     for entry in entries:
         correct = OBJECT_NAMES[entry["object"]]
@@ -126,6 +139,14 @@ def prompt_parts(trial: dict) -> list[tuple[str, object]]:
         parts.append(("text", "These are the four objects that can appear in the test:"))
         for letter, item in zip(LETTERS, trial["options"]):
             parts += [("text", f"{letter}) {english(item)}"), ("image", reference_image(item))]
+    elif trial["reference"] == "training":
+        parts.append(("text", "Before the test you see examples of the four objects that can appear in it. "
+                              "Each object is shown in four photos, each photo of a different model of that "
+                              "kind of object, one object per photo:"))
+        for letter, item in zip(LETTERS, trial["options"]):
+            tiles = training_tiles(item)
+            parts.append(("text", f"{letter}) {english(item)} ({len(tiles)} example photos)"))
+            parts += [("image", resize(t, TRAINING_WIDTH)) for t in tiles]
     parts += [("text", "Test image:"), ("image", test_image(trial["image_id"], trial["zoom"]))]
     options = "\n".join(f"{letter}) {english(item)}" for letter, item in zip(LETTERS, trial["options"]))
     parts.append(("text", QUESTION.format(options=options)))
@@ -292,6 +313,9 @@ class Clip:
         query = self.embed_images([test_image(trial["image_id"], trial["zoom"])])
         if trial["reference"] == "images":
             targets = self.embed_images([reference_image(item) for item in trial["options"]])
+        elif trial["reference"] == "training":     # mean embedding of the item's training examples
+            targets = self.torch.stack([self.embed_images(training_tiles(item)).mean(0) for item in trial["options"]])
+            targets = self.torch.nn.functional.normalize(targets, dim=-1)
         else:
             tokens = self.tokenizer([f"a photo of a {english(item).lower()}" for item in trial["options"]])
             with self.torch.no_grad():
@@ -306,11 +330,22 @@ BACKENDS = {"claude": (ClaudeCLI, "sonnet"), "gemini": (Gemini, "gemini-3.5-flas
 
 # ---------------------------------------------------------------- run
 
-def done_keys(path: Path) -> set:
-    if not path.exists():
-        return set()
-    with path.open(encoding="utf-8", newline="") as f:
-        return {tuple(row[k] for k in KEY_FIELDS) for row in csv.DictReader(f)}
+def shards(base: str) -> list[Path]:
+    """All result files of one backend + model: <base>.csv and every <base>__<tag>.csv (one per person / machine)."""
+    return [p for p in [RESULTS / f"{base}.csv", *sorted(RESULTS.glob(f"{base}__*.csv"))] if p.exists()]
+
+
+def read_rows(base: str) -> list[dict]:
+    rows = []
+    for path in shards(base):
+        with path.open(encoding="utf-8", newline="") as f:
+            rows += list(csv.DictReader(f))
+    return rows
+
+
+def done_keys(base: str) -> set:
+    """Trials already answered in ANY shard, so people never repeat each other's work."""
+    return {tuple(row[k] for k in KEY_FIELDS) for row in read_rows(base)}
 
 
 def run_trial(backend, trial: dict) -> dict:
@@ -350,12 +385,19 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=1,
                         help="Samples per condition; the 4 rotations already give 4 answers per image (CLIP always 1).")
     parser.add_argument("--zoom", type=int, nargs="+", default=[1, 2])
-    parser.add_argument("--reference", nargs="+", default=["none", "images"], choices=["none", "images"])
+    parser.add_argument("--reference", nargs="+", default=["none", "training"], choices=["none", "images", "training"])
     parser.add_argument("--thinking", nargs="+", default=["off", "on"], choices=["off", "on"])
     parser.add_argument("--rotations", type=int, nargs="+", default=[0, 1, 2, 3])
     parser.add_argument("--images", nargs="+", metavar="GLOB",
                         help='Only images whose id or image_path matches, e.g. "book_*_s[0-9][0-9]" (all series '
                              'renders) or "book_spoon_*".')
+    parser.add_argument("--pair-with", metavar="REFERENCE/THINKING[@ZOOM]",
+                        help="Only ask trials whose image + rotation already has an answer in this condition "
+                             "(e.g. none/on, or training/on@1 to pair 2x zoom answers with 1x ones), so every new "
+                             "answer has a matched pair for a paired comparison. Without @ZOOM the zoom must match too.")
+    parser.add_argument("--tag", help="Write to results/<backend>_<model>__<tag>.csv instead of the shared file, e.g. "
+                                      "your name. Trials in every file of that model count as done, so several people "
+                                      "can run tests at once and commit without git conflicts.")
     parser.add_argument("--limit", type=int, help="Ask at most this many new trials in this run.")
     parser.add_argument("--sleep", type=float, default=0, help="Seconds to wait between calls.")
     parser.add_argument("--until", metavar="HH:MM",
@@ -373,10 +415,17 @@ def main() -> None:
         repeats = 1
 
     RESULTS.mkdir(exist_ok=True)
-    out = RESULTS / f"{args.backend}_{re.sub(r'[^A-Za-z0-9.-]+', '-', model)}.csv"
+    base = f"{args.backend}_{re.sub(r'[^A-Za-z0-9.-]+', '-', model)}"
+    out = RESULTS / (f"{base}__{re.sub(r'[^A-Za-z0-9-]+', '-', args.tag)}.csv" if args.tag else f"{base}.csv")
     trials = build_trials(conditions, repeats, args.images)
-    done = done_keys(out)
+    done = done_keys(base)
     todo = [t for t in trials if tuple(str(t[k]) for k in KEY_FIELDS) not in done]
+    if args.pair_with:
+        cond, _, pzoom = args.pair_with.partition("@")
+        ref, think = cond.split("/")
+        have = {(r["image_id"], r["rotation"], pzoom or r["zoom"]) for r in read_rows(base)
+                if r["reference"] == ref and r["thinking"] == think and (not pzoom or r["zoom"] == pzoom)}
+        todo = [t for t in todo if (t["image_id"], str(t["rotation"]), pzoom or str(t["zoom"])) in have]
     if args.limit is not None:
         todo = todo[:args.limit]
     print(f"{args.backend} / {model}: {len(trials)} trials, {len(done)} already in the CSV, "

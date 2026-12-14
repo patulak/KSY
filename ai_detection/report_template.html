@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI models on the occlusion test</title>
+<script src="plotly-2.35.2.min.js"></script>
+<script>window.Plotly || document.write('<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"><\/script>');</script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --text: #0b0b0b; --text-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #3aa07a; --bad: #c8372d; --band: rgba(42,120,214,0.12); --scrim: rgba(0,0,0,0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #45b088; --bad: #e0574c; --band: rgba(57,135,229,0.18); --scrim: rgba(0,0,0,0.7);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #45b088; --bad: #e0574c; --band: rgba(57,135,229,0.18); --scrim: rgba(0,0,0,0.7);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1140px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 16px 0 4px; }
+.sub { color: var(--text-2); margin: 0 0 16px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 20px; font-size: 13px; }
+nav.toc a { color: var(--text-2); }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 0 0 20px; scroll-margin-top: 12px; }
+.finding { color: var(--text-2); margin: 0 0 12px; max-width: 84ch; }
+.finding b { color: var(--text); }
+.note { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 100ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .v { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--text-2); font-size: 13px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 900px) { .panels { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .row, .row3, .panels { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--text-2); font-weight: 500; }
+td.num, th.num { text-align: right; }
+.scroll { overflow-x: auto; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--text-2); }
+.chart { width: 100%; height: 320px; position: relative; }
+.js-plotly-plot .main-svg text { user-select: text; -webkit-user-select: text; pointer-events: auto !important; cursor: text; }
+.chart-wrap { min-width: 0; }
+.ctitle { font-size: 14px; font-weight: 500; color: var(--text); margin: 4px 0 2px; }
+.clegend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; color: var(--text-2); margin: 0 0 2px; }
+.clegend:empty { display: none; }
+.clegend .li { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.clegend .li.off { opacity: .4; }
+.clegend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--c); }
+.clegend i.dash { border-top-style: dashed; }
+.clegend i.sq { width: 11px; height: 11px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 35%, transparent); }
+.langs { float: right; font-size: 13px; }
+.langs a { margin-left: 8px; color: var(--text-2); }
+.langs a.on { color: var(--text); font-weight: 600; text-decoration: none; }
+.howto { color: var(--text-2); font-size: 13px; margin: 0 0 16px; max-width: 110ch; }
+.howto b { color: var(--text); }
+.chart.tall { height: 420px; }
+.chart.short { height: 260px; }
+.chart.panel { height: 230px; }
+.gallery-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--page); color: var(--text); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.gallery button { all: unset; cursor: pointer; display: block; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--page); }
+.gallery button:focus-visible { outline: 2px solid var(--s1); }
+.thumb { aspect-ratio: 16/9; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transform: scale(2.6); transform-origin: 50% 27%; }
+.gallery .cap { padding: 4px 8px; font-size: 12px; color: var(--text-2); display: flex; justify-content: space-between; gap: 6px; }
+.gallery .cap b { color: var(--text); }
+.meter { height: 4px; background: var(--grid); }
+.meter i { display: block; height: 100%; background: var(--s1); }
+dialog { border: none; border-radius: 12px; padding: 0; width: min(1100px, 96vw); background: var(--surface); color: var(--text); }
+dialog::backdrop { background: var(--scrim); }
+.v-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; gap: 12px; flex-wrap: wrap; }
+.v-top .btns { display: flex; gap: 6px; }
+dialog button { font: inherit; border: 1px solid var(--border); background: var(--page); color: var(--text); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.v-imgs { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; padding: 0 14px; }
+.v-imgs img { width: 100%; display: block; filter: grayscale(1); border-radius: 6px; }
+.v-crop { overflow: hidden; border-radius: 6px; aspect-ratio: 16/9; }
+.v-crop img { transform: scale(2.6); transform-origin: 50% 27%; }
+@media (max-width: 760px) { .v-imgs { grid-template-columns: 1fr; } }
+.v-stats { padding: 10px 14px 14px; color: var(--text-2); font-size: 14px; }
+.v-stats b { color: var(--text); }
+.wip { border: 1px solid var(--s2); background: color-mix(in srgb, var(--s2) 10%, transparent); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; color: var(--text-2); font-size: 14px; }
+.wip b { color: var(--text); }
+#no-data { display: none; padding: 40px 16px; max-width: 70ch; margin: 0 auto; }
+</style>
+<style>
+.cov td.cell { text-align: right; position: relative; min-width: 92px; }
+.cov td.cell span { position: relative; z-index: 1; }
+.cov td.cell i { position: absolute; left: 0; top: 4px; bottom: 4px; background: var(--band); border-radius: 3px; }
+.cov tr.skip td { color: var(--muted); }
+.cov tr.skip td.cell i { background: transparent; }
+.tag { font-size: 12px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border); color: var(--text-2); }
+.warn { color: var(--bad); font-weight: 600; }
+.conf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 900px) { .conf { grid-template-columns: 1fr; } }
+.private { border: 1px solid var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; color: var(--text-2); font-size: 14px; }
+.private b { color: var(--text); }
+p.lead { margin: 0 0 12px; max-width: 90ch; }
+p.lead b { color: var(--text); }
+</style>
+</head>
+<body>
+<div id="no-data"><h1>No data</h1><p>Run <code>python ai_detection/report.py</code>; keep this file next to <code>plotly-2.35.2.min.js</code>.</p></div>
+<main id="main">
+  <div class="private"><b>Private draft.</b> Not published; generated from <code>ai_detection/results/</code> by <code>python ai_detection/report.py</code>.</div>
+  <h1>AI models on the occlusion test</h1>
+  <p class="sub" id="sub"></p>
+  <nav class="toc">
+    <a href="#s-acc">Accuracy vs people</a><a href="#s-occ">Occlusion</a><a href="#s-tests">Training photos, thinking, zoom</a>
+    <a href="#s-obj">Objects</a><a href="#s-conf">Confusions</a><a href="#s-img">Per image</a><a href="#s-local">Local models</a><a href="#s-cov">Coverage</a><a href="#s-method">Method</a>
+  </nav>
+  <div class="tiles" id="tiles"></div>
+
+  <section id="s-acc"><h2>Accuracy compared with people</h2>
+    <p class="lead" id="acc-lead"></p>
+    <div class="chart tall" id="c-acc"></div>
+    <p class="note">Grey = people on exactly the images that model answered (weighted the same way). 1× zoom; language models pool thinking on and off.</p>
+  </section>
+
+  <section id="s-occ"><h2>Effect of occlusion</h2>
+    <p class="lead" id="occ-lead"></p>
+    <div class="chart" id="c-occ"></div>
+    <p class="note">Language models: names only and training photos together, 1× zoom. SigLIP 2: book crop, names only.</p>
+  </section>
+
+  <section id="s-tests"><h2>Training photos, thinking and zoom</h2>
+    <p class="lead">Each comparison uses <b>matched trials</b>: the same image and answer order, with every other setting equal. The sign test counts trials where only one of the two conditions was right.</p>
+    <div class="chart" id="c-tests"></div>
+    <div class="scroll"><table id="t-tests"></table></div>
+  </section>
+
+  <section id="s-obj"><h2>Objects</h2>
+    <p class="lead" id="obj-lead"></p>
+    <div class="chart tall" id="c-obj"></div>
+  </section>
+
+  <section id="s-conf"><h2>Confusions</h2>
+    <p class="lead">Share of answers: rows = object shown, columns = object answered. The diagonal is correct.</p>
+    <div id="confs"></div>
+  </section>
+
+  <section id="s-img"><h2>Per image: AI vs people</h2>
+    <p class="lead" id="img-lead"></p>
+    <div class="row" id="img-charts"></div>
+    <p class="note">One dot per image; click a dot to open the image. Colour = object group.</p>
+  </section>
+
+  <section id="s-local"><h2>Local vision models</h2>
+    <p class="lead">Local models only work when they look at the book: they shrink the photo to 224–384 px, so on the whole photo the visible part of the object is a few pixels wide. The crop is the same 400 × 400 px square at the right edge of the book for every image.</p>
+    <div class="scroll"><table id="t-local"></table></div>
+  </section>
+
+  <section id="s-cov"><h2>Coverage of the test design</h2>
+    <p class="lead" id="cov-lead"></p>
+    <div class="scroll"><table class="cov" id="t-cov"></table></div>
+    <p class="note">Commands for the missing cells: <code>ai_detection/COVERAGE.md</code>; how to run them: <code>ai_detection/README.md</code>.</p>
+  </section>
+
+  <section id="s-method"><h2>Method</h2>
+    <ul class="finding">
+      <li>Every model answers the people's question (which of 4 objects is partly hidden behind the book) on the same 182 grayscale images; the 4 options are rotated so the correct one is in every position.</li>
+      <li><b>Priming</b>: names only, or names plus the 4 training photos per object that people see (other models of the object, separate images). A third priming, one photo of the exact test model, is <span class="warn">not used</span>: people never see it.</li>
+      <li><b>Thinking off</b> on Claude still uses about 110 thinking tokens: its command-line tool cannot switch thinking off fully.</li>
+      <li><b>People</b>: participants with at least 20 answers above chance, same filter as the human report.</li>
+    </ul>
+  </section>
+</main>
+<script>
+const D = /*__DATA__*/null;
+if (!D || typeof Plotly === "undefined") { document.getElementById("main").style.display = "none"; document.getElementById("no-data").style.display = "block"; throw new Error("no data"); }
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = (v, d = 0) => v == null ? "–" : (v * 100).toFixed(d) + " %";
+const fp = p => p == null ? "–" : p < 0.001 ? "p < 0.001" : "p = " + p.toFixed(3);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const CFG = { displayModeBar: false, responsive: true, doubleClick: false };
+const COL = { "People": () => css("--muted"), "Claude Sonnet": () => css("--s1"), "Gemini 3.5 Flash-Lite": () => css("--s2"), "SigLIP 2 (book crop)": () => css("--s3") };
+const col = n => (COL[n] || (() => css("--text-2")))();
+const GCOL = { tools: () => css("--s1"), kitchen: () => css("--s2"), writing: () => css("--s3") };
+
+function L(extra = {}) {
+  const ax = { gridcolor: css("--grid"), linecolor: css("--axis"), zeroline: false, automargin: true, fixedrange: true };
+  const o = { paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", dragmode: false, showlegend: false,
+    font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12, color: css("--text-2") },
+    margin: { l: 56, r: 16, t: 12, b: 44 }, hoverlabel: { bgcolor: css("--surface"), font: { color: css("--text") } }, ...extra };
+  o.xaxis = { ...ax, ...(extra.xaxis || {}) }; o.yaxis = { ...ax, ...(extra.yaxis || {}) };
+  delete o.title; return o;
+}
+function plot(id, traces, layout = {}, title = "", legend = null) {
+  const gd = document.getElementById(id);
+  const wrap = document.createElement("div"); wrap.className = "chart-wrap"; gd.parentNode.insertBefore(wrap, gd);
+  const t = document.createElement("div"); t.className = "ctitle"; t.innerHTML = title;
+  const lg = document.createElement("div"); lg.className = "clegend";
+  if (legend) lg.innerHTML = legend.map(([n, c, sq]) => `<span class="li"><i class="${sq ? "sq" : ""}" style="--c:${c}"></i>${n}</span>`).join("");
+  wrap.append(t, lg, gd);
+  return Plotly.newPlot(gd, traces, L(layout), CFG);
+}
+const best = D.accuracy.filter(r => r.kind === "llm").sort((a, b) => b.ai - a.ai)[0];
+document.getElementById("sub").textContent = `Generated ${D.generated} · people: ${D.people.n} participants, ${D.people.answers} answers up to ${D.people.last} · ` +
+  D.models.map(m => `${m}: ${D.answers[m].toLocaleString("en")} answers`).join(" · ");
+document.getElementById("tiles").innerHTML = [[pct(D.people.acc), "people correct"], ...(best ? [[pct(best.ai), "best language model (" + best.label + ")"]] : []),
+  ...D.models.map(m => [D.answers[m].toLocaleString("en"), m + " answers"])].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+// ---- accuracy dumbbell
+{
+  const R = [...D.accuracy].reverse();
+  const shapes = R.map((r, i) => ({ type: "line", x0: r.ai, x1: r.human, y0: i, y1: i, line: { color: css("--grid"), width: 3 }, layer: "below" }));
+  shapes.push({ type: "line", x0: 0.25, x1: 0.25, y0: -0.5, y1: R.length - 0.5, line: { color: css("--muted"), dash: "dash", width: 1 } });
+  plot("c-acc", [
+    { type: "scatter", mode: "markers+text", x: R.map(r => r.human), y: R.map((r, i) => i), marker: { size: 12, color: css("--muted") }, text: R.map(r => pct(r.human)), textposition: "middle right", textfont: { color: css("--text-2") },
+      hovertemplate: R.map(r => `people on the same images: ${pct(r.human)}<extra></extra>`) },
+    { type: "scatter", mode: "markers+text", x: R.map(r => r.ai), y: R.map((r, i) => i), marker: { size: 12, color: R.map(r => r.kind === "llm" ? css("--s1") : css("--s3")) }, text: R.map(r => pct(r.ai)), textposition: "middle left", textfont: { color: css("--text") },
+      hovertemplate: R.map(r => `${r.label}: ${pct(r.ai)} of ${r.n} answers<extra></extra>`) }],
+    { shapes, margin: { l: 280, r: 40, t: 8, b: 40 }, xaxis: { range: [0, 1.06], tickformat: ".0%", title: { text: "share correct (dashed = chance)" } },
+      yaxis: { tickvals: R.map((r, i) => i), ticktext: R.map(r => r.label), showgrid: false } },
+    "Every model scores below people on the same images", [["language model", css("--s1")], ["local model", css("--s3")], ["people, same images", css("--muted")]]);
+  const llm = D.accuracy.filter(r => r.kind === "llm");
+  document.getElementById("acc-lead").innerHTML = `Language models get <b>${pct(Math.min(...llm.map(r => r.ai)))}–${pct(Math.max(...llm.map(r => r.ai)))}</b> right where people get <b>${pct(Math.min(...llm.map(r => r.human)))}–${pct(Math.max(...llm.map(r => r.human)))}</b> on the same images.`;
+}
+// ---- occlusion
+{
+  const S = D.occlusion.series;
+  plot("c-occ", S.map(s => ({ type: "scatter", mode: "lines+markers", name: s.name, x: D.occlusion.bins, y: s.acc, line: { color: col(s.name), width: s.name === "People" ? 4 : 2.5 },
+      customdata: s.n, hovertemplate: `${s.name}, %{x} hidden: %{y:.0%} (n=%{customdata})<extra></extra>` })),
+    { xaxis: { title: { text: "share of the object hidden" } }, yaxis: { tickformat: ".0%", range: [0.3, 1.02] } },
+    "Accuracy by occlusion", S.map(s => [s.name, col(s.name)]));
+  const ppl = S[0], drops = S.slice(1).map(s => [s.name, s.acc[0] - s.acc.at(-1)]);
+  document.getElementById("occ-lead").innerHTML = `People lose <b>${Math.round((ppl.acc[0] - ppl.acc.at(-1)) * 100)} points</b> from the least to the most hidden images; ` +
+    drops.map(([n, d]) => `${n} ${Math.round(d * 100)}`).join(", ") + " points.";
+}
+// ---- paired tests
+{
+  const T = D.tests;
+  const lab = t => `${t.model} · ${t.test}`;
+  const R = [...T].reverse();
+  const shapes = R.map((t, i) => ({ type: "line", x0: t.acc_b, x1: t.acc_a, y0: i, y1: i, line: { color: t.p != null && t.p < 0.05 ? css("--s1") : css("--grid"), width: 3 }, layer: "below" }));
+  plot("c-tests", [
+    { type: "scatter", mode: "markers", x: R.map(t => t.acc_b), y: R.map((t, i) => i), marker: { size: 11, color: css("--muted") }, hovertemplate: R.map(t => `${t.b}: ${pct(t.acc_b)}<extra></extra>`) },
+    { type: "scatter", mode: "markers+text", x: R.map(t => t.acc_a), y: R.map((t, i) => i), marker: { size: 11, color: css("--s1") }, text: R.map(t => `  ${fp(t.p)}`), textposition: "middle right",
+      textfont: { color: css("--text-2") }, hovertemplate: R.map(t => `${t.a}: ${pct(t.acc_a)} (${t.n} matched trials)<extra></extra>`) }],
+    { shapes, margin: { l: 330, r: 90, t: 8, b: 40 }, xaxis: { tickformat: ".0%", range: [0.4, 0.9] }, yaxis: { tickvals: R.map((t, i) => i), ticktext: R.map(lab), showgrid: false } },
+    (() => { const sig = T.filter(t => t.p != null && t.p < 0.05); return sig.length ? "Clear differences (p < 0.05): " + sig.map(t => `${t.model}, ${t.test.toLowerCase()}`).join("; ") : "No comparison shows a clear difference"; })(), [["first condition (training photos / thinking on / 2× zoom)", css("--s1")], ["second condition", css("--muted")]]);
+  const row = (t, g) => `<tr${g ? "" : ' style="font-weight:600"'}><td>${g ? "&nbsp;&nbsp;" + cap(g.group) : t.model}</td><td>${g ? "" : t.test}</td><td class="num">${(g || t).n}</td>` +
+    `<td class="num">${pct((g || t).acc_a)} vs ${pct((g || t).acc_b)}</td><td class="num">${(g || t).only_a} vs ${(g || t).only_b}</td><td class="num">${fp((g || t).p)}</td></tr>`;
+  document.getElementById("t-tests").innerHTML = `<tr><th>Model / object group</th><th>Comparison</th><th class="num">Matched trials</th><th class="num">Accuracy</th><th class="num">Only this one right</th><th class="num">Sign test</th></tr>` +
+    T.map(t => row(t) + t.groups.map(g => row(t, g)).join("")).join("");
+}
+// ---- objects
+{
+  const O = [...D.objects].reverse(), who = ["People", ...D.models];
+  plot("c-obj", who.map(w => ({ type: "scatter", mode: "markers", name: w, x: O.map(o => o[w]), y: O.map(o => cap(o.object)), marker: { size: w === "People" ? 14 : 10, color: col(w) },
+      customdata: O.map(o => o["n_" + w]), hovertemplate: `${w}, %{y}: %{x:.0%} (n=%{customdata})<extra></extra>` })),
+    { margin: { l: 100, r: 16, t: 8, b: 40 }, xaxis: { tickformat: ".0%", range: [-0.03, 1.05] },
+      shapes: [{ type: "line", x0: 0.25, x1: 0.25, yref: "paper", y0: 0, y1: 1, line: { color: css("--muted"), dash: "dash", width: 1 } }] },
+    "Share correct per object (sorted by people)", who.map(w => [w, col(w)]));
+  const gap = D.objects.map(o => [o.object, o.People - Math.max(...D.models.map(m => o[m] ?? 0))]).filter(x => x[1] > 0.3).map(x => x[0]);
+  document.getElementById("obj-lead").innerHTML = gap.length ? `The models fall more than 30 points behind people on <b>${gap.join(", ")}</b>; on most other objects they match or beat people.` : "";
+}
+// ---- confusions
+{
+  const box = document.getElementById("confs"), who = ["People", ...D.models];
+  Object.entries(D.confusion).forEach(([cat, c]) => {
+    const h = document.createElement("h3"); h.textContent = cap(cat); box.appendChild(h);
+    const grid = document.createElement("div"); grid.className = "conf"; box.appendChild(grid);
+    who.forEach((w, k) => { if (!c[w]) return; const d = document.createElement("div"); d.className = "chart short"; d.id = `conf-${cat}-${k}`; grid.appendChild(d);
+      plot(d.id, [{ type: "heatmap", z: c[w], x: c.items, y: c.items, zmin: 0, zmax: 1, colorscale: [[0, "rgba(0,0,0,0)"], [1, css("--s1")]], showscale: false,
+        text: c[w].map(r => r.map(v => v ? Math.round(v * 100) : "")), texttemplate: "%{text}", hovertemplate: `${w}: shown %{y}, answered %{x}: %{z:.0%}<extra></extra>` }],
+        { margin: { l: 80, r: 8, t: 4, b: 60 }, yaxis: { autorange: "reversed", title: { text: "shown" } }, xaxis: { title: { text: "answered" } } }, w); });
+  });
+}
+// ---- per image
+{
+  const box = document.getElementById("img-charts"), G = { hammer: "tools", screwdriver: "tools", pliers: "tools", wrench: "tools", spoon: "kitchen", spatula: "kitchen", whisk: "kitchen", tongs: "kitchen" };
+  const grp = o => G[o] || "writing";
+  D.models.forEach((m, k) => {
+    const d = document.createElement("div"); d.className = "chart"; d.id = "img-" + k; box.appendChild(d);
+    const R = D.images.filter(r => r.People != null && r[m] != null);
+    const jit = R.map((r, i) => ((i * 7919) % 100) / 100 * 0.04 - 0.02);
+    const rho = D.correlation.find(c => c.model === m);
+    plot(d.id, ["tools", "kitchen", "writing"].map(g => { const S = R.map((r, i) => [r, jit[i]]).filter(([r]) => grp(r.object) === g);
+      return { type: "scatter", mode: "markers", name: g, x: S.map(([r, j]) => r.People + j), y: S.map(([r, j]) => r[m] - j), customdata: S.map(([r]) => r.image),
+        marker: { size: 7, color: GCOL[g](), opacity: 0.75 }, hovertemplate: S.map(([r]) => `${r.image} (${r.occ} % hidden)<br>people ${pct(r.People)} (n=${r.n_People}) · model ${pct(r[m])} (n=${r["n_" + m]})<extra></extra>`) }; }),
+      { xaxis: { tickformat: ".0%", range: [-0.05, 1.05], title: { text: "people" } }, yaxis: { tickformat: ".0%", range: [-0.05, 1.05], title: { text: m } },
+        shapes: [{ type: "line", x0: 0, y0: 0, x1: 1, y1: 1, line: { color: css("--muted"), dash: "dot", width: 1 } }] },
+      `${m}${rho ? ` · Spearman ρ = ${rho.rho.toFixed(2)} (${rho.images} images)` : ""}`, ["tools", "kitchen", "writing"].map(g => [g, GCOL[g]()]))
+      .then(gd => gd.on("plotly_click", e => window.open(`../webpage/static/images/${e.points[0].customdata}.webp`, "_blank")));
+  });
+  document.getElementById("img-lead").innerHTML = `Per image, model accuracy correlates with people's only partly (${D.correlation.map(c => `${c.model} ρ = ${c.rho.toFixed(2)}`).join(", ")}): the models find other images hard than people do.`;
+}
+// ---- local
+document.getElementById("t-local").innerHTML = `<tr><th>Model</th><th>View</th><th class="num">Names only, 1×</th><th class="num">Training photos, 1×</th><th class="num">Names only, 2×</th><th class="num">Training photos, 2×</th></tr>` +
+  D.local.map(r => `<tr><td>${r.model}</td><td>${r.view}</td><td class="num">${r.model === "DINOv3" ? "no text input" : pct(r.none_1)}</td><td class="num">${pct(r.training_1)}</td>` +
+    `<td class="num">${r.view === "book crop" ? "" : r.model === "DINOv3" ? "" : pct(r.none_2)}</td><td class="num">${r.view === "book crop" ? "" : pct(r.training_2)}</td></tr>`).join("");
+// ---- coverage
+{
+  const C = D.coverage, cell = C.cell;
+  document.getElementById("cov-lead").innerHTML = `One cell = 182 images × 4 answer orders = <b>${cell}</b> trials. Rows with the exact-model photo are <span class="warn">not to be run</span>.`;
+  const by = {}; C.rows.forEach(r => { (by[`${r.ref}|${r.think}|${r.zoom}`] ||= {})[r.model] = r; });
+  const keys = Object.keys(by);
+  const refName = { none: "names only", training: "training photos", images: "exact model photo" };
+  document.getElementById("t-cov").innerHTML = `<tr><th>Priming</th><th>Thinking</th><th>Zoom</th>${D.models.map(m => `<th class="num">${m}</th>`).join("")}</tr>` +
+    keys.map(k => { const [ref, think, zoom] = k.split("|"), skip = ref === "images";
+      return `<tr class="${skip ? "skip" : ""}"><td>${refName[ref]}${skip ? ' <span class="tag">do not run</span>' : ""}</td><td>${think}</td><td>${zoom}×</td>` +
+        D.models.map(m => { const r = by[k][m] || { done: 0, images: 0 }, f = Math.min(1, r.done / cell);
+          return `<td class="cell"><i style="width:${f * 100}%"></i><span>${r.done} / ${cell}</span></td>`; }).join("") + "</tr>"; }).join("");
+}
+</script>
+</body>
+</html>
