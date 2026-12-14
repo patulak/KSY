@@ -1,4 +1,4 @@
-"""AI vs people on the occlusion test -> ai_detection/report_ai.html (private: not in docs/, ignored by git).
+"""AI vs people on the occlusion test -> ai_detection/report_ai.html (in the repo, not on the results website).
 
 Reads every result file in ai_detection/results/ (all --tag shards of a model count together) and the human
 answers in analysis/results_v2.csv (same participant filter as the human report). The exact-model priming

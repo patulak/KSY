@@ -11,7 +11,7 @@ same 182 grayscale images of the human web test. **What is done and what is miss
 | `run_local.py` | Local vision models (CLIP, SigLIP 2, DINOv3) on a GPU, a few minutes per model |
 | `coverage.py` | Writes `COVERAGE.md`: every condition, how much is done, the command for the rest |
 | `compare.py` | AI vs people on the same images -> `results/comparison.csv` |
-| `report.py` | The AI analysis as a page: `report_ai.html` (charts, paired tests, confusions, coverage). Private: ignored by git, so run it yourself |
+| `report.py` | The AI analysis as a page: `report_ai.html` (charts, paired tests, confusions, coverage). Not on the results website; re-run after new results |
 | `summarize.py` | Quick accuracy summary per result file |
 | `results/` | One CSV per backend + model (+ one per person with `--tag`), one row per answer |
 

@@ -14,5 +14,3 @@ ai_detection/api_keys/*
 !ai_detection/api_keys/readme.md
 
 
-# private AI report (the repo is public); regenerate with python ai_detection/report.py
-ai_detection/report_ai.html
