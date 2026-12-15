@@ -273,6 +273,61 @@ def speed_accuracy(df):
             "rho": rho, "rho_p": rho_p, "groups": groups, "within_age": within}
 
 
+def speed_strategy(df):
+    """How speed and errors go together: (a) are wrong answers slower even on the same image, (b) are faster people
+    less accurate, (c) what each person does: accuracy by their own speed, and how slow their errors are."""
+    ok = df[df.rt_ok].copy()
+    ok["lrel"] = np.log(ok.rel)
+    # (a) wrong vs correct within the same image and person speed removed (log relative RT ~ wrong + image)
+    b, se, dof = ols_fit(np.column_stack([1 - ok.is_correct.values, dummies(ok, ["image_id"])]), ok.lrel.values)
+    wrong_img = {"pct": (math.exp(b[1]) - 1) * 100, "lo": (math.exp(b[1] - 1.96 * se[1]) - 1) * 100,
+                 "hi": (math.exp(b[1] + 1.96 * se[1]) - 1) * 100, "p": float(2 * stats.t.sf(abs(b[1] / se[1]), dof))}
+    # (c) accuracy by each person's own speed: fifths of their own RT
+    ok["fifth"] = ok.groupby("participant").rel.transform(lambda r: pd.qcut(r.rank(method="first"), 5, labels=False)) + 1
+    caf = []
+    for q, g in ok.groupby("fifth"):
+        per = g.groupby("participant").is_correct.mean()       # bootstrap over people
+        boot = [per.sample(len(per), replace=True, random_state=i).mean() for i in range(400)]
+        caf.append({"fifth": int(q), "acc": float(per.mean()), "n": len(g), "lo": float(np.percentile(boot, 2.5)),
+                    "hi": float(np.percentile(boot, 97.5)), "rel": float(g.rel.median())})
+    # per person: speed, accuracy, how slow their errors are, accuracy of their fastest vs slowest fifth
+    people = []
+    for pid, g in ok.groupby("participant"):
+        w, c = g[g.is_correct == 0], g[g.is_correct == 1]
+        row = {"pid": pid, "n": len(g), "errors": len(w), "acc": float(df[df.participant == pid].is_correct.mean()),
+               "rt": float(g.reaction_time_ms.median()), "age": g.age_group.iloc[0], "device": g.device.iloc[0],
+               "acc_fast": float(g[g.fifth <= 2].is_correct.mean()), "acc_slow": float(g[g.fifth >= 4].is_correct.mean())}
+        if len(w) >= 3:
+            row["err_ratio"] = float(w.reaction_time_ms.median() / c.reaction_time_ms.median())
+            row["fast_err"] = float((w.rel < 1).mean())         # share of errors faster than their own median
+            row["p"] = float(stats.mannwhitneyu(w.reaction_time_ms, c.reaction_time_ms).pvalue)
+        people.append(row)
+    P = pd.DataFrame(people)
+    E = P[P.err_ratio.notna()]
+    slower = int((E.err_ratio > 1).sum())
+    rho_ratio, p_ratio = stats.spearmanr(E.rt, E.err_ratio)
+    rho_fast, p_fast = stats.spearmanr(E.rt, E.fast_err)
+    rho_acc, p_acc = stats.spearmanr(E.acc, E.err_ratio)
+    big = P[P.n >= 20]
+    rho, rho_p = stats.spearmanr(big.rt, big.acc)
+    slope, icpt = np.polyfit(big.rt / 1000, big.acc, 1)
+    # does the between-person link survive image difficulty? accuracy relative to the image's average
+    img_acc = df.groupby("image_id").is_correct.transform("mean")
+    adj = (df.is_correct - img_acc).groupby(df.participant).mean()
+    big = big.assign(adj=big.pid.map(adj))
+    rho_adj, p_adj = stats.spearmanr(big.rt, big.adj)
+    return {"wrong_img": wrong_img, "caf": caf, "people": people,
+            "errors": {"people": len(E), "slower": slower, "sign_p": float(stats.binomtest(slower, len(E)).pvalue),
+                       "median_ratio": float(E.err_ratio.median()), "sig": int((E.p < 0.05).sum()),
+                       "rho_ratio": rho_ratio, "p_ratio": p_ratio, "rho_fast": rho_fast, "p_fast": p_fast,
+                       "median_fast_err": float(E.fast_err.median()), "rho_acc": rho_acc, "p_acc": p_acc,
+                       "fast_guessers": int((E.err_ratio < 1).sum())},
+            "between": {"rho": rho, "p": rho_p, "slope": slope, "icpt": icpt, "people": len(big),
+                        "rho_adj": rho_adj, "p_adj": p_adj,
+                        "fast_vs_slow_p": float(stats.wilcoxon(P.acc_fast, P.acc_slow).pvalue),
+                        "fast_better": int((P.acc_fast > P.acc_slow).sum()), "fast_worse": int((P.acc_fast < P.acc_slow).sum())}}
+
+
 def rt_sensitivity(df):
     """Key RT results under different rules for leaving out slow answers."""
     rules = [("none", np.inf, None), ("> 10 s", 10000, None), ("> 6 s", 6000, None), ("> 4 s", 4000, None),
@@ -653,6 +708,7 @@ def build(df, keep_all=False):
     out["block_pos"] = block_position(df)
     out["zoom_device"] = zoom_by_device(df)
     out["speed"] = speed_accuracy(df)
+    out["strategy"] = speed_strategy(df)
     out["rt_rules"] = rt_sensitivity(df)
     out["parts"] = part_importance(df, constrained=True)
     out["parts_free"] = part_importance(df, constrained=False)

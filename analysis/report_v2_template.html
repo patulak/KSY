@@ -113,7 +113,7 @@ dialog button { font: inherit; border: 1px solid var(--border); background: var(
   <nav class="toc">
     <a href="#s-people">Participants</a><a href="#s-occ">Occlusion</a><a href="#s-objects">Objects</a><a href="#s-series">Series per object</a>
     <a href="#s-rot">Which end is covered</a><a href="#s-parts">Object parts</a><a href="#s-conf">Confusions</a><a href="#s-zoom">Zoom</a><a href="#s-zoomdev">Zoom × device</a><a href="#s-size">Image size</a>
-    <a href="#s-device">Device</a><a href="#s-age">Age</a><a href="#s-speed">Speed vs accuracy</a><a href="#s-learn">Learning</a><a href="#s-rt">Reaction time</a><a href="#s-power">How many people?</a><a href="#s-gallery">All images</a>
+    <a href="#s-device">Device</a><a href="#s-age">Age</a><a href="#s-speed">Speed vs accuracy</a><a href="#s-strategy">Speed and errors</a><a href="#s-learn">Learning</a><a href="#s-rt">Reaction time</a><a href="#s-power">How many people?</a><a href="#s-gallery">All images</a>
   </nav>
   <div class="tiles" id="tiles"></div>
 
@@ -231,6 +231,20 @@ dialog button { font: inherit; border: 1px solid var(--border); background: var(
     <p class="note">People with at least 20 answers. Group points = median person of that group. The v1 export had only 20–29-year-olds (9 people), so it could not show an age effect; its “slower = less accurate” pattern was across images and between correct and wrong answers, which v2 shows as well (see Reaction time in detail).</p>
   </section>
 
+  <section id="s-strategy">
+    <h2>Speed and errors: when do people answer wrong?</h2>
+    <p class="finding" id="f-strategy"></p>
+    <div class="row">
+      <div class="chart" id="c-caf"></div>
+      <div class="chart" id="c-errratio"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="chart" id="c-fastslow"></div>
+      <div class="chart" id="c-errshare"></div>
+    </div>
+    <p class="note" id="n-strategy"></p>
+  </section>
+
   <section id="s-learn">
     <h2 data-pub="Position in the test">Does performance change during the test?</h2>
     <p class="finding" id="f-learn"></p>
@@ -317,6 +331,17 @@ const LANG = (() => {
 })();
 document.documentElement.lang = LANG;
 const CS = {
+  "Speed and errors: when do people answer wrong?": "Rychlost a chyby: kdy lidé odpovídají špatně?",
+  "Accuracy by each person's own speed": "Přesnost podle vlastní rychlosti každého účastníka",
+  "fifth of the person's own answers, fastest → slowest": "pětina vlastních odpovědí, nejrychlejší → nejpomalejší",
+  "fastest": "nejrychlejší", "slowest": "nejpomalejší",
+  "How much slower are each person's errors?": "O kolik pomalejší jsou chyby každého účastníka?",
+  "errors ÷ correct answers (median RT)": "chyby ÷ správné odpovědi (medián RT)",
+  "Each person: fastest 40 % vs slowest 40 % of their answers": "Každý účastník: nejrychlejších 40 % vs nejpomalejších 40 % odpovědí",
+  "accuracy, slowest 40 %": "přesnost, nejpomalejších 40 %", "accuracy, fastest 40 %": "přesnost, nejrychlejších 40 %",
+  "Share of each person's errors that were faster than their usual pace": "Podíl chyb rychlejších než obvyklé tempo účastníka",
+  "errors faster than own median": "chyby rychlejší než vlastní medián", "trend (all people)": "trend (všichni)", "trend (all images)": "trend (všechny obrázky)",
+  "errors as fast as correct answers": "chyby stejně rychlé jako správné", "same accuracy": "stejná přesnost", "person": "účastník",
   // headings, navigation, tiles, controls
   "Occlusion series: human results (v2)": "Série zakrytí: výsledky lidí (v2)",
   "Participants": "Účastníci", "Occlusion": "Zakrytí", "Objects": "Předměty", "Series per object": "Série podle předmětu",
@@ -325,7 +350,7 @@ const CS = {
   "Combined view: one row per object, both covering directions together": "Souhrnný pohled: jeden řádek na předmět, oba směry zakrývání",
   "Accuracy and RT per part": "Přesnost a RT podle části", "Confusions": "Záměny", "Zoom": "Přiblížení", "Zoom × device": "Přiblížení × zařízení",
   "Image size": "Velikost obrázku", "Displayed image width": "Zobrazená šířka obrázku", "Device": "Zařízení", "Age": "Věk", "Age group": "Věková skupina",
-  "Language": "Jazyk", "Speed vs accuracy": "Rychlost vs přesnost", "Speed vs accuracy: groups, people, images": "Rychlost vs přesnost: skupiny, lidé, obrázky",
+  "Language": "Jazyk", "Speed vs accuracy": "Rychlost vs přesnost", "Speed and errors": "Rychlost a chyby", "Speed vs accuracy: groups, people, images": "Rychlost vs přesnost: skupiny, lidé, obrázky",
   "Learning": "Učení", "Position in the test": "Pořadí v testu", "Position within a block": "Pozice v bloku", "Reaction time": "Reakční doba",
   "Reaction time in detail": "Reakční doba podrobně", "Slow-answer cut-off": "Hranice pomalých odpovědí", "All images": "Všechny obrázky",
   "Which end is covered": "Původní vs otočené", "Per-participant table": "Tabulka účastníků",
@@ -418,6 +443,14 @@ function L(extra = {}) {
   out.yaxis = { ...ax, ...(axTitle(extra.yaxis) || {}) };
   if (extra.yaxis2) out.yaxis2 = { ...ax, showgrid: false, ...axTitle(extra.yaxis2) };
   return out;
+}
+function addTrend(id, pts, name = "trend (all people)") {          // least-squares line through [x, y] points, added to an existing chart
+  const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  const b = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0), a = my - b * mx;
+  const xs = [Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[0]))];
+  const gd = document.getElementById(id);
+  Plotly.addTraces(gd, { type: "scatter", mode: "lines", name: tr(name), x: xs, y: xs.map(x => a + b * x), showlegend: !!gd.layout.showlegend,
+    line: { color: css("--text-2"), width: 1.5, dash: "dot" }, hovertemplate: `trend: ${(b * 100000).toFixed(1)} points per second<extra></extra>` });
 }
 const accAx = (lo = 0, extra = {}) => ({ tickformat: ".0%", range: [lo, 1.04], title: { text: "accuracy" }, ...extra });
 const relAx = (extra = {}) => ({ tickformat: ".0%", title: { text: "RT ÷ person's median" }, ...extra });
@@ -629,11 +662,19 @@ document.getElementById("t-rot").innerHTML = `<table><tr><th>Object</th><th clas
 const OR = D.orientation;
 document.getElementById("n-rot").textContent = `${OR.rows.map(r => `${r.level} ${pct(r.acc)}`).join(" vs ")} (${OR.tests.acc_test}, ${fp(OR.tests.acc_p)}); RT ${OR.tests.rt_test}: ${fp(OR.tests.rt_p)}.`;
 const rsig = RO.filter(o => o.rotation.p < 0.05);
-document.getElementById("f-rot").innerHTML =
-  `For <b>${rsig.map(o => `${nm(o.object).toLowerCase()} (${pct(o.rotation.rows[0].acc)} → ${pct(o.rotation.rows[1].acc)})`).join(", ")}</b> the rotated series is significantly harder, ` +
-  `in both the logistic model and the per-person Wilcoxon test. In the rotated whisk images the wire loops are under the book and only the handle sticks out; ` +
-  `in the rotated spatula images only the small blade tip is left. So the same amount of occlusion can be easy or hard depending on <i>which part</i> stays visible. ` +
-  `Hammer, pliers, screwdriver and spoon show no significant difference.`;
+{
+  const rl = os => os.map(o => `${nm(o.object).toLowerCase()} (${pct(o.rotation.rows[0].acc)} → ${pct(o.rotation.rows[1].acc)})`).join(", ");
+  const harder = rsig.filter(o => o.rotation.rows[1].acc < o.rotation.rows[0].acc), easier = rsig.filter(o => o.rotation.rows[1].acc >= o.rotation.rows[0].acc);
+  const both = rsig.filter(o => o.rotation.wilcoxon_p < 0.05), none = RO.filter(o => o.rotation.p >= 0.05);
+  const has = (os, k) => os.some(o => o.object === k);
+  document.getElementById("f-rot").innerHTML =
+    (harder.length ? `For <b>${rl(harder)}</b> the rotated series is significantly <b>harder</b>` : "") +
+    (harder.length && easier.length ? `; for <b>${rl(easier)}</b> it is significantly <b>easier</b>` : easier.length ? `For <b>${rl(easier)}</b> the rotated series is significantly <b>easier</b>` : "") +
+    (rsig.length ? ` (logistic model${both.length === rsig.length ? "; the per-person Wilcoxon test agrees for all of them" : both.length ? `; the per-person Wilcoxon test agrees for ${both.map(o => nm(o.object).toLowerCase()).join(", ")}` : ""}). ` : "No object differs significantly between the two orientations. ") +
+    (has(harder, "whisk") ? `In the rotated whisk images the wire loops are under the book and only the handle sticks out. ` : "") +
+    `So the same amount of occlusion can be easy or hard depending on <i>which part</i> stays visible (see Object parts). ` +
+    (none.length ? `${none.map(o => nm(o.object)).join(", ")}: no significant difference${none.some(o => o.rotation.p < 0.1) ? ` (${none.filter(o => o.rotation.p < 0.1).map(o => `${nm(o.object).toLowerCase()} ${fp(o.rotation.p)}`).join(", ")}, close)` : ""}.` : "");
+}
 
 // ---------------------------------------------------------------- confusion
 const confEl = document.getElementById("conf");
@@ -738,9 +779,11 @@ plot("c-sa", [{ type: "scatter", mode: "markers", x: SA.map(s => s.rt), y: SA.ma
   hovertemplate: SA.map(s => `${s.image}<br>${pct(s.acc)} correct, median ${ms(s.rt)}<extra></extra>`) }],
   { title: "Per image: accuracy vs median RT (click a dot)", xaxis: { title: { text: "median RT (ms)" }, range: RT_RANGE }, yaxis: accAx(0) });
 onClickImage("c-sa", () => SA.map(s => s.image));
+addTrend("c-sa", SA.map(s => [s.rt, s.acc]), "trend (all images)");
 plot("c-person-sa", [{ type: "scatter", mode: "markers", x: RP.map(p => p.rt), y: RP.map(p => p.acc), marker: { color: css("--s1"), size: 9 },
   customdata: RP.map(p => [p.id, p.n]), hovertemplate: "%{customdata[0]}: %{x:.0f} ms, %{y:.0%} (n=%{customdata[1]})<extra></extra>" }],
   { title: "Per person: speed vs accuracy", xaxis: { title: { text: "median RT (ms)" }, range: [0, 2500] }, yaxis: accAx(0.4) });
+addTrend("c-person-sa", RP.filter(p => p.n >= 20).map(p => [p.rt, p.acc]));
 const RR = R.result;
 document.getElementById("f-rt").innerHTML =
   `Wrong answers take much longer: <b>${pct(RR.rows[1].rel)}</b> of a person's usual time vs ${pct(RR.rows[0].rel)} for correct ones (${fp(RR.tests.rt_p)}, ${RR.tests.rt_test}) – people hesitate before guessing. ` +
@@ -849,6 +892,7 @@ plot("c-speed-people", Object.keys(AGEC).filter(a => SP.people.some(p => p.age =
   type: "scatter", mode: "markers", name: a, x: ps.map(p => p.rt), y: ps.map(p => p.acc), marker: { color: AGEC[a], size: 9 },
   customdata: ps.map(p => [p.pid, p.device, p.n]), hovertemplate: "%{customdata[0]} (" + a + ", %{customdata[1]}): %{x:.0f} ms, %{y:.0%} (n=%{customdata[2]})<extra></extra>" }; }),
   { title: "Each person (colour = age group)", showlegend: true, xaxis: { title: { text: "median RT (ms)" } }, yaxis: accAx(0.4) });
+addTrend("c-speed-people", SP.people.filter(p => p.n >= 20).map(p => [p.rt, p.acc]));
 const SG = SP.groups;
 plot("c-speed-groups", ["age", "device"].map((f, k) => { const gs = SG.filter(g => g.factor === f); return {
   type: "scatter", mode: "markers+text", name: f, x: gs.map(g => g.rt), y: gs.map(g => g.acc), text: gs.map(g => `${tr(g.level)} (${g.people})`), textposition: "top center",
@@ -861,7 +905,55 @@ document.getElementById("f-speed").innerHTML =
   `The age chart runs against the usual pattern. <b>Between groups</b>, the under-20s are the fastest (median person ${ms(g("age", "<20").rt)}) <i>and</i> less accurate (${pct(g("age", "<20").acc)}) than the 20–29s (${ms(g("age", "20-29").rt)}, ${pct(g("age", "20-29").acc)}). ` +
   `That looks like a speed–accuracy trade-off, a quicker, less careful style. <b>Within the data</b>, though, slower always goes with <i>less</i> accurate: wrong answers are slower, harder images are slower, ` +
   `and across people the slower ones tend to be less accurate (Spearman ρ = ${SP.rho.toFixed(2)}, ${fp(SP.rho_p)})` + (wa ? `, even among the under-20s themselves (ρ = ${wa.rho.toFixed(2)}, ${fp(wa.p)})` : "") + `. ` +
-  `So it is not that fast individuals guess more; the young group as a whole sits lower and further left. With ${g("age", "<20").people} vs ${g("age", "20-29").people} people, and age mixed up with device (more phones among the young), this is a hint, not a result.`;
+  `So it is not that fast individuals guess more (see Speed and errors); the young group as a whole sits lower and further left. With ${g("age", "<20").people} vs ${g("age", "20-29").people} people, and age mixed up with device (more phones among the young), this is a hint, not a result.`;
+
+// ---------------------------------------------------------------- speed and errors (strategy)
+const ST = D.strategy, STP = ST.people, SE = ST.errors, SB = ST.between;
+plot("c-caf", [{ type: "scatter", mode: "lines+markers", x: ST.caf.map(c => c.fifth), y: ST.caf.map(c => c.acc),
+  error_y: { type: "data", symmetric: false, array: ST.caf.map(c => c.hi - c.acc), arrayminus: ST.caf.map(c => c.acc - c.lo), color: css("--s1") },
+  line: { color: css("--s1"), width: 2.5 }, customdata: ST.caf.map(c => [c.rel * 100, c.n]),
+  hovertemplate: "%{y:.0%} correct · median %{customdata[0]:.0f} % of own usual time (n=%{customdata[1]})<extra></extra>" }],
+  { title: "Accuracy by each person's own speed", xaxis: { title: { text: "fifth of the person's own answers, fastest → slowest" },
+    tickvals: [1, 2, 3, 4, 5], ticktext: [tr("fastest"), "2", "3", "4", tr("slowest")] }, yaxis: accAx(0.4) });
+const ageOf = a => AGEC[a] || css("--muted");
+const EP = STP.filter(p => p.err_ratio != null);
+plot("c-errratio", [...Object.keys(AGEC).filter(a => EP.some(p => p.age === a)).map(a => { const ps = EP.filter(p => p.age === a); return {
+  type: "scatter", mode: "markers", name: a, x: ps.map(p => p.rt), y: ps.map(p => p.err_ratio),
+  marker: { color: AGEC[a], size: ps.map(p => 6 + p.errors * 0.8), line: { width: 0 } }, customdata: ps.map(p => [p.pid, p.errors, p.acc]),
+  hovertemplate: "%{customdata[0]}: errors take %{y:.1f}× as long as correct answers · median %{x:.0f} ms · %{customdata[1]} errors, %{customdata[2]:.0%} correct<extra></extra>" }; })],
+  { title: "How much slower are each person's errors?", showlegend: true, xaxis: { title: { text: "median RT (ms)" } },
+    yaxis: { type: "log", title: { text: "errors ÷ correct answers (median RT)" }, tickvals: [0.5, 1, 2, 3, 5], ticktext: ["0.5×", "1×", "2×", "3×", "5×"] },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 1, y1: 1, line: { color: css("--muted"), dash: "dash", width: 1 } }],
+    annotations: [{ xref: "paper", x: 1, y: 0, yanchor: "top", xanchor: "right", text: tr("errors as fast as correct answers"), showarrow: false, font: { size: 11, color: css("--muted") } }] });
+plot("c-fastslow", [{ type: "scatter", mode: "markers", x: STP.map(p => p.acc_slow), y: STP.map(p => p.acc_fast),
+  marker: { color: STP.map(p => ageOf(p.age)), size: 9 }, customdata: STP.map(p => [p.pid, p.age, p.n]),
+  hovertemplate: "%{customdata[0]} (%{customdata[1]}): fastest 40 % %{y:.0%}, slowest 40 % %{x:.0%} (n=%{customdata[2]})<extra></extra>" },
+  { type: "scatter", mode: "lines", x: [0.3, 1.02], y: [0.3, 1.02], line: { color: css("--muted"), dash: "dash", width: 1 }, hoverinfo: "skip" }],
+  { title: "Each person: fastest 40 % vs slowest 40 % of their answers", xaxis: { title: { text: "accuracy, slowest 40 %" }, tickformat: ".0%", range: [0.3, 1.04] },
+    yaxis: { title: { text: "accuracy, fastest 40 %" }, tickformat: ".0%", range: [0.3, 1.04] },
+    annotations: [{ x: 0.95, y: 0.92, text: tr("same accuracy"), showarrow: false, textangle: -40, font: { size: 11, color: css("--muted") } }] });
+const ES = [...EP].sort((a, b) => a.fast_err - b.fast_err);
+plot("c-errshare", [{ type: "bar", x: ES.map((p, i) => i + 1), y: ES.map(p => p.fast_err), marker: { color: ES.map(p => ageOf(p.age)) },
+  customdata: ES.map(p => [p.pid, p.errors, p.rt]), hovertemplate: "%{customdata[0]}: %{y:.0%} of %{customdata[1]} errors faster than own median (median %{customdata[2]:.0f} ms)<extra></extra>" }],
+  { title: "Share of each person's errors that were faster than their usual pace", xaxis: { title: { text: "person" }, showticklabels: false },
+    yaxis: { title: { text: "errors faster than own median" }, tickformat: ".0%", range: [0, 1] },
+    shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0.5, y1: 0.5, line: { color: css("--muted"), dash: "dash", width: 1 } }] });
+const WI = ST.wrong_img, FG = EP.filter(p => p.err_ratio < 1);
+document.getElementById("f-strategy").innerHTML =
+  `<b>a) People take longer when they don't know.</b> In ${SE.slower} of ${SE.people} people the errors are slower than the correct answers (sign test ${fp(SE.sign_p)}; significant on their own for ${SE.sig}); the median person's errors take <b>${SE.median_ratio.toFixed(1)}×</b> as long. ` +
+  `This is not just because hard images are slow: comparing answers <i>to the same image</i>, wrong ones are still <b>${WI.pct.toFixed(0)} % slower</b> (95 % CI ${WI.lo.toFixed(0)}–${WI.hi.toFixed(0)} %, after removing each person's own speed). ` +
+  `Within a person, their fastest fifth of answers is ${pct(ST.caf[0].acc)} correct and their slowest fifth ${pct(ST.caf[4].acc)}: a quick answer usually means they recognised the object. Only a median ${pct(SE.median_fast_err)} of a person's errors are faster than their usual pace. ` +
+  `<b>b) Faster people do not make more errors.</b> Across people the link goes slightly the other way: slower people are a little <i>less</i> accurate (Spearman ρ = ${SB.rho.toFixed(2)}, ${fp(SB.p)}, ${SB.people} people; trend line: ${(SB.slope * 100).toFixed(0)} points per extra second), and the same after allowing for which images each person got (ρ = ${SB.rho_adj.toFixed(2)}, ${fp(SB.p_adj)}). Neither is significant. ` +
+  `<b>c) Strategies are mostly the same.</b> Almost everyone answers quickly when they know and slows down when unsure. ` +
+  (FG.length ? `${FG.length === 1 ? "One person" : FG.length + " people"} answer${FG.length === 1 ? "s" : ""} differently: their errors are <i>faster</i> than their correct answers (${FG.map(p => p.pid).join(", ")}, ${FG.map(p => pct(p.fast_err)).join(", ")} of errors faster than usual), which looks like quick guessing. ` : "") +
+  `How much slower the errors are does not depend on a person's overall speed (ρ = ${SE.rho_ratio.toFixed(2)}, ${fp(SE.p_ratio)}), ` +
+  (SE.p_acc < 0.05 ? (SE.rho_acc > 0 ? `but it does depend on accuracy: the more accurate a person, the more their (rare) errors stand out as slow (ρ = ${SE.rho_acc.toFixed(2)}, ${fp(SE.p_acc)}); people who make many errors answer those almost at their normal pace, more like guessing.`
+                                        : `but less accurate people have relatively slower errors (ρ = ${SE.rho_acc.toFixed(2)}, ${fp(SE.p_acc)}).`)
+                   : `nor on their accuracy (ρ = ${SE.rho_acc.toFixed(2)}, ${fp(SE.p_acc)}).`);
+document.getElementById("n-strategy").textContent =
+  `RT statistics use answers up to ${O.rt_limit / 1000} s. "Fifths" split each person's own answers by their relative RT, so fast and slow people are compared with themselves; ` +
+  `the fifths are not equally hard (slow answers are more often hard images), which is why the same-image comparison is given too: a regression of log relative RT on wrong/correct with one term per image. ` +
+  `Error ratio and fast-error share only for people with at least 3 errors (${SE.people}); bubble size = number of errors. Trend lines: least squares over people with at least 20 answers.`;
 
 // ---------------------------------------------------------------- learning without warm-up + block position
 const LN = D.learning_nowarm, BP = D.block_pos;
@@ -880,8 +972,11 @@ document.getElementById("f-learn").innerHTML =
   `People get much faster: median RT falls from <b>${ms(LR[0].rt)}</b> in the first 10 trials to <b>${ms(LR[LR.length - 1].rt)}</b> in the last 10 ` +
   `(within each person ρ = ${LE.rho_w.toFixed(2)}, ${fp(LE.rho_w_p)}). Much of the early slowness is <b>the start of each block</b>, when new answer buttons appear: ` +
   `the first ${WARMUP_N} trials of a block take ${pct(BP.rel_warm)} of a person's usual time vs ${pct(BP.rel_rest)} later (${fp(BP.rt_p)}), and accuracy is ${pct(BP.acc_warm)} vs ${pct(BP.acc_rest)} (${fp(BP.acc_p)}). ` +
-  `<b>Without those warm-up trials</b> the accuracy gain disappears (${pct(LN.acc_first)} → ${pct(LN.acc_second)}, ${fp(LN.acc_p)}; odds × ${LN.or10.toFixed(2)} per 10 trials, ${fp(LN.or10_p)}), ` +
-  `while the speed-up stays (${LN.rt10.toFixed(1)} % per 10 trials, ${fp(LN.rt10_p)}). So people do not get better at recognising objects; they get used to the buttons and the task.`;
+  (LN.or10_p < 0.05
+    ? `<b>Without those warm-up trials</b> the first and second half are equally accurate (${pct(LN.acc_first)} → ${pct(LN.acc_second)}, ${fp(LN.acc_p)}), but the model that controls for occlusion, object and person still finds a small gain (odds × ${LN.or10.toFixed(2)} per 10 trials, ${fp(LN.or10_p)}); the per-person test does not (see How many people). ` +
+      `The speed-up stays (${LN.rt10.toFixed(1)} % per 10 trials, ${fp(LN.rt10_p)}). So most of the change is getting used to the buttons and the task; at most a small improvement in recognising the objects remains.`
+    : `<b>Without those warm-up trials</b> the accuracy gain disappears (${pct(LN.acc_first)} → ${pct(LN.acc_second)}, ${fp(LN.acc_p)}; odds × ${LN.or10.toFixed(2)} per 10 trials, ${fp(LN.or10_p)}), ` +
+      `while the speed-up stays (${LN.rt10.toFixed(1)} % per 10 trials, ${fp(LN.rt10_p)}). So people do not get better at recognising objects; they get used to the buttons and the task.`);
 
 // ---------------------------------------------------------------- slow-answer cut-off
 document.getElementById("t-rules").innerHTML = `<table><tr><th>Left out</th><th class="num">Answers</th><th class="num">Their accuracy</th><th class="num">Median RT</th><th class="num">Wrong vs own median</th><th class="num">Occlusion effect on RT</th><th class="num">Zoom RT p</th></tr>` +
@@ -905,11 +1000,11 @@ document.getElementById("t-power").innerHTML = `<table><tr><th>Effect</th><th>Ob
 const pw = s => PW.find(t => t.short === s);
 document.getElementById("f-power").innerHTML =
   `If the effects we see are real and stay the same size: the <b>zoom × device</b> difference (zoom helps computers more) would need about <b>${pw("zoom × device").need || "500+"}</b> phone/computer users who see both zoom levels, ` +
-  `about ${pw("zoom × device").need ? (pw("zoom × device").need - pw("zoom × device").n_now) : "many"} more than now. ` +
+  (pw("zoom × device").need ? `about ${pw("zoom × device").need - pw("zoom × device").n_now} more than now. ` : `far more than now (80 % power is not reached even with 500). `) +
   `The <b>speed–accuracy link across people</b> needs ≈ ${pw("speed–accuracy (people)").need || "500+"} people, the <b>phone vs computer</b> accuracy gap ≈ ${pw("device (accuracy)").need || "500+"}, ` +
   `and the faster RT of under-20s ≈ ${pw("age (RT)").need || "500+"}. ` +
   `The zoom speed-up (${fp(pw("zoom RT").p_now)}) would need ≈ ${pw("zoom RT").need || "500+"} people, the under-20 accuracy gap (${fp(pw("age (accuracy)").p_now)} per person) ≈ ${pw("age (accuracy)").need || "500+"}. ` +
-  `Accuracy learning without warm-up is about zero and does not reach 80 % even with 500 people. For rotation of hammer, pliers and screwdriver the median person shows no difference; only a small average effect remains, needing ≈ ${pw("rotation: hammer").need || "500+"} people. That is not worth chasing. ` +
+  `Per person, accuracy learning without warm-up is about zero (${pw("learning (accuracy)").effect}) and does not reach 80 % power even with 500 people. For rotation of hammer, pliers and screwdriver the median person shows no difference; only a small average effect remains, needing ≈ ${pw("rotation: hammer").need || "500+"} people. That is not worth chasing. ` +
   `<b>A practical target is ~80–100 participants in total</b>. That covers the device gap, the speed–accuracy link and the zoom speed-up. The zoom × device interaction and the age RT difference need ~150–250+, or a better design: the same people on phone and computer, and a planned age balance.`;
 
 document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => d.querySelectorAll(".js-plotly-plot").forEach(el => Plotly.Plots.resize(el))));
