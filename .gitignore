@@ -14,3 +14,7 @@ ai_detection/api_keys/*
 !ai_detection/api_keys/readme.md
 
 
+
+# training example models: only the README is tracked (download list inside)
+assets/training_models/*
+!assets/training_models/README.md

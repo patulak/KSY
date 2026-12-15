@@ -6,7 +6,8 @@ Run from the repository root with Blender 5.x:
 Then: python webpage/convert_images.py
 
 All example models are public domain (CC0):
-- Poly Haven models (polyhaven.com, CC0), downloaded to assets/training_models/polyhaven/<id>/ with their LICENSE.txt;
+- Poly Haven models (polyhaven.com, CC0), downloaded to assets/training_models/polyhaven/<id>/ with their LICENSE.txt
+  (not in git; download list in assets/training_models/README.md);
 - our own procedural models from training_models.py (released as CC0).
 
 For every example this opens the item's test scene (SCENES from render_training.py), hides the book and the
