@@ -239,12 +239,12 @@ class ClaudeCLI:
 
 
 class Gemini:
-    """Google Gemini API; key from ai_detection/api_keys/gemini.txt (or GEMINI_API_KEY)."""
+    """Google Gemini API; key from ai_detection/api_keys/gemini.txt (--key gemini_2 for gemini_2.txt; or GEMINI_API_KEY)."""
     can_think = True
 
     def __init__(self, model: str):
         from google import genai
-        key_file = KEYS / "gemini.txt"
+        key_file = KEYS / f"{os.environ.get('KSY_GEMINI_KEY', 'gemini')}.txt"
         key = os.environ.get("GEMINI_API_KEY") or (key_file.read_text(encoding="utf-8").strip()
                                                    if key_file.exists() else "")
         if not key:
@@ -395,6 +395,8 @@ def main() -> None:
                         help="Only ask trials whose image + rotation already has an answer in this condition "
                              "(e.g. none/on, or training/on@1 to pair 2x zoom answers with 1x ones), so every new "
                              "answer has a matched pair for a paired comparison. Without @ZOOM the zoom must match too.")
+    parser.add_argument("--key", help="Gemini only: use api_keys/<KEY>.txt instead of api_keys/gemini.txt, e.g. "
+                                      "--key gemini_2 (each free Google Cloud project has its own daily limit)")
     parser.add_argument("--tag", help="Write to results/<backend>_<model>__<tag>.csv instead of the shared file, e.g. "
                                       "your name. Trials in every file of that model count as done, so several people "
                                       "can run tests at once and commit without git conflicts.")
@@ -445,6 +447,8 @@ def main() -> None:
         if deadline <= datetime.now():
             deadline += timedelta(days=1)
         print(f"Stops starting new trials at {deadline:%Y-%m-%d %H:%M}.")
+    if args.key:
+        os.environ["KSY_GEMINI_KEY"] = args.key
     backend = cls(model)
     thinking_log = out.with_name(out.stem + "_thinking.jsonl")
     new_file = not out.exists()
