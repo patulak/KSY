@@ -1,0 +1,131 @@
+timestamp,backend,model,model_version,image_id,object,correct_answer,occlusion_percentage,key_parts_shown,zoom,reference,thinking,rotation,repeat,options,correct_letter,chosen_letter,chosen_answer,is_correct,p_correct,probs,input_tokens,output_tokens,thinking_tokens,latency_ms,response
+2026-12-16T11:14:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s01,ruler,Pravítko,90.0,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,18843,1,423,6585,C
+2026-12-16T11:14:43,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s09,spatula,Stěrka,38,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,18855,1,553,7998,B
+2026-12-16T11:14:49,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s08,wrench,Klíč na matice,27.8,,1,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,18849,1,298,6144,C
+2026-12-16T11:14:56,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s19,tongs,Kleštičky,81.1,,1,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,18855,1,525,7066,B
+2026-12-16T11:15:01,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pen_s08,pen,Pero,27.8,,1,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,18843,1,401,5016,D
+2026-12-16T11:15:21,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s13,screwdriver,Šroubovák,27.8,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,18849,1,213,3340,D
+2026-12-16T11:15:51,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s01,ruler,Pravítko,90.0,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,C,C,Pravítko,1,,,18843,1,496,30098,C
+2026-12-16T11:15:58,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s01,pencil,Tužka,90.0,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,A,Fix,0,,,18843,1,689,6351,A
+2026-12-16T11:16:06,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s09,spatula,Stěrka,38,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,18855,1,1022,7985,B
+2026-12-16T11:16:12,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s01,marker,Fix,90.0,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,18843,1,748,6552,D
+2026-12-16T11:16:21,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s04,pliers,Kleště,63.3,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,A,Kleště,1,,,18849,1,701,8402,A
+2026-12-16T11:16:25,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s18,spoon,Lžička,27.8,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,18855,1,290,4743,C
+2026-12-16T11:16:31,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s08,wrench,Klíč na matice,27.8,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,18849,1,264,5595,C
+2026-12-16T11:16:37,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s07,tongs,Kleštičky,36.7,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,A,Metla,0,,,18855,1,455,5632,A
+2026-12-16T11:16:43,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s05,ruler,Pravítko,54.4,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,18843,1,293,6042,D
+2026-12-16T11:16:49,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s09,marker,Fix,18.9,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,18843,1,405,6450,D
+2026-12-16T11:17:24,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s20,pliers,Kleště,90.0,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,C,Šroubovák,0,,,18849,1,1918,34858,C
+2026-12-16T11:18:40,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_hammer_s06,hammer,Kladivo,54.4,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,B,Šroubovák,0,,,18849,1,473,76170,B
+2026-12-16T11:18:46,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s09,pliers,Kleště,18.9,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,A,Kleště,1,,,18849,1,204,5811,A
+2026-12-16T11:18:57,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s17,pliers,Kleště,63.3,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,B,Kladivo,0,,,18849,,2041,11162,B
+2026-12-16T11:19:05,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_hammer_s01,hammer,Kladivo,10.0,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,18849,1,369,7883,A
+2026-12-16T11:19:11,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s05,spatula,Stěrka,15,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,18855,1,607,6246,A
+2026-12-16T11:19:15,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_hammer_s11,hammer,Kladivo,10.0,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,A,A,Kladivo,1,,,18849,1,212,4095,A
+2026-12-16T11:19:21,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s07,pencil,Tužka,36.7,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,A,Pravítko,0,,,18843,1,406,5758,A
+2026-12-16T11:19:30,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s20,screwdriver,Šroubovák,90.0,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,C,Klíč na matice,0,,,18849,1,999,8887,C
+2026-12-16T11:19:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s09,marker,Fix,18.9,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,C,C,Fix,1,,,18843,1,456,4913,C
+2026-12-16T11:19:40,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s05,marker,Fix,54.4,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,18843,1,398,4834,A
+2026-12-16T11:20:11,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s02,marker,Fix,81.1,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,18843,1,617,30904,D
+2026-12-16T11:20:15,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s01,wrench,Klíč na matice,90.0,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,A,A,Klíč na matice,1,,,18849,1,364,4401,A
+2026-12-16T11:20:20,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s03,ruler,Pravítko,72.2,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,18843,1,399,4405,B
+2026-12-16T11:20:28,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s19,screwdriver,Šroubovák,81.1,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,D,Klíč na matice,0,,,18849,1,454,8460,D
+2026-12-16T11:20:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s03,pliers,Kleště,72.2,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,C,Klíč na matice,0,,,18849,1,390,7206,C
+2026-12-16T11:20:40,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s07,whisk,Metla,36.7,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,18855,1,205,4594,B
+2026-12-16T11:20:48,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s18,screwdriver,Šroubovák,72.2,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,18849,,767,8103,A
+2026-12-16T11:20:53,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s08,pliers,Kleště,27.8,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,18849,1,362,5427,C
+2026-12-16T11:20:58,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s09,pliers,Kleště,18.9,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,18849,1,334,4505,D
+2026-12-16T11:23:20,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s20,whisk,Metla,90.0,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,18855,1,789,142542,A
+2026-12-16T11:23:58,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s05,spatula,Stěrka,15,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,C,Lžička,0,,,18855,1,456,37891,C
+2026-12-16T11:24:04,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s20,spoon,Lžička,10.0,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,18855,1,204,5629,B
+2026-12-16T11:24:14,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s02,tongs,Kleštičky,81.1,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,18855,1,1188,10343,A
+2026-12-16T11:24:50,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s01,tongs,Kleštičky,90.0,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,C,Metla,0,,,18855,1,724,36248,C
+2026-12-16T11:24:57,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s08,marker,Fix,27.8,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,D,D,Fix,1,,,18843,1,447,6139,D
+2026-12-16T11:25:08,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s19,tongs,Kleštičky,81.1,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,18855,1,480,11777,B
+2026-12-16T11:25:37,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pen_s08,pen,Pero,27.8,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,18843,1,379,29083,D
+2026-12-16T11:26:07,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s05,wrench,Klíč na matice,54.4,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,B,B,Klíč na matice,1,,,18849,1,219,29492,B
+2026-12-16T11:26:17,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s12,screwdriver,Šroubovák,18.9,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,18849,1,177,10238,C
+2026-12-16T11:27:36,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s11,pliers,Kleště,10.0,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,18849,1,281,78540,C
+2026-12-16T11:27:40,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s10,ruler,Pravítko,10.0,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,18843,1,269,4300,B
+2026-12-16T11:27:51,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s04,tongs,Kleštičky,63.3,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,18855,1,720,11265,A
+2026-12-16T11:27:58,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s15,whisk,Metla,45.6,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,18855,1,419,6862,D
+2026-12-16T11:28:44,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s18,whisk,Metla,72.2,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,D,Kleštičky,0,,,18855,1,562,45468,D
+2026-12-16T11:28:50,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s10,pliers,Kleště,10.0,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,D,D,Kleště,1,,,18849,1,206,6042,D
+2026-12-16T11:29:01,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s15,tongs,Kleštičky,45.6,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,18855,1,578,10952,D
+2026-12-16T11:29:34,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s18,screwdriver,Šroubovák,72.2,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,18849,1,987,33281,B
+2026-12-16T11:29:41,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s04,whisk,Metla,63.3,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,18855,1,283,7475,A
+2026-12-16T11:29:47,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s03,spatula,Stěrka,0,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,A,Lžička,0,,,18855,,367,5843,A
+2026-12-16T11:30:17,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s09,wrench,Klíč na matice,18.9,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,18849,1,193,29794,C
+2026-12-16T11:30:47,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s05,screwdriver,Šroubovák,54.4,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,D,Šroubovák,1,,,18849,1,341,30411,D
+2026-12-16T11:30:57,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s01,screwdriver,Šroubovák,90.0,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,D,B,Klíč na matice,0,,,18849,1,844,9317,B
+2026-12-16T11:31:03,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s07,spatula,Stěrka,10,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,A,Kleštičky,0,,,18855,1,420,5941,A
+2026-12-16T11:31:08,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s03,tongs,Kleštičky,72.2,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,A,Kleštičky,1,,,18855,,235,5528,A
+2026-12-16T11:31:40,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s09,ruler,Pravítko,18.9,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,18843,1,306,31496,D
+2026-12-16T11:32:32,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s03,screwdriver,Šroubovák,72.2,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,D,Klíč na matice,0,,,18849,1,863,52273,D
+2026-12-16T11:33:09,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s01,screwdriver,Šroubovák,90.0,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,C,Klíč na matice,0,,,18849,1,912,36860,C
+2026-12-16T11:33:13,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s13,spoon,Lžička,72.2,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,18855,1,217,4094,A
+2026-12-16T11:33:18,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s11,whisk,Metla,10.0,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,18855,1,187,4610,D
+2026-12-16T11:33:24,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s13,whisk,Metla,27.8,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,18855,1,280,6244,C
+2026-12-16T11:33:28,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s04,tongs,Kleštičky,63.3,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,18855,1,278,3689,A
+2026-12-16T11:33:34,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s11,spoon,Lžička,90.0,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,18855,,421,6348,C
+2026-12-16T11:33:59,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s09,spatula,Stěrka,38,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,D,Metla,0,,,18855,1,680,24721,D
+2026-12-16T11:34:05,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s18,whisk,Metla,72.2,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,18855,1,367,6363,A
+2026-12-16T11:34:14,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pen_s10,pen,Pero,10.0,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,18843,1,365,9173,C
+2026-12-16T11:34:24,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s11,spatula,Stěrka,66,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,B,Kleštičky,0,,,18855,1,1142,9873,B
+2026-12-16T11:34:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s04,ruler,Pravítko,63.3,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,B,B,Pravítko,1,,,18843,1,428,11466,B
+2026-12-16T11:35:08,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pen_s02,pen,Pero,81.1,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,D,D,Pero,1,,,18843,1,456,32459,D
+2026-12-16T11:35:16,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s04,pencil,Tužka,63.3,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,C,Pero,0,,,18843,1,1120,8198,C
+2026-12-16T11:35:26,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s12,spatula,Stěrka,80,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,D,D,Stěrka,1,,,18855,1,641,10232,D
+2026-12-16T11:37:49,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s03,wrench,Klíč na matice,72.2,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,18849,1,349,142644,D
+2026-12-16T11:37:56,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s09,screwdriver,Šroubovák,18.9,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,18849,1,163,6655,A
+2026-12-16T11:41:37,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s02,pencil,Tužka,81.1,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,B,Pero,0,,,18843,1,622,221144,B
+2026-12-16T11:41:43,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s08,pencil,Tužka,27.8,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,D,Pravítko,0,,,18843,1,521,5961,D
+2026-12-16T11:41:55,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s04,spoon,Lžička,36.7,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,B,B,Lžička,1,,,18855,1,324,12390,B
+2026-12-16T11:42:12,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s08,whisk,Metla,27.8,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,18855,1,146,16385,B
+2026-12-16T11:42:19,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s04,tongs,Kleštičky,63.3,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,B,A,Metla,0,,,18855,1,1201,7167,A
+2026-12-16T11:42:31,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s06,tongs,Kleštičky,45.6,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,A,Lžička,0,,,18855,1,868,12697,A
+2026-12-16T11:42:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s04,pencil,Tužka,63.3,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,A,Pero,0,,,18843,1,530,4096,A
+2026-12-16T11:43:29,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s05,wrench,Klíč na matice,54.4,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,18849,1,246,53366,C
+2026-12-16T11:43:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s05,spatula,Stěrka,15,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,A,B,Metla,0,,,18855,1,564,6537,B
+2026-12-16T11:43:43,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s06,pencil,Tužka,45.6,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,A,B,Pravítko,0,,,18843,1,580,7563,B
+2026-12-16T11:43:49,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s14,spoon,Lžička,63.3,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,A,A,Lžička,1,,,18855,1,170,5730,A
+2026-12-16T11:43:59,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s14,screwdriver,Šroubovák,36.7,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,B,B,Šroubovák,1,,,18849,1,284,10668,B
+2026-12-16T11:44:13,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s14,whisk,Metla,36.7,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,18855,,394,13212,A
+2026-12-16T11:44:20,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s14,whisk,Metla,36.7,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,18855,1,545,7677,B
+2026-12-16T11:44:30,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pen_s04,pen,Pero,63.3,,2,training,on,2,0,Tužka|Pravítko|Pero|Fix,C,C,Pero,1,,,18843,1,579,9831,C
+2026-12-16T11:44:37,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s10,pliers,Kleště,10.0,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,B,B,Kleště,1,,,18849,1,213,6962,B
+2026-12-16T11:44:42,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s08,wrench,Klíč na matice,27.8,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,18849,1,206,5003,D
+2026-12-16T11:45:15,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s16,tongs,Kleštičky,54.4,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,C,B,Metla,0,,,18855,1,579,32477,B
+2026-12-16T11:45:20,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s03,pliers,Kleště,72.2,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,D,Klíč na matice,0,,,18849,1,509,5119,D
+2026-12-16T11:45:33,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s10,tongs,Kleštičky,10.0,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,D,D,Kleštičky,1,,,18855,1,581,13638,D
+2026-12-16T11:47:02,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_hammer_s10,hammer,Kladivo,90.0,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,18849,1,716,88781,D
+2026-12-16T11:47:34,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s03,pencil,Tužka,72.2,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,B,D,Pero,0,,,18843,1,922,32153,D
+2026-12-16T11:47:43,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s07,whisk,Metla,36.7,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,A,A,Metla,1,,,18855,,199,8908,A
+2026-12-16T11:47:49,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s02,spoon,Lžička,18.9,,2,training,on,2,0,Metla|Kleštičky|Lžička|Stěrka,C,C,Lžička,1,,,18855,,343,5735,C
+2026-12-16T11:48:21,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s16,spatula,Stěrka,90,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,B,C,Metla,0,,,18855,1,637,32563,C
+2026-12-16T11:49:12,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s06,whisk,Metla,45.6,,2,training,on,0,0,Lžička|Stěrka|Metla|Kleštičky,C,C,Metla,1,,,18855,1,866,50174,C
+2026-12-16T11:49:41,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s05,ruler,Pravítko,54.4,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,18843,1,307,29288,A
+2026-12-16T11:49:48,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s17,whisk,Metla,63.3,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,B,Lžička,0,,,18855,1,486,7269,B
+2026-12-16T11:49:56,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_marker_s08,marker,Fix,27.8,,2,training,on,1,0,Fix|Tužka|Pravítko|Pero,A,A,Fix,1,,,18843,1,269,7581,A
+2026-12-16T11:50:32,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s19,tongs,Kleštičky,81.1,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,D,Metla,0,,,18855,1,445,36248,D
+2026-12-16T11:50:39,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s13,pliers,Kleště,27.8,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,18849,1,261,7475,C
+2026-12-16T11:50:53,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spoon_s14,spoon,Lžička,63.3,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,D,D,Lžička,1,,,18855,1,379,13926,D
+2026-12-16T11:52:15,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pen_s09,pen,Pero,18.9,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,A,A,Pero,1,,,18843,1,299,81204,A
+2026-12-16T11:52:24,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_hammer_s05,hammer,Kladivo,45.6,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,C,D,Šroubovák,0,,,18849,1,1091,9113,D
+2026-12-16T11:52:34,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s04,wrench,Klíč na matice,63.3,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,D,D,Klíč na matice,1,,,18849,1,228,9934,D
+2026-12-16T11:52:45,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_tongs_s08,tongs,Kleštičky,27.8,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,A,B,Lžička,0,,,18855,1,360,11160,B
+2026-12-16T11:52:52,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s02,ruler,Pravítko,81.1,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,18843,,370,7042,D
+2026-12-16T11:53:00,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s08,ruler,Pravítko,27.8,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,18843,1,339,8114,A
+2026-12-16T11:53:04,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s10,whisk,Metla,10.0,,2,training,on,1,0,Stěrka|Metla|Kleštičky|Lžička,B,B,Metla,1,,,18855,1,170,3789,B
+2026-12-16T11:53:15,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s07,ruler,Pravítko,36.7,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,A,A,Pravítko,1,,,18843,1,225,11365,A
+2026-12-16T11:53:35,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_ruler_s07,ruler,Pravítko,36.7,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,D,D,Pravítko,1,,,18843,1,350,19662,D
+2026-12-16T11:54:07,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s09,pencil,Tužka,18.9,,2,training,on,3,0,Pravítko|Pero|Fix|Tužka,D,A,Pravítko,0,,,18843,1,295,32153,A
+2026-12-16T11:54:11,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s13,screwdriver,Šroubovák,27.8,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,A,A,Šroubovák,1,,,18849,1,250,4095,A
+2026-12-16T11:54:16,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_screwdriver_s13,screwdriver,Šroubovák,27.8,,2,training,on,3,0,Klíč na matice|Kladivo|Šroubovák|Kleště,C,C,Šroubovák,1,,,18849,1,315,5123,C
+2026-12-16T11:54:23,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s12,pliers,Kleště,18.9,,2,training,on,0,0,Kladivo|Šroubovák|Kleště|Klíč na matice,C,C,Kleště,1,,,18849,1,327,6952,C
+2026-12-16T11:54:34,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_spatula_s02,spatula,Stěrka,0,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,C,C,Stěrka,1,,,18855,1,726,10967,C
+2026-12-16T11:54:50,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s10,pencil,Tužka,10.0,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,C,Tužka,1,,,18843,,610,15485,C
+2026-12-16T11:54:59,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_whisk_s06,whisk,Metla,45.6,,2,training,on,3,0,Kleštičky|Lžička|Stěrka|Metla,D,D,Metla,1,,,18855,1,1139,9706,D
+2026-12-16T11:55:08,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pliers_s02,pliers,Kleště,81.1,,2,training,on,2,0,Kleště|Klíč na matice|Kladivo|Šroubovák,A,B,Klíč na matice,0,,,18849,1,466,8293,B
+2026-12-16T11:55:55,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_wrench_s02,wrench,Klíč na matice,81.1,,2,training,on,1,0,Šroubovák|Kleště|Klíč na matice|Kladivo,C,C,Klíč na matice,1,,,18849,1,326,47412,C
+2026-12-16T11:56:02,gemini,gemini-3.5-flash-lite,gemini-3.5-flash-lite,book_pencil_s06,pencil,Tužka,45.6,,2,training,on,0,0,Pero|Fix|Tužka|Pravítko,C,A,Pero,0,,,18843,1,1070,6861,A
