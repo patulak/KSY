@@ -32,7 +32,9 @@ LLM_CELL = N_IMAGES * 4
 # Language models always listed (others appear automatically once someone runs them): (backend, --model value)
 LLMS = [("claude", "sonnet"), ("gemini", "gemini-3.5-flash-lite")]
 PRIMING = [("none", "names only"), ("training", "names + 4 training photos per object (what people see)"),
-           ("images", "one photo of the exact test model. DO NOT RUN: people never get this, so it is not comparable")]
+           ("both", "names + training photos + one photo of the exact test model per object (what people know once "
+                    "every object of the block has appeared in the test; compared only with those answers of people)"),
+           ("images", "one photo of the exact test model only. DO NOT RUN: people always also saw the training photos")]
 LOCAL = [("clip", "clip-ViT-L-14"), ("siglip2", "siglip2-so400m-384"), ("dinov3", "dinov3-vitl16")]
 
 
@@ -77,7 +79,7 @@ def llm_section(lines):
                     done = keys.get((ref, think, zoom), set())
                     n = len({k for k in done if k[2] == "0"})
                     imgs = len({k[0] for k in done})
-                    cmd = ("**do not run** (exact model photo, not comparable to people)" if ref == "images" else
+                    cmd = ("**do not run** (use `both` instead)" if ref == "images" else
                            "complete" if n >= LLM_CELL else
                            f"`python ai_detection/run_ai.py {backend} --model {model} --reference {ref} "
                            f"--thinking {think} --zoom {zoom} --tag YOURNAME`")
@@ -116,8 +118,9 @@ def main() -> None:
              "Priming: " + "; ".join(f"**{k}** = {v}" for k, v in PRIMING) + ". "
              "Thinking: **off** = as little as the model allows, **on** = high effort. "
              "Zoom: **2×** = the centre crop people see when the page zooms in.", "",
-             "> **Do not run `--reference images`.** It shows the model a photo of the exact object used in the test, "
-             "which people never see. Its existing answers are kept only as an upper bound.", ""]
+             "> **Do not run `--reference images`** (exact model photo alone): people always also see the training photos. "
+             "To give the AI the exact models, use `--reference both`; it is compared with people who have already seen all four "
+             "objects of the block.", ""]
     llm_section(lines)
     local_section(lines)
     lines += ["## How to run tests", "", "See `ai_detection/README.md`.", ""]

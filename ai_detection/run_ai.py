@@ -4,10 +4,13 @@ Every image is asked in all combinations of these conditions:
   zoom       1, 2          centre crop, as the webpage zooms the stimulus
   reference  none          only the item names
              images        one unoccluded render per item, of the SAME model as in the test. DO NOT RUN:
-                           people never see this, so it is not comparable (asked only with --reference images)
+                           people never see this alone (asked only with --reference images)
              training      what humans see on the training screen before each block: per item 4
                            photos of OTHER models (static/images/training/examples/<object>/), sent as
                            4 separate images so each one looks like a normal single-object photo
+             both          training photos + one photo of the exact test model per item: what people
+                           know once every object of the block has appeared in the test at least
+                           once (compare with those trials of people only)
   thinking   off, on       only for models that can think (not CLIP)
   rotation   0-3           cyclic rotation of the A-D order, so the correct answer is in every
                            position once -> position bias cancels out and can be measured
@@ -139,7 +142,7 @@ def prompt_parts(trial: dict) -> list[tuple[str, object]]:
         parts.append(("text", "These are the four objects that can appear in the test:"))
         for letter, item in zip(LETTERS, trial["options"]):
             parts += [("text", f"{letter}) {english(item)}"), ("image", reference_image(item))]
-    elif trial["reference"] == "training":
+    if trial["reference"] in ("training", "both"):
         parts.append(("text", "Before the test you see examples of the four objects that can appear in it. "
                               "Each object is shown in four photos, each photo of a different model of that "
                               "kind of object, one object per photo:"))
@@ -147,6 +150,11 @@ def prompt_parts(trial: dict) -> list[tuple[str, object]]:
             tiles = training_tiles(item)
             parts.append(("text", f"{letter}) {english(item)} ({len(tiles)} example photos)"))
             parts += [("image", resize(t, TRAINING_WIDTH)) for t in tiles]
+    if trial["reference"] == "both":
+        parts.append(("text", "During the test you have already seen each of the four objects. These are the exact "
+                              "objects used in the test, one photo each, not hidden:"))
+        for letter, item in zip(LETTERS, trial["options"]):
+            parts += [("text", f"{letter}) {english(item)}"), ("image", reference_image(item))]
     parts += [("text", "Test image:"), ("image", test_image(trial["image_id"], trial["zoom"]))]
     options = "\n".join(f"{letter}) {english(item)}" for letter, item in zip(LETTERS, trial["options"]))
     parts.append(("text", QUESTION.format(options=options)))
@@ -313,8 +321,9 @@ class Clip:
         query = self.embed_images([test_image(trial["image_id"], trial["zoom"])])
         if trial["reference"] == "images":
             targets = self.embed_images([reference_image(item) for item in trial["options"]])
-        elif trial["reference"] == "training":     # mean embedding of the item's training examples
-            targets = self.torch.stack([self.embed_images(training_tiles(item)).mean(0) for item in trial["options"]])
+        elif trial["reference"] in ("training", "both"):   # mean embedding of the training examples (+ exact model)
+            targets = self.torch.stack([self.embed_images(training_tiles(item) + ([reference_image(item)] if trial["reference"] == "both" else [])).mean(0)
+                                        for item in trial["options"]])
             targets = self.torch.nn.functional.normalize(targets, dim=-1)
         else:
             tokens = self.tokenizer([f"a photo of a {english(item).lower()}" for item in trial["options"]])
@@ -385,7 +394,7 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=1,
                         help="Samples per condition; the 4 rotations already give 4 answers per image (CLIP always 1).")
     parser.add_argument("--zoom", type=int, nargs="+", default=[1, 2])
-    parser.add_argument("--reference", nargs="+", default=["none", "training"], choices=["none", "images", "training"])
+    parser.add_argument("--reference", nargs="+", default=["none", "training"], choices=["none", "images", "training", "both"])
     parser.add_argument("--thinking", nargs="+", default=["off", "on"], choices=["off", "on"])
     parser.add_argument("--rotations", type=int, nargs="+", default=[0, 1, 2, 3])
     parser.add_argument("--images", nargs="+", metavar="GLOB",

@@ -1,8 +1,9 @@
 """AI vs people on the occlusion test -> ai_detection/report_ai.html (in the repo, not on the results website).
 
 Reads every result file in ai_detection/results/ (all --tag shards of a model count together) and the human
-answers in analysis/results_v2.csv (same participant filter as the human report). The exact-model priming
-("images") is left out of every comparison; it only shows in the coverage grid.
+answers in analysis/results_v2.csv (same participant filter as the human report). Priming with the exact test
+model ("images" alone, or "both" = training photos + exact model) is compared only with people's answers given
+after they had seen all four objects of that block at least once in the test ("Seen the exact models").
 
 Usage (repo root, RPZ venv):   python ai_detection/report.py
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 from scipy.stats import binomtest, spearmanr
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +47,11 @@ def humans() -> pd.DataFrame:
     people = A.participants(df)
     df = df[df.participant.isin(people.loc[~people.excluded, "participant"])].copy()
     df["chosen"] = df.chosen_answer.map(NAMES)
+    # experience within a block: has this object / have all four objects already appeared in an earlier trial?
+    df = df.sort_values(["participant", "trial_order"])
+    df["seen_target"] = df.groupby(["participant", "block", "object"]).cumcount() > 0
+    df["n_seen"] = df.groupby(["participant", "block"]).object.transform(lambda o: [len(set(o.iloc[:i])) for i in range(len(o))])
+    df["seen_all"] = df.n_seen == 4
     return df
 
 
@@ -60,6 +67,7 @@ def load_llms(series: set) -> dict:
         d["object"] = d.image_id.str.extract(r"book_(\w+)_s", expand=False)
         d["chosen"] = d.chosen_answer.map(NAMES)
         d["zoom"] = d.zoom.astype(int)
+        d = d.drop_duplicates(["image_id", "zoom", "reference", "thinking", "rotation", "repeat"])  # same trial run by two people
         out[LLM_LABEL.get(base, base)] = d
     return out
 
@@ -106,7 +114,7 @@ def build() -> dict:
     # coverage of the full design
     cov = []
     for m, d in L.items():
-        for ref in ["none", "training", "images"]:
+        for ref in ["none", "training", "both", "images"]:
             for think in ["off", "on"]:
                 for zoom in [1, 2]:
                     x = d[(d.reference == ref) & (d.thinking == think) & (d.zoom == zoom) & (d.repeat == 0)]
@@ -145,6 +153,69 @@ def build() -> dict:
                 acc.append({"label": f"{key}, {vlab} · {'names only' if best == 'none' else 'training photos'}",
                             "kind": "local", "ai": float(z.is_correct.mean()), "human": human_on(H1, z), "n": len(z)})
     data["accuracy"], data["local"] = acc, local
+
+    # seen the exact models: people before / after all four objects of the block appeared once, vs AI primings
+    first, seen = H1[~H1.seen_target], H1[H1.seen_all]
+    pp = H.groupby(["participant", "seen_all"]).is_correct.mean().unstack().dropna()
+    X = np.column_stack([H.seen_all, H.pib, H.occ / 10, A.dummies(H, ["object", "participant"])]).astype(float)
+    b, se = A.logit_fit(X, H.is_correct.values)
+    Xn = np.column_stack([H.seen_all, H.occ / 10, A.dummies(H, ["object", "participant"])]).astype(float)
+    bn, sen = A.logit_fit(Xn, H.is_correct.values)
+    exp = {"people": {"first": float(H[~H.seen_target].is_correct.mean()), "n_first": int((~H.seen_target).sum()),
+                      "seen": float(H[H.seen_all].is_correct.mean()), "n_seen": int(H.seen_all.sum()),
+                      "between": float(H[H.seen_target & ~H.seen_all].is_correct.mean()), "n_between": int((H.seen_target & ~H.seen_all).sum()),
+                      "pib_first": float(H[~H.seen_target].pib.median()), "pib_seen": float(H[H.seen_all].pib.median()),
+                      "pp_before": float(pp[False].median()), "pp_after": float(pp[True].median()), "pp_n": len(pp),
+                      "pp_up": int((pp[True] > pp[False]).sum()), "pp_down": int((pp[True] < pp[False]).sum()),
+                      "pp_p": float(stats.wilcoxon(pp[True], pp[False]).pvalue),
+                      "or_seen": float(np.exp(bn[1])), "p_seen": float(A.wald_p(bn[1], sen[1])),
+                      "or_seen_pos": float(np.exp(b[1])), "p_seen_pos": float(A.wald_p(b[1], se[1])),
+                      "or_pos": float(np.exp(b[2])), "p_pos": float(A.wald_p(b[2], se[2]))},
+           "rows": []}
+    for m, d in L.items():
+        for ref, lab, ppl, plab in [("training", "training photos", first, "people, first time they see that object"),
+                                    ("both", "training photos + exact models", seen, "people who have seen all four"),
+                                    ("images", "exact models only", seen, "people who have seen all four")]:
+            x = d[(d.reference == ref) & (d.zoom == 1)]
+            if len(x) >= 20:
+                exp["rows"].append({"label": f"{m} · {lab}", "kind": "llm", "ai": float(x.is_correct.mean()), "n": len(x),
+                                    "human": human_on(ppl, x), "people": plab, "human_all": human_on(H1, x)})
+    for key, label in [("SigLIP 2", "siglip2-so400m-384"), ("CLIP ViT-L/14", "clip-ViT-L-14"), ("DINOv3", "dinov3-vitl16")]:
+        p_ = RESULTS / f"local_{label}-crop.csv"
+        if p_.exists():
+            x = pd.read_csv(p_)
+            x = x[x.image_id.isin(series) & (x.zoom == 1)]
+            for ref, lab, ppl, plab in [("training", "training photos", first, "people, first time they see that object"),
+                                        ("both", "training photos + exact models", seen, "people who have seen all four")]:
+                y = x[x.reference == ref]
+                if len(y):
+                    exp["rows"].append({"label": f"{key}, book crop · {lab}", "kind": "local", "ai": float(y.is_correct.mean()), "n": len(y),
+                                        "human": human_on(ppl, y), "people": plab, "human_all": human_on(H1, y)})
+    # paired: does adding the exact models help the AI? (both vs training, same image/rotation/thinking)
+    exp["tests"] = []
+    for m, d in L.items():
+        r = paired(d[d.reference.isin(["training", "both"]) & (d.zoom == 1)], "reference", "both", "training", ["image_id", "rotation", "thinking"])
+        if r:
+            exp["tests"].append({"model": m, **r})
+    data["experience"] = exp
+
+    # answer-position bias: how often each letter is chosen, and accuracy by where the correct answer sits.
+    # Every image is asked with the correct answer at A, B, C and D (rotations), so without bias each is 25 %.
+    bias = []
+    for m, d in L.items():
+        x = d[d.chosen_letter.isin(list("ABCD"))]
+        for (ref, think), g in [(("all", "all"), x), *x.groupby(["reference", "thinking"])]:
+            if len(g) < 100:
+                continue
+            obs = g.chosen_letter.value_counts().reindex(list("ABCD"), fill_value=0)
+            chi = stats.chisquare(obs)
+            bias.append({"model": m, "reference": ref, "thinking": think, "n": len(g),
+                         "chosen": (obs / obs.sum()).tolist(), "chi_p": float(chi.pvalue),
+                         "acc_by_pos": [float(g[g.correct_letter == L_].is_correct.mean()) for L_ in "ABCD"],
+                         "acc_p": float(stats.chi2_contingency(pd.crosstab(g.correct_letter, g.is_correct))[1]),
+                         "errors_chosen": (g[g.is_correct == 0].chosen_letter.value_counts(normalize=True)
+                                           .reindex(list("ABCD"), fill_value=0)).tolist()})
+    data["position_bias"] = bias
 
     # occlusion curves
     def bins(df):

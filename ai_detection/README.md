@@ -29,12 +29,12 @@ same 182 grayscale images of the human web test. **What is done and what is miss
 
 | Setting | Values | Flag |
 | --- | --- | --- |
-| Priming | `none` = item names only · `training` = names + the 4 training photos per object that people see · `images` = one photo of the exact test model: **do not run**, people never get this, so it is not comparable (old answers kept as an upper bound only) | `--reference` |
+| Priming | `none` = item names only · `training` = names + the 4 training photos per object that people see · `both` = training photos + one photo of the exact test model per object, what people know once every object of the block has appeared in the test (compared only with those answers of people) · `images` = exact model photo alone: **do not run** (old answers kept for comparison) | `--reference` |
 | Thinking | `off` = as little as the model allows · `on` = high effort | `--thinking` |
 | Zoom | `1` = whole image · `2` = centre crop, as when the page zooms in | `--zoom` |
 | Answer order | the 4 options rotated so the correct one is in every position once | `--rotations` (default all 4) |
 
-> **Do not run `--reference images`.** The comparable conditions are `none` and `training`.
+> **Do not run `--reference images`.** The conditions with a people equivalent are `none`, `training` and `both`.
 
 ## Running a missing cell
 

@@ -125,8 +125,8 @@ p.lead b { color: var(--text); }
   <h1>AI models on the occlusion test</h1>
   <p class="sub" id="sub"></p>
   <nav class="toc">
-    <a href="#s-acc">Accuracy vs people</a><a href="#s-occ">Occlusion</a><a href="#s-tests">Training photos, thinking, zoom</a>
-    <a href="#s-obj">Objects</a><a href="#s-conf">Confusions</a><a href="#s-img">Per image</a><a href="#s-local">Local models</a><a href="#s-cov">Coverage</a><a href="#s-method">Method</a>
+    <a href="#s-acc">Accuracy vs people</a><a href="#s-seen">Seen the exact models</a><a href="#s-occ">Occlusion</a><a href="#s-tests">Training photos, thinking, zoom</a>
+    <a href="#s-bias">ABCD bias</a><a href="#s-obj">Objects</a><a href="#s-conf">Confusions</a><a href="#s-img">Per image</a><a href="#s-local">Local models</a><a href="#s-cov">Coverage</a><a href="#s-method">Method</a>
   </nav>
   <div class="tiles" id="tiles"></div>
 
@@ -134,6 +134,14 @@ p.lead b { color: var(--text); }
     <p class="lead" id="acc-lead"></p>
     <div class="chart tall" id="c-acc"></div>
     <p class="note">Grey = people on exactly the images that model answered (weighted the same way). 1× zoom; language models pool thinking on and off.</p>
+  </section>
+
+  <section id="s-seen">
+    <h2>Seen the exact models: AI vs people with the same knowledge</h2>
+    <p class="lead" id="seen-lead"></p>
+    <div class="chart tall" id="c-seen"></div>
+    <div class="scroll"><table id="t-seen"></table></div>
+    <p class="note" id="seen-note"></p>
   </section>
 
   <section id="s-occ"><h2>Effect of occlusion</h2>
@@ -146,6 +154,14 @@ p.lead b { color: var(--text); }
     <p class="lead">Each comparison uses <b>matched trials</b>: the same image and answer order, with every other setting equal. The sign test counts trials where only one of the two conditions was right.</p>
     <div class="chart" id="c-tests"></div>
     <div class="scroll"><table id="t-tests"></table></div>
+  </section>
+
+  <section id="s-bias">
+    <h2>Answer-position bias (A / B / C / D)</h2>
+    <p class="lead" id="bias-lead"></p>
+    <div class="row"><div class="chart short" id="c-bias-chosen"></div><div class="chart short" id="c-bias-acc"></div></div>
+    <div class="scroll"><table id="t-bias"></table></div>
+    <p class="note">Every image is asked four times with the options rotated, so the correct answer is A, B, C and D equally often: without a bias every letter is chosen 25 % of the time and accuracy is the same at every position. Chi-square tests: letters chosen vs 25 % each; accuracy vs position of the correct answer. "Errors" = which letter the model picked when it was wrong.</p>
   </section>
 
   <section id="s-obj"><h2>Objects</h2>
@@ -235,6 +251,36 @@ document.getElementById("tiles").innerHTML = [[pct(D.people.acc), "people correc
   const llm = D.accuracy.filter(r => r.kind === "llm");
   document.getElementById("acc-lead").innerHTML = `Language models get <b>${pct(Math.min(...llm.map(r => r.ai)))}–${pct(Math.max(...llm.map(r => r.ai)))}</b> right where people get <b>${pct(Math.min(...llm.map(r => r.human)))}–${pct(Math.max(...llm.map(r => r.human)))}</b> on the same images.`;
 }
+// ---- seen the exact models
+{
+  const X = D.experience, P = X.people, R = [...X.rows].reverse();
+  const shapes = R.map((r, i) => ({ type: "line", x0: r.ai, x1: r.human, y0: i, y1: i, line: { color: css("--grid"), width: 3 }, layer: "below" }));
+  plot("c-seen", [
+    { type: "scatter", mode: "markers+text", x: R.map(r => r.human), y: R.map((r, i) => i), marker: { size: 12, color: css("--muted") }, text: R.map(r => pct(r.human)),
+      textposition: R.map(r => r.human >= r.ai ? "middle right" : "middle left"), textfont: { color: css("--text-2") },
+      hovertemplate: R.map(r => `${r.people}, same images: ${pct(r.human)} (all people: ${pct(r.human_all)})<extra></extra>`) },
+    { type: "scatter", mode: "markers+text", x: R.map(r => r.ai), y: R.map((r, i) => i), marker: { size: 12, color: R.map(r => r.kind === "llm" ? css("--s1") : css("--s3")),
+      symbol: R.map(r => r.label.includes("exact") ? "diamond" : "circle") }, text: R.map(r => pct(r.ai)),
+      textposition: R.map(r => r.human >= r.ai ? "middle left" : "middle right"), textfont: { color: css("--text") },
+      hovertemplate: R.map(r => `${r.label}: ${pct(r.ai)} of ${r.n} answers<extra></extra>`) }],
+    { shapes, margin: { l: 330, r: 40, t: 8, b: 40 }, xaxis: { range: [0.2, 1.04], tickformat: ".0%", title: { text: "share correct" } },
+      yaxis: { tickvals: R.map((r, i) => i), ticktext: R.map(r => r.label), showgrid: false } },
+    "AI with a given knowledge vs people with the same knowledge (1× zoom)",
+    [["language model", css("--s1")], ["local model", css("--s3")], ["people at the same stage, same images", css("--muted")]]);
+  document.getElementById("t-seen").innerHTML = `<tr><th>AI and priming</th><th class="num">AI</th><th>Compared with</th><th class="num">People</th><th class="num">All people</th><th class="num">AI answers</th></tr>` +
+    X.rows.map(r => `<tr><td>${r.label}</td><td class="num">${pct(r.ai)}</td><td>${r.people}</td><td class="num">${pct(r.human)}</td><td class="num">${pct(r.human_all)}</td><td class="num">${r.n}</td></tr>`).join("");
+  const T = X.tests.map(t => `${t.model}: ${pct(t.acc_b)} → ${pct(t.acc_a)} on ${t.n} matched trials (${t.only_a} vs ${t.only_b} right only with / without, ${fp(t.p)})`);
+  document.getElementById("seen-lead").innerHTML =
+    `People do not only see the training photos: during a block every test image shows the <i>exact</i> hammer, spoon, etc., so they get to know the test models. ` +
+    `Once all four objects of a block have appeared at least once, people are right <b>${pct(P.seen)}</b> of the time, against <b>${pct(P.first)}</b> on the first image of each object ` +
+    `(per person ${pct(P.pp_before)} → ${pct(P.pp_after)}, ${P.pp_up} of ${P.pp_n} people better, Wilcoxon ${fp(P.pp_p)}). ` +
+    `But those trials are also later in the block (median position ${P.pib_seen} vs ${P.pib_first}), and the block's first trials are slow and error-prone anyway (new answer buttons). ` +
+    `Controlled for occlusion, object and person the gain is large (odds × ${P.or_seen.toFixed(2)}, ${fp(P.p_seen)}); adding the position in the block removes it (× ${P.or_seen_pos.toFixed(2)}, ${fp(P.p_seen_pos)}), and the two cannot be separated in this design. ` +
+    `So each AI priming is compared with people at the matching stage: training photos ↔ people seeing that object for the first time; training photos + exact models ↔ people who have seen all four.` +
+    (T.length ? ` Adding the exact models to the training photos: ${T.join("; ")}.` : "");
+  document.getElementById("seen-note").textContent = `"Seen" = the object appeared as the answer of an earlier test image in the same block (always partly hidden, never as a clean photo). ` +
+    `People's accuracy is taken on exactly the images that AI answered, weighted the same way; "All people" uses all their 1× answers. The exact-model-only priming has no people equivalent (people always also saw the training photos); it is shown for comparison.`;
+}
 // ---- occlusion
 {
   const S = D.occlusion.series;
@@ -262,6 +308,30 @@ document.getElementById("tiles").innerHTML = [[pct(D.people.acc), "people correc
     `<td class="num">${pct((g || t).acc_a)} vs ${pct((g || t).acc_b)}</td><td class="num">${(g || t).only_a} vs ${(g || t).only_b}</td><td class="num">${fp((g || t).p)}</td></tr>`;
   document.getElementById("t-tests").innerHTML = `<tr><th>Model / object group</th><th>Comparison</th><th class="num">Matched trials</th><th class="num">Accuracy</th><th class="num">Only this one right</th><th class="num">Sign test</th></tr>` +
     T.map(t => row(t) + t.groups.map(g => row(t, g)).join("")).join("");
+}
+// ---- answer-position bias
+{
+  const B = D.position_bias, all = B.filter(b => b.reference === "all"), LET = ["A", "B", "C", "D"];
+  const chance = [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: 0.25, y1: 0.25, line: { color: css("--muted"), dash: "dash", width: 1 } }];
+  plot("c-bias-chosen", all.map(b => ({ type: "bar", name: b.model, x: LET, y: b.chosen, marker: { color: col(b.model) },
+      hovertemplate: `${b.model}: %{x} chosen %{y:.0%} of ${b.n} answers<extra></extra>` })),
+    { barmode: "group", yaxis: { tickformat: ".0%", range: [0, 0.4], title: { text: "share of answers" } }, shapes: chance },
+    "Which letter the model picks (dashed = no bias)", all.map(b => [b.model, col(b.model), true]));
+  plot("c-bias-acc", all.map(b => ({ type: "scatter", mode: "lines+markers", name: b.model, x: LET, y: b.acc_by_pos, line: { color: col(b.model), width: 2.5 },
+      hovertemplate: `${b.model}: correct answer at %{x} → %{y:.0%} right<extra></extra>` })),
+    { yaxis: { tickformat: ".0%", range: [0.4, 0.9], title: { text: "share correct" } }, xaxis: { title: { text: "position of the correct answer" } } },
+    "Accuracy by where the correct answer is", all.map(b => [b.model, col(b.model)]));
+  const rn = { all: "all conditions", none: "names only", training: "training photos", both: "training + exact models", images: "exact model only" };
+  document.getElementById("t-bias").innerHTML = `<tr><th>Model</th><th>Priming</th><th>Thinking</th><th class="num">Answers</th><th class="num">Chosen A / B / C / D</th><th class="num">p</th><th class="num">Accuracy when correct is A / B / C / D</th><th class="num">p</th><th class="num">Errors A / B / C / D</th></tr>` +
+    B.map(b => `<tr${b.reference === "all" ? ' style="font-weight:600"' : ""}><td>${b.model}</td><td>${rn[b.reference] || b.reference}</td><td>${b.thinking === "all" ? "" : b.thinking}</td><td class="num">${b.n}</td>` +
+      `<td class="num">${b.chosen.map(v => pct(v)).join(" / ")}</td><td class="num">${fp(b.chi_p)}</td><td class="num">${b.acc_by_pos.map(v => pct(v)).join(" / ")}</td><td class="num">${fp(b.acc_p)}</td>` +
+      `<td class="num">${b.errors_chosen.map(v => pct(v)).join(" / ")}</td></tr>`).join("");
+  document.getElementById("bias-lead").innerHTML = all.map(b => {
+    const mx = Math.max(...b.chosen), mn = Math.min(...b.chosen), hi = LET[b.chosen.indexOf(mx)], lo = LET[b.chosen.indexOf(mn)];
+    return b.chi_p < 0.05
+      ? `<b>${b.model}</b> has a position bias: it picks ${hi} ${pct(mx)} of the time and ${lo} only ${pct(mn)} (${fp(b.chi_p)}); accuracy is ${pct(b.acc_by_pos[0])} when the answer is A and ${pct(b.acc_by_pos[3])} when it is D (${fp(b.acc_p)}).`
+      : `<b>${b.model}</b> shows no clear position bias (letters ${b.chosen.map(v => pct(v)).join(" / ")}, ${fp(b.chi_p)}).`;
+  }).join(" ") + " Because every image is asked at all four positions, a bias adds noise but does not shift the overall accuracy.";
 }
 // ---- objects
 {
@@ -315,7 +385,7 @@ document.getElementById("t-local").innerHTML = `<tr><th>Model</th><th>View</th><
   document.getElementById("cov-lead").innerHTML = `One cell = 182 images × 4 answer orders = <b>${cell}</b> trials. Rows with the exact-model photo are <span class="warn">not to be run</span>.`;
   const by = {}; C.rows.forEach(r => { (by[`${r.ref}|${r.think}|${r.zoom}`] ||= {})[r.model] = r; });
   const keys = Object.keys(by);
-  const refName = { none: "names only", training: "training photos", images: "exact model photo" };
+  const refName = { none: "names only", training: "training photos", both: "training photos + exact models", images: "exact model photo only" };
   document.getElementById("t-cov").innerHTML = `<tr><th>Priming</th><th>Thinking</th><th>Zoom</th>${D.models.map(m => `<th class="num">${m}</th>`).join("")}</tr>` +
     keys.map(k => { const [ref, think, zoom] = k.split("|"), skip = ref === "images";
       return `<tr class="${skip ? "skip" : ""}"><td>${refName[ref]}${skip ? ' <span class="tag">do not run</span>' : ""}</td><td>${think}</td><td>${zoom}×</td>` +

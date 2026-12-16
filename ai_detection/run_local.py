@@ -129,8 +129,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
     parser.add_argument("--views", nargs="+", default=["full", "crop"], choices=["full", "crop"])
-    parser.add_argument("--references", nargs="+", default=["none", "training", "images"],
-                        choices=["none", "training", "images"])
+    parser.add_argument("--references", nargs="+", default=["none", "training", "images", "both"],
+                        choices=["none", "training", "images", "both"])
     args = parser.parse_args()
 
     trials = build_trials({"zoom": [1, 2], "reference": ["none"], "thinking": ["off"], "rotation": [0]}, 1)
@@ -144,6 +144,9 @@ def main() -> None:
         if "training" in args.references:
             refs["training"] = {i: torch.nn.functional.normalize(
                 enc.images([letterbox(t) for t in training_tiles(i)]).mean(0), dim=-1) for i in items}
+        if "both" in args.references:            # 4 training examples + the exact model, one prototype
+            refs["both"] = {i: torch.nn.functional.normalize(enc.images([letterbox(t) for t in training_tiles(i)] + [letterbox(reference_image(i))]).mean(0), dim=-1)
+                            for i in items}
         if "images" in args.references:
             refs["images"] = dict(zip(items, enc.images([letterbox(reference_image(i)) for i in items])))
         scale = 100.0                                  # softmax temperature for the 4-way choice
